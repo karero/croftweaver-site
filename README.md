@@ -108,6 +108,42 @@ recorded). The skills, the repository `karero/croftweaver`, are worked on in
 `~/Devel/website-builder`. Neither folder name is the name of the Cloudflare Pages project
 (status row 8).
 
+## Toolkit sync
+
+Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull request per sync.
+
+- **Last synced:** release 0.39 (`6bd794ea`), 2026-11-28, tests, scripts and bundled skills.
+  The pull request number and merge SHA go in here once it is merged. The stamps are
+  `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`; earlier syncs are in status row 11.
+- **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
+  lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
+  re-checked at 0.39). Merged and checked at 0.39: the route lists in `tests/positioning.spec.ts`
+  (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
+  in the pinned examples of `tests/placeholders.spec.ts`, the `COMPANY.logo` check in
+  `tests/icons.spec.ts`, and the pre-push hook check at the end of `tests/check_ship_push.sh`.
+  `src/layouts/Base.astro` keeps its Organization and Person nodes (see "The structured data keeps the operator" below).
+- **Left on purpose** (each with its reason in a `left_out:` line of `tests/TESTS-VERSION`;
+  the toolkit's copies are at 0.39, the site's older ones at the 0.35 to 0.38 text):
+  `AGENTS.md`, `PUBLISHING.md`, `scripts/deploy.sh`, `scripts/verify.mjs`, `tests/check_deploy.sh`.
+  `package.json` stays with Dependabot: the toolkit's 0.39 has Wrangler 4.168.0, `@axe-core/playwright`
+  4.14.1 and `@types/node` 26.6.11, the site has 4.162.0, 4.14.0 and 24.19.2. From 4.168 Wrangler's login
+  asks for a billing permission; the owner decides when to take it. Also left: the rest of `SETUP.md`,
+  `.github/workflows/ci.yml` and `dependabot.yml`, `public/_headers`, the rest of
+  `scripts/hooks/pre-push` and `.claude/settings.json`, and three files the site does not have:
+  `CROFTWEAVER-LICENSE.md`, `.gitattributes`, `.claude/hooks/git-stand.mjs`. Bundled skills the
+  toolkit copies and the site does not have, each the owner's call: `website-story`,
+  `website-scorecard`, `website-brand-kit`, `website-tagline`, `website-new-page` and
+  `website-launch-check`.
+- **Checks:** `npm ci`, `npm run check`, `npm run build`, every `tests/check_*.sh`
+  (`SHIP_TEST_TTY=1` when the sync touches `scripts/ship.sh`), then `npx playwright test`. The
+  full run includes `tests/language-versions.spec.ts`, which has nothing to compare while the site
+  is in one language. Look at `uptime` first: a timeout under high load is no result.
+- **Extra steps:** none for the toolkit. The slide decks are a site fact (see "Working on the site").
+- **How it ships:** `npm run ship`, by the owner only. The owner's clone has `ship.fromGitHub`
+  set, so it publishes GitHub's `main` as fetched to `production`, and Workers Builds builds from
+  `production`. List what waits (`git log --first-parent --oneline origin/production..origin/main`)
+  before asking.
+
 ## Status: rename and launch
 
 One row per step. Update the row as part of finishing the step; evidence is a commit, a
