@@ -150,7 +150,7 @@ starts with questions and not with a design.
 | 2 | What positioning is | one paragraph in our own words: what you offer, for whom, what they would use instead, and the category that makes the value obvious; why it comes before keywords and copy | toolkit skill `website-positioning` |
 | 3 | The five questions | the five parts by name, each with one line and the question the assistant asks; the sentence "The method is April Dunford's, from her book Obviously Awesome." | same skill |
 | 4 | What you get | `POSITIONING.md` in your repo: the five parts, a one-paragraph statement, a 50-word description, one term per page. Worked example: this site's own file, linked, and this site's page-and-term table | this repo's `POSITIONING.md`, `tests/positioning.spec.ts` |
-| 5 | How the test keeps it true | what the positioning suite checks (term in the title, the description, and the H1 or the first paragraph; on the home page also the category in the body), one failure message, when it runs | `tests/positioning.spec.ts`, `/checks` |
+| 5 | How the test keeps it true | what the positioning suite checks (term in the title, the description, and the H1 or the paragraph under it; on the home page also the category in the body), one failure message, when it runs | `tests/positioning.spec.ts`, `/checks` |
 | 6 | Limits | the test proves the term is present and consistent, not that the positioning is good; it is no keyword-density check; the judgment stays with the owner; the optional skill `website-positioning-check` gives a look from outside | honesty rules above |
 | 7 | Then make it believable: trust signals (EEAT) | what EEAT stands for, said once; that it is the framework Google's quality raters use, not a score and not a ranking factor by itself; the signals the skills build in (structured data for the organisation with profiles that resolve, a named author with a bio where there is one, sources cited, draft imprint and privacy pages for the owner to have reviewed, a contact page, links that resolve); which of these a test checks (structured data is present and parses; links inside the site resolve when they are written from the site root or with the full address; a link written relative to a page is checked only where it points to a section, by the anchors suite) and which a test does not check: other links written relative to a page, and whether a profile or another outside link still works. An outside link that appears as a link on a page is looked at by the link audit; a profile that appears only in the structured data is checked by hand. The facts themselves come from the owner. Short: the content guide owns this layer, not positioning | toolkit skill `website-content-guide`; "EEAT signals" above; Google Search Central, "Creating helpful, reliable, people-first content" (read 2026-10-04) |
 | 8 | The story layer (optional) | `website-story`: the home page told as the visitor's story, in seven sections; optional, offered once after positioning; this site uses it for its home page (`STORY.md`). "Inspired by Donald Miller's StoryBrand framework, in Croftweaver's own words." | toolkit skill `website-story` |
@@ -199,7 +199,7 @@ neither before.
 | Given | When | Then |
 |---|---|---|
 | a visitor who has never heard of positioning | they read the first screen | they can say what Croftweaver asks before it writes copy, and why |
-| the page is built | the test suite runs | the positioning suite finds "positioning" in the title, the description and the H1 or first paragraph |
+| the page is built | the test suite runs | the positioning suite finds "positioning" in the title, the description and the H1 or the paragraph under it |
 | someone changes a page's term in the test map | the site is rebuilt | the page-and-term table on `/positioning` shows the new term, with no edit to the page; a map the build cannot read fails the build |
 | a reader wants the book | they reach the sources section | they find the author's page and plain Amazon.com and Amazon.de links, with no tag in the address |
 | a reader who knows StoryBrand | they read the story section and the sources | the story section says "inspired by" and that the skill is optional; the sources section says neither author endorses Croftweaver |
@@ -230,7 +230,7 @@ of `POSITIONING.md`, reachable by links from `/`.
 
 **Product page** (`/checks`, `/skills`, `/start`, `/why`, `/compare`, `/roadmap`):
 - **Section order:** hero → what this is, in one paragraph → the substance (list or table) → limits (what it does not do or prove) → next step.
-- **Hero:** H1 states the reader benefit in active voice; the first paragraph carries the page's positioning term; primary CTA.
+- **Hero:** H1 states the reader benefit in active voice; the paragraph under the H1 carries the page's positioning term; primary CTA.
 - **Body sections:** concrete and checkable: what it does, how to see it for yourself, where it stops.
 - **Proof block:** figures only with named site, tool, date and link; quotes verbatim with attribution.
 - **CTA:** "Get Croftweaver on GitHub", repeated once at the end; secondary: "Quickstart".

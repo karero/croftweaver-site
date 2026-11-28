@@ -1,7 +1,7 @@
 ---
 // /positioning — how a site's positioning is worked out before any copy, and how a test
 // keeps each page on it. Positioning term (tests/positioning.spec.ts): "positioning",
-// carried in the title, the description and the first paragraph.
+// carried in the title, the description and the paragraph under the heading.
 // Spec: CONTENT_GUIDE.md, "Page `/positioning`". The page-and-term table is read
 // from the test file at build time (src/data/positioning.ts); nothing in it is typed.
 import Base from '../layouts/Base.astro';
@@ -14,7 +14,7 @@ const description =
   'one file in your repository, and a test that keeps each page on it.';
 
 // The first lines of a failure of the positioning suite, in its real format, for a page
-// that lost its term in the title and in the first paragraph.
+// that lost its term in the title, the heading and the paragraph under it.
 // Outside links were opened and checked on this date (CONTENT_GUIDE.md, spec).
 const CHECKED = { iso: '2026-10-04', label: '4 October 2026' };
 const failure = [
@@ -146,12 +146,12 @@ const books = [
       Each term is also written into the positioning suite, one of the
       {SUITE_COUNT} test suites in this site's test gate. For every page in its
       list the suite looks in three places: the page title, the description for
-      search results, and the main heading or the first paragraph. Usually one term
+      search results, and the main heading or the paragraph right under it. Usually one term
       has to appear in all three; a page can also declare a different phrase for
       each place. On the home page the suite also looks for the market category in
       the text.
     </p>
-    <p>Drop the term from the page title and from the first paragraph, and the suite fails with a message like this:</p>
+    <p>Drop the term from the page title, the heading and the paragraph under it, and the suite fails with a message like this:</p>
     <pre class="message"><code>{failure}</code></pre>
     <p>
       By default it runs before every push and again on GitHub, with the rest of
