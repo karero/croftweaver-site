@@ -7,11 +7,11 @@
 // (tests/llms-coverage.spec.ts fails until it matches), and open the footer's release-notes link once:
 // the tests build it from RELEASE and SITE.repo, so they cannot see a wrong tag name. The site cannot check the toolkit at
 // build time, but the build stops when the list, the release's skill count and ADDED_SINCE do not add up.
-export const RELEASE = { version: '0.38', iso: '2026-11-20', label: '20 November 2026', skills: 40 } as const;
+export const RELEASE = { version: '0.39', iso: '2026-11-28', label: '28 November 2026', skills: 40 } as const;
 // The skills on the toolkit's main branch that the release above does not have, and the day
 // the list was last checked against the toolkit. The page says both (tests/a11y.spec.ts).
 export const ADDED_SINCE: readonly string[] = [];
-export const AS_OF = { iso: '2026-11-20', label: '20 November 2026' } as const;
+export const AS_OF = { iso: '2026-11-28', label: '28 November 2026' } as const;
 
 export const STAGES = [
   { id: 'build', title: 'Build', intro: 'From a brief to a finished site.' },
@@ -30,12 +30,12 @@ export const SKILLS: { name: string; stage: StageId; does: string; optional?: tr
   { name: 'website-content-guide', stage: 'build', does: 'Sets the tone of voice and the trust signals that every page follows.' },
   { name: 'website-tagline', stage: 'build', optional: true, does: 'Finds the short line under your logo with you, starting from what your business does for its customers.' },
   { name: 'website-story', stage: 'build', optional: true, does: 'Tells the home page as the story of your visitor, in seven sections.' },
-  { name: 'website-new-page', stage: 'build', does: 'Writes a new page, an article or a rewrite as one document first, has a fresh reviewer read it for your visitor and for search and AI answers, builds it from the sentences you approved, checks the build kept them, then checks that an AI answer can quote the page and that other pages link to it.' },
+  { name: 'website-new-page', stage: 'build', does: 'Writes a new page, an article or a rewrite as one document first, lists your pages that aim at the same search and decides for each whether to write a new page or extend the old one, has a fresh reviewer read it for your visitor and for search and AI answers, builds it from the sentences you approved, checks the build kept them, then checks that an AI answer can quote the page and that other pages link to it.' },
   { name: 'copywriting', stage: 'build', does: 'Writes and rewrites page copy: headlines, calls to action, whole pages.' },
   { name: 'site-architecture', stage: 'build', does: 'Plans pages, navigation, addresses and internal links.' },
   { name: 'website-design-system', stage: 'build', does: 'Sets the visual standards: responsive images, dark mode, contrast in both themes.' },
   { name: 'website-brand-kit', stage: 'build', optional: true, does: 'For an owner without colours or a logo: writes the requests for the design tool you like, checks what comes back for contrast in light and dark, then puts it into the site.' },
-  { name: 'image', stage: 'build', does: 'Creates and optimizes images.' },
+  { name: 'image', stage: 'build', does: 'Creates and optimizes images. Reads the photo style off the main pictures you made, keeps it in your brand file and fills a ready prompt for the next one, so the main pictures of your pages look like a set.' },
   { name: 'website-seo-geo', stage: 'build', does: 'The contract for every page head: title and description limits, share tags, canonical address, structured data, llms.txt.' },
   { name: 'schema-markup', stage: 'build', does: 'Adds and fixes structured data (schema.org JSON-LD).' },
   { name: 'og-images', stage: 'build', does: 'Generates a share card for every page.' },
@@ -81,7 +81,7 @@ export const SKILL_COUNT = SKILLS.length;
 
 // What the three most recent releases added (from the toolkit's release notes).
 export const RECENT = [
+  { version: '0.39', label: '28 November 2026', text: 'Your pages stay in step in every language: when a page exists in two or more, your assistant makes each change in every version, and when a number differs between versions it tells you in plain words and asks whether that is meant. A new test flags versions with a different number of headings or pictures. A new page is checked against the pages you already have: its brief lists those that aim at the same search, with a decision for each, and your assistant asks you before it writes when another page names the same subject. Your main pictures share one style, which your assistant reads from pictures you made and keeps in your brand file. The positioning test reads the sentence right under the page heading as the intro. Cloudflare\'s upload tool is newer, and the publishing guide tells you beforehand about the billing permission its first login asks for, how to avoid it and how to take it back.' },
   { version: '0.38', label: '20 November 2026', text: 'New pages arrive linked and ready for AI answers: your assistant checks that an AI answer can find and quote the page, that at least two pages link to it, one of them inside the text of a page, that it links back to its section, and that it is at most three clicks from your home page. The page brief has a new Links field, so you approve which pages will link to the new one. The check of your approved words reads whole sentences. Tests say what is wrong when your site is not built yet or its address is missing, and the link check no longer lists your 404 page as a lost page. Publishing reads the address your site really uses.' },
   { version: '0.37', label: '19 November 2026', text: 'What Croftweaver offers Anthropic\'s plugin directory is one short page with no code: it says what Croftweaver is and gives you the install commands to type yourself. Your kit, and how you install it, stay as they are.' },
-  { version: '0.36', label: '19 November 2026', text: 'Your first launch on Cloudflare goes the right way round: your assistant has you choose your live branch where Cloudflare keeps it, and connects your domain after that. When a check fails, its message says what to fix. The build stops while your tab icon is still the Astro logo, and the icon maker leaves icons you made yourself alone. If the live site still shows the old version about three minutes after you publish, publishing offers once to try again.' },
 ] as const;

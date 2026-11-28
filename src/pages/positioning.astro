@@ -146,12 +146,12 @@ const books = [
       Each term is also written into the positioning suite, one of the
       {SUITE_COUNT} test suites in this site's test gate. For every page in its
       list the suite looks in three places: the page title, the description for
-      search results, and the main heading or the first paragraph. Usually one term
+      search results, and the main heading or the paragraph right under it. Usually one term
       has to appear in all three; a page can also declare a different phrase for
       each place. On the home page the suite also looks for the market category in
       the text.
     </p>
-    <p>Drop the term from the page title and from the first paragraph, and the suite fails with a message like this:</p>
+    <p>Drop the term from the page title and from the heading and the paragraph under it, and the suite fails with a message like this:</p>
     <pre class="message"><code>{failure}</code></pre>
     <p>
       By default it runs before every push and again on GitHub, with the rest of
