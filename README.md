@@ -112,7 +112,7 @@ recorded). The skills, the repository `karero/croftweaver`, are worked on in
 
 Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull request per sync.
 
-- **Last synced:** release 0.39 (`6bd794ea`), 2026-11-28, tests, scripts and bundled skills.
+- **Last synced:** release 0.39 (`6bd794ea`), 2026-11-28, tests, scripts and bundled skills; review trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`.
   The pull request number and merge SHA go in here once it is merged. The stamps are
   `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`; earlier syncs are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
@@ -126,8 +126,8 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   the toolkit's copies are at 0.39, the site's older ones at the 0.35 to 0.38 text):
   `AGENTS.md`, `PUBLISHING.md`, `scripts/deploy.sh`, `scripts/verify.mjs`, `tests/check_deploy.sh`.
   `package.json` stays with Dependabot: the toolkit's 0.39 has Wrangler 4.168.0, `@axe-core/playwright`
-  4.14.1 and `@types/node` 26.6.11, the site has 4.162.0, 4.14.0 and 24.19.2. From 4.168 Wrangler's login
-  asks for a billing permission; the owner decides when to take it. Also left: the rest of `SETUP.md`,
+  4.14.1 and `@types/node` 26.6.11, the site has 4.162.0, 4.14.0 and 24.19.2. The toolkit's `PUBLISHING.md` at 0.39 says that from 4.168 Wrangler's login
+  asks for a billing permission (not checked here); the owner decides when to take it. Also left: the rest of `SETUP.md`,
   `.github/workflows/ci.yml` and `dependabot.yml`, `public/_headers`, the rest of
   `scripts/hooks/pre-push` and `.claude/settings.json`, and three files the site does not have:
   `CROFTWEAVER-LICENSE.md`, `.gitattributes`, `.claude/hooks/git-stand.mjs`. Bundled skills the
