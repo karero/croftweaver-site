@@ -92,6 +92,12 @@ export const SUITES: {
     limit: 'The word list is short and fixed. It cannot tell whether a sentence is clear or true.',
   },
   {
+    file: 'language-versions', group: 'message', name: 'Language versions',
+    checks: 'Where a page lists versions in other languages, every version lists all the others and has the same headings per level and the same number of images. A number that differs is reported for the owner to judge.',
+    example: 'A German version with one heading fewer than the English one fails.',
+    limit: 'It compares counts, not wording or meaning, and a differing number is only a warning. It skips on a one-language site, as this one is.',
+  },
+  {
     file: 'email', group: 'publish', name: 'Email',
     checks: 'No plaintext email address in the served HTML.',
     example: 'An address typed straight into a page fails. It has to go through the component that hides it.',
