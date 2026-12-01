@@ -11,6 +11,7 @@ Evidence sent: php.net's supported-versions table, WordPress.org's requirements 
 |---|---|---|
 | 1 | `2f1934f` | Codex 138 s / 58,409; fresh-eyes (Sonnet) 52 s / 108,497 |
 | 2 (delta, `--verify`) | `030d3bc` | Codex 82 s / 35,991 |
+| 3 (delta: llms.txt and the content guide row) | `01e6e15` | Codex 66 s / 33,935 |
 
 | Sev | Round | Finding | Status | Evidence |
 |---|---|---|---|---|
@@ -18,8 +19,9 @@ Evidence sent: php.net's supported-versions table, WordPress.org's requirements 
 | RISK | 1 (fresh-eyes) | The text would read as stale after 31 December 2026 | fixed: the heading is a noun phrase and the body says php.net "lists security support ... until" | round 2 confirmed |
 | NIT | 1 (fresh-eyes) | "content you change a few times a year" is an invented threshold | fixed: "when you rarely change the site's content" | round 2 confirmed |
 | NIT | 1, 2 | "Many hosts offer it as a setting" has no source | fixed after round 2: "ask your host how to switch" | `c23a4c6`, the NIT's own suggested wording |
-| NIT | 1 (fresh-eyes) | The section sits before `#why`; a dated item ahead of evergreen text | open for Daniel: editorial, not changed | — |
+| NIT | 1 (fresh-eyes) | The section sits before `#why`; a dated item ahead of evergreen text | kept: Daniel chose to keep it after `#fit` (chat, 2026-12-01: "Yes, do both", on keeping the placement and naming the section in `llms.txt` and the content guide) | — |
+| RISK | 3 | The new `llms.txt` and content-guide lines repeat the 31 December 2026 date, and round 3's evidence held no php.net capture | refuted: round 3's evidence held only the page section by mistake; the date is php.net's table (round 1 evidence, READ 1, curl 2026-12-01T09:51Z: 8.2 security support until 31 Dec 2026), which rounds 1 and 2 verified | READ 1 |
 
 Codex round 1 found nothing on the first version. Its UNVERIFIABLE notes (the source pages are captures, not live reads) stand: a reviewer offline cannot fetch them.
 
-Checks on the final text (`c23a4c6`): `npm run check` (0 errors, 0 warnings), `npm run build`, the full `npx playwright test` (568 passed, 1 skipped: the language-versions spec, one language here) and `tests/check_analytics_gate.sh` (7 builds, passed). The push gate (`scripts/hooks/pre-push`) runs the check and the tests once more on the pushed head.
+Checks on the final text (`c23a4c6`): `npm run check` (0 errors, 0 warnings), `npm run build`, the full `npx playwright test` (568 passed, 1 skipped: the language-versions spec, one language here) and `tests/check_analytics_gate.sh` (7 builds, passed). After round 3 (`01e6e15`): `npm run check` (0 errors, 0 warnings), `npm run build` and the full `npx playwright test` (568 passed, 1 skipped, the same spec). The push gate (`scripts/hooks/pre-push`) runs the check and the tests once more on the pushed head.
