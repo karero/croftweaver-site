@@ -344,10 +344,10 @@ test('seo — plain() keeps line breaks apart and decodes each entity once', () 
 });
 
 // The check above passes for a page with no FAQ markup, so a deleted schema would quietly drop the
-// coverage. /established-sites and /from-wordpress carry their questions in markup: the same questions as the visible ones,
+// coverage. /established-sites, /from-wordpress and /from-wix carry their questions in markup: the same questions as the visible ones,
 // in the same order, each once, so a missing question fails here, and so does one copied into the data twice
 // (the markup and the page would repeat it together, and the comparison alone would pass).
-for (const path of ['/established-sites', '/from-wordpress']) {
+for (const path of ['/established-sites', '/from-wordpress', '/from-wix']) {
   test(`seo — ${path} keeps its FAQPage markup, the same questions as the visible ones`, async ({ page }) => {
     await page.goto(path);
     const [faq] = await faqMarkup(page);
