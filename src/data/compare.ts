@@ -162,7 +162,7 @@ export const GROUPS = [
     ],
     chooseThem: 'You want to design by pointing and dragging, or have the builder\'s AI make the site, you want hosting taken care of, and a recurring fee is fine.',
     chooseCroftweaver: 'You want the site as files in your own repository, and you are happy to work with an AI assistant in plain language instead of a visual editor.',
-    more: { href: '/from-wix', label: 'Leave Wix or Squarespace' },
+    more: { href: '/from-wix', label: 'Moving from Wix or Squarespace' },
   },
   {
     id: 'apps',
