@@ -21,17 +21,17 @@
     "prepare": "node scripts/wire-hooks.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.12",
-    "node-html-parser": "^9.0.5"
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "node-html-parser": "^9.0.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^24.19.2",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
     "typescript": "^6.0.3",
-    "wrangler": "4.162.0"
+    "wrangler": "4.169.0"
   },
   "allowScripts": {
     "sharp@0.34.5": true,
