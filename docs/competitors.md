@@ -380,3 +380,56 @@ Both repositories are public; each holds the brief, the prompt, the run's histor
 https://github.com/karero/compare-claude-code-alone and
 https://github.com/karero/compare-claude-code-croftweaver. One run each is an anecdote; the section
 says so, and that positioning, copy quality, Croftweaver's own publishing steps and later changes were not compared.
+
+## Rivals added on 1 December 2026
+
+**The question.** Market research (12 November to 1 December 2026) found rivals `/compare` did not
+name. Wix and Webflow now publish their own skills for AI coding assistants, so "built by your own
+AI assistant" no longer sets Croftweaver apart from them. Pages kept as files in the owner's
+repository still do against the hosted builders and Webflow's skills, and against Wix's skill for
+the content, which Wix keeps. They do not against the other skills: Omnia, Go for Launch and
+website-build-kit also leave an Astro project in git. So the page says this in the rows and the
+"choose it when" lines, not as a claim that Croftweaver alone does it. On 1 December 2026 the owner approved adding Omnia, website-rebuild-skill,
+Durable and Hostinger, and Wix's own skill with Webflow's skills and Go for Launch beside it.
+
+**How the rows are dated.** Each new row carries its own date, 1 December 2026, next to its
+statement (`checked` on the row in `src/data/compare.ts`). The rows around them keep their group's
+date: re-dating a whole group would mean reading every older row again, and on that day the Wix
+and Webflow pricing pages could not be read by an automated fetch.
+
+Each row restates the linked page, read on 1 December 2026. Prices are left off, as on the rest
+of the page.
+
+| Row | Group | Read | What the page says, in short quotes |
+|---|---|---|---|
+| Durable | Hosted website builders | https://durable.com/pricing and https://durable.com/ | Neither page says "small business"; the row says "website and business builder". "The complete AI business builder"; "#1 AI Website Builder"; "All plans include:" lists "Secure hosting"; a "Free" plan at $0, "Perfect for testing your business idea"; paid plans "Launch" and "Grow". No drag-and-drop editor named; "Website edit with AI". No export named. |
+| Hostinger Website Builder | Hosted website builders | https://www.hostinger.com/website-builder | "Drag, drop, and launch your website in minutes"; "Manual (drag-and-drop) and Agentic (vibe coding)"; every plan lists "Fast and secure web hosting"; "No, Hostinger's website builder isn't free."; "you can try it for free, with no card required and no time limit"; publishing needs a paid plan. The pricing URL `/pricing/website-builder` answered 404. |
+| Go for Launch | Skills | https://github.com/govsoftusa/go-for-launch (README, v0.5.0) and https://www.go4launch.org | README: "A toolbox for Astro sites"; the Webflow and WordPress workflows "are proven in production", other platforms "as alpha guidance"; a release gate of PageSpeed 100 for all four categories "on both mobile and desktop"; "Agent-driven maintenance" for Claude Desktop and ChatGPT Desktop; an `AGENTS.md` in the repo; "started and is sponsored by GovSoft"; MIT. go4launch.org: "For teams responsible for public Astro websites"; GovSoft also offers optional paid help. |
+| Omnia migration skill | Skills | https://www.useomnia.com/migrate | "Give it to your favorite coding agent"; works with "Claude Code, Codex, Omnia Agent" and other agents; from "Webflow, WordPress, Framer, Wix, Squarespace, Ghost or a headless CMS"; "always builds a static Astro site kept in git"; "deploy to Vercel, Netlify, Cloudflare or any static host"; "The skill itself is free and open source"; the repository link comes by email after a "Work email" form. No licence named, and no repository linked on Omnia's pages, so the row names no licence. Omnia's main product is an AI visibility platform (https://www.useomnia.com/). |
+| website-rebuild-skill | Skills | https://github.com/boyang-hu/website-rebuild-skill (README.en.md) | "Give your AI agent a URL and it rebuilds that website line by line"; reconstructs "the logic line by line from the minified code"; "pixel-by-pixel comparison"; "This skill is for study and research"; output defaults to "private + noindex + not deployed"; MIT. |
+| Wix Headless Kit | Skills | https://www.wix.com/headless/skill.md (read with curl, in full) | The skill's description: "Builds a new Wix site or puts the user's own site online, from a prompt"; "The pages are code in any web technology, and Wix runs the backend"; "putting them live on Wix hosting or on another host"; business features "include a store, bookings, rentals, events and tickets, a restaurant, a blog, a CMS, forms, members"; a site is done when "its content is in Wix". The repository https://github.com/wix/skills is MIT, but the linked page names no licence, so the row names none. No Wix price checked. |
+| Webflow skills | Skills | https://github.com/webflow/webflow-skills (README) | "A collection of Agent Skills for working with Webflow sites through the Webflow MCP server"; "Manage CMS content, audit site health, … build in Webflow Designer … and safely publish changes"; works with "Claude Code, Cursor, and others"; needs an "Active Webflow account with sites"; MIT. |
+
+**The "choose it when" lines** sum up those rows and add no fact: Wix's skill fits when you need a
+store, bookings or members and are happy for Wix to run the backend and keep that content;
+Webflow's when the site is on Webflow and stays there; Go for Launch when you run Astro sites to a
+strict release standard; the Omnia skill when you are moving off a hosted builder;
+website-rebuild-skill when you want a line-by-line rebuild of a site to study it. Croftweaver's
+own line in the skills group is unchanged: a clause saying it keeps every page as files in your
+repository was tried and dropped in review, because Omnia, Go for Launch and website-build-kit do
+too, and the card would have implied they do not.
+
+**The hosted group's wording** changed to fit Durable, whose AI makes the site (the section "AI
+website builder or AI coding assistant?" now counts such builders among the AI website builders): "or have the
+company's AI build the site", and "a recurring fee" instead of "a monthly or yearly fee", since
+Hostinger's plans are paid upfront for a term.
+
+**Left out.** The research also suggested a note that every builder now claims AI search; it was
+not in the owner's approval, so the page does not say it. Durable ("Drive high quality leads from
+Google AI and ChatGPT") and Hostinger ("automatically optimized for Google Search and AI search")
+do say it on their pages, if a later change wants it.
+
+**Seen while checking, not changed.** The Wondel.ai row (dated 14 October) says fifty-one skills
+and fourteen journeys; on 1 December 2026 the repository's README said "66 agent skills" and its
+GitHub description "50 skills + 12 guided journeys". The row keeps its own date; re-checking the
+older rows of the skills group is a follow-up.

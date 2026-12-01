@@ -989,11 +989,12 @@ test('seo — the privacy page names the analytics host in an element marked dat
 // ── /compare: every group, and the Claude Code section, links its sources in place and is dated ──
 // Site-specific (not in the shipped suite): /compare's rule is that every statement about another
 // product links the page it restates and carries the day it was read. This holds each group's row
-// links, the links in a group's sources note (`needs`), each group's own date, the hero's date, and
-// the Claude Code section's source link and date, and its comparison table, links and two dates, to
-// src/data/compare.ts. It does not check the positioning note's own date, the links in the guide at
-// the top, in that note, in the "Use them together" line and in the Claude Code section's list, or the
-// rest of the comparison's prose. Whether a value still matches its source stays a review job.
+// links, each row's own date where it has one, the links in a group's sources note (`needs`), each
+// group's own date, the hero's date, and the Claude Code section's source link and date, and its
+// comparison table, links and two dates, to src/data/compare.ts. It does not check the positioning
+// note's own date, the links in the guide at the top, in that note, in the "Use them together" line
+// and in the Claude Code section's list, or the rest of the comparison's prose. Whether a value
+// still matches its source stays a review job.
 test('seo — /compare links each row, each sources-note link and the Claude Code source in place, with their dates', async ({ page }) => {
   await page.goto('/compare');
   const hero = page.locator('section.hero time');
@@ -1008,6 +1009,14 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
     for (const [i, e] of g.examples.entries()) {
       const link = rows.nth(i).locator(`a[href="${e.url}"]`);
       await expect(link, `${g.id}: the row for ${e.name} does not link ${e.url}`).toHaveText(e.name);
+      // A row read on another day than its group carries that day next to its statement.
+      const rowTime = rows.nth(i).locator('time');
+      if ('checked' in e) {
+        await expect(rowTime, `${g.id}: the row for ${e.name}: its own date`).toHaveAttribute('datetime', e.checked.iso);
+        await expect(rowTime, `${g.id}: the row for ${e.name}: its own date`).toHaveText(e.checked.label);
+      } else {
+        await expect(rowTime, `${g.id}: the row for ${e.name} shows a date it does not have`).toHaveCount(0);
+      }
     }
     if ('needs' in g) {
       const note = section.locator('p.needs');
@@ -1016,8 +1025,8 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
       }
     }
     if ('checked' in g) {
-      await expect(section.locator('time'), `${g.id}: its own date`).toHaveAttribute('datetime', g.checked.iso);
-      await expect(section.locator('time'), `${g.id}: its own date`).toHaveText(g.checked.label);
+      await expect(section.locator('p.needs time'), `${g.id}: its own date`).toHaveAttribute('datetime', g.checked.iso);
+      await expect(section.locator('p.needs time'), `${g.id}: its own date`).toHaveText(g.checked.label);
     }
   }
   // The quoting paragraph, the section's first: the link and the date sit next to the quotes.

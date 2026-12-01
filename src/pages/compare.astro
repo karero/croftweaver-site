@@ -21,7 +21,7 @@ import { GROUPS, CHECKED, MESSAGE_FIRST, FIRST_CHECKED, GUIDE, BUILDER_OR_ASSIST
     <p class="note">
       In the groups below, every statement about another product restates what its
       own page says and links to it. Those links were checked on
-      <time datetime={CHECKED.iso}>{CHECKED.label}</time>, unless a group gives its own date.
+      <time datetime={CHECKED.iso}>{CHECKED.label}</time>, unless a group or a row gives its own date.
       Prices and plans change.
     </p>
     <div class="cta">
@@ -224,7 +224,7 @@ import { GROUPS, CHECKED, MESSAGE_FIRST, FIRST_CHECKED, GUIDE, BUILDER_OR_ASSIST
       <p>{group.what}</p>
       <ul class="examples" role="list">
         {group.examples.map((e) => (
-          <li><a href={e.url}>{e.name}</a><span>{e.fact}</span></li>
+          <li><a href={e.url}>{e.name}</a><span>{e.fact}{'checked' in e && <> Read on <time datetime={e.checked.iso}>{e.checked.label}</time>.</>}</span></li>
         ))}
       </ul>
       {'needs' in group && (
