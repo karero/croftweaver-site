@@ -1,5 +1,5 @@
 # DIFF review: the new page /from-wix
-Base `c3112f3` · depth: Normal · verdict: VERDICT_PLACEHOLDER · made by session `local_886c3dd4-8502-4dbd-8404-02ee33331e4f`, started by the Croftweaver manager `local_b167fc3a-03fc-48fb-89ed-3818dcde3251`
+Base `c3112f3` · depth: Normal · verdict: clean at `99972d1` (3 rounds, 22 finding rows: 3 BUG, 7 RISK, 8 NIT, 4 UNVERIFIABLE, one of them a repeat; every BUG and RISK fixed, or refuted as the owner's wording) · made by session `local_886c3dd4-8502-4dbd-8404-02ee33331e4f`, started by the Croftweaver manager `local_b167fc3a-03fc-48fb-89ed-3818dcde3251`
 
 Task: a new page, https://croftweaver.com/from-wix, on leaving Wix or Squarespace without losing email or Google rankings. It links from /start and the footer, and is added to `PAGES`, the positioning map, the FAQ markup check, the share cards, `llms.txt` and `POSITIONING.md`.
 
@@ -28,6 +28,7 @@ The claims sweep (`sweep_claims.sh --base origin/main` over the page, the FAQ da
 |---|---|---|
 | 1 | `787ef5b` | Codex 124 s / 69,865; fresh-eyes Sonnet 253 s / 197,636 (whole subagent) |
 | 2 | `b959b24` | Codex 110 s / 64,560 (verify) |
+| 3 | `99972d1` | Codex 68 s / 94,468 (verify): no BUG, RISK or NIT |
 
 | Sev | Round | Seat | Finding | Status | Evidence |
 |---|---|---|---|---|---|
@@ -51,5 +52,9 @@ The claims sweep (`sweep_claims.sh --base origin/main` over the page, the FAQ da
 | RISK | 2 | Codex | The proxy rule still rested on the toolkit's guide alone | fixed: the bullet now cites Cloudflare's proxy page: MX and TXT "are always DNS-only", and CNAME records "used for other purposes … should not be proxied" | READ 15 (round 3) |
 | RISK | 2 | Codex | Step 6's prompt still asked for "the export from the old provider" | fixed: "the records saved from the old provider" | READs 4, 8 |
 | — | 2 | Codex | Outside scope: the rankings wording has no measured evidence | not a new finding: round 1's RISK, refuted there; the headline is the owner's call | — |
+| UNVERIFIABLE | 3 | Codex | That all 68 addresses came from the five child sitemaps | settled after round 3: the five child sitemaps, fetched again at 2026-12-01T10:38Z (each HTTP 200), hold 32 + 6 + 14 + 7 + 9 = 68 `<loc>` entries, 68 unique, the same set as the dry run's `old-addresses.txt` | `curl` of each `<loc>` in the saved index, then a set comparison |
+| UNVERIFIABLE | 3 | Codex | That the stand-in server behaves like Cloudflare on matching, query strings and slashes | left open: the page says the trial ran on no real host, and the PR says the check ran against a stand-in | — |
+| UNVERIFIABLE | 3 | Codex | Custom nameservers on a locked Squarespace domain | as round 1: not tried; the PR says so | READ 14 |
+| — | 3 | Codex | Outside scope: the rankings wording | as rounds 1 and 2: the owner's call | — |
 
-Checks: CHECKS_PLACEHOLDER
+Checks on `99972d1`, after the last page edit: `npm run check` 0 errors, 0 warnings, 1 hint; `npm run build` complete; `npx playwright test` 583 passed, 1 skipped (`tests/language-versions.spec.ts:27`, a test that skips on a site without language versions, as on main).
