@@ -12,7 +12,7 @@ export const SQUARESPACE_NAMESERVERS = 'https://support.squarespace.com/hc/en-us
 export const WIX_FAQ: FaqItem[] = [
   {
     q: 'Will I lose my Google rankings?',
-    a: '<p>Nobody can promise that you keep them. What a move can do is keep every old address that matters working: the same address on the new site, or a permanent redirect (301) to the page that replaced it. The moves sheet holds one row per old address, and the check asks the new site for each of them before the switch, so an address on the list that leads nowhere is found before your visitors find it. Watch Search Console for a few weeks after the switch.</p>',
+    a: '<p>Nobody can promise that you keep them. What a move can do is keep every old address that matters working: the same address on the new site, or a permanent redirect (301) to the page that replaced it. The moves sheet holds one row per old page, and before the switch the check asks the new site for each address on the list, so one that leads nowhere is found before your visitors find it. Watch Search Console for a few weeks after the switch.</p>',
   },
   {
     q: 'Will my email stop working?',
@@ -20,7 +20,7 @@ export const WIX_FAQ: FaqItem[] = [
   },
   {
     q: 'Do I have to wait 60 days?',
-    a: `<p>Only to move the domain’s registration to another company. <a href="${WIX_NAMESERVERS}">Wix</a> lets you keep the domain registered there and use another provider’s nameservers, and names Cloudflare as an example. Squarespace calls a lock a hold on transfers, and says <a href="${SQUARESPACE_LOCKS}">a locked domain can still point to a site elsewhere</a>. So the site can move first, and the registration later.</p>`,
+    a: `<p>Only to move the domain’s registration to another company. <a href="${WIX_NAMESERVERS}">Wix</a> lets you keep the domain registered there and use another provider’s nameservers, and names Cloudflare as an example. Squarespace calls a lock a hold on transfers, and says <a href="${SQUARESPACE_LOCKS}">a locked domain can still point to a site elsewhere</a>; its help on changing nameservers names no lock that stops it. So the site can move first, and the registration later.</p>`,
   },
   {
     q: 'Can Croftweaver import my Wix or Squarespace site?',
