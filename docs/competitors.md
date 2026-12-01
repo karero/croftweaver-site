@@ -385,8 +385,11 @@ says so, and that positioning, copy quality, Croftweaver's own publishing steps 
 
 **The question.** Market research (12 November to 1 December 2026) found rivals `/compare` did not
 name. Wix and Webflow now publish their own skills for AI coding assistants, so "built by your own
-AI assistant" no longer sets Croftweaver apart; what does is that the pages stay as files in the
-owner's repository. On 1 December 2026 the owner approved adding Omnia, website-rebuild-skill,
+AI assistant" no longer sets Croftweaver apart from them. Pages kept as files in the owner's
+repository still do against the hosted builders and Webflow's skills, and against Wix's skill for
+the content, which Wix keeps. They do not against the other skills: Omnia, Go for Launch and
+website-build-kit also leave an Astro project in git. So the page says this in the rows and the
+"choose it when" lines, not as a claim that Croftweaver alone does it. On 1 December 2026 the owner approved adding Omnia, website-rebuild-skill,
 Durable and Hostinger, and Wix's own skill with Webflow's skills and Go for Launch beside it.
 
 **How the rows are dated.** Each new row carries its own date, 1 December 2026, next to its
@@ -399,7 +402,7 @@ of the page.
 
 | Row | Group | Read | What the page says, in short quotes |
 |---|---|---|---|
-| Durable | Hosted website builders | https://durable.com/pricing and https://durable.com/ | "The complete AI business builder"; "#1 AI Website Builder"; "All plans include:" lists "Secure hosting"; a "Free" plan at $0, "Perfect for testing your business idea"; paid plans "Launch" and "Grow". No drag-and-drop editor named; "Website edit with AI". No export named. |
+| Durable | Hosted website builders | https://durable.com/pricing and https://durable.com/ | Neither page says "small business"; the row says "website and business builder". "The complete AI business builder"; "#1 AI Website Builder"; "All plans include:" lists "Secure hosting"; a "Free" plan at $0, "Perfect for testing your business idea"; paid plans "Launch" and "Grow". No drag-and-drop editor named; "Website edit with AI". No export named. |
 | Hostinger Website Builder | Hosted website builders | https://www.hostinger.com/website-builder | "Drag, drop, and launch your website in minutes"; "Manual (drag-and-drop) and Agentic (vibe coding)"; every plan lists "Fast and secure web hosting"; "No, Hostinger's website builder isn't free."; "you can try it for free, with no card required and no time limit"; publishing needs a paid plan. The pricing URL `/pricing/website-builder` answered 404. |
 | Go for Launch | Skills | https://github.com/govsoftusa/go-for-launch (README, v0.5.0) and https://www.go4launch.org | README: "A toolbox for Astro sites"; the Webflow and WordPress workflows "are proven in production", other platforms "as alpha guidance"; a release gate of PageSpeed 100 for all four categories "on both mobile and desktop"; "Agent-driven maintenance" for Claude Desktop and ChatGPT Desktop; an `AGENTS.md` in the repo; "started and is sponsored by GovSoft"; MIT. go4launch.org: "For teams responsible for public Astro websites"; GovSoft also offers optional paid help. |
 | Omnia migration skill | Skills | https://www.useomnia.com/migrate | "Give it to your favorite coding agent"; works with "Claude Code, Codex, Omnia Agent" and other agents; from "Webflow, WordPress, Framer, Wix, Squarespace, Ghost or a headless CMS"; "always builds a static Astro site kept in git"; "deploy to Vercel, Netlify, Cloudflare or any static host"; "The skill itself is free and open source"; the repository link comes by email after a "Work email" form. No licence named, and no repository linked on Omnia's pages, so the row names no licence. Omnia's main product is an AI visibility platform (https://www.useomnia.com/). |
@@ -412,9 +415,12 @@ store, bookings or members and are happy for Wix to run the backend and keep tha
 Webflow's when the site is on Webflow and stays there; Go for Launch when you run Astro sites to a
 strict release standard; the Omnia skill when you are moving off a hosted builder;
 website-rebuild-skill when you want a line-by-line rebuild of a site to study it. Croftweaver's
-line in the skills group now also says it keeps every page as files in your own repository.
+own line in the skills group is unchanged: a clause saying it keeps every page as files in your
+repository was tried and dropped in review, because Omnia, Go for Launch and website-build-kit do
+too, and the card would have implied they do not.
 
-**The hosted group's wording** changed to fit Durable, whose AI makes the site: "or have the
+**The hosted group's wording** changed to fit Durable, whose AI makes the site (the section "AI
+website builder or AI coding assistant?" now counts such builders among the AI website builders): "or have the
 company's AI build the site", and "a recurring fee" instead of "a monthly or yearly fee", since
 Hostinger's plans are paid upfront for a term.
 

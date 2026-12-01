@@ -1,8 +1,8 @@
 // /compare: alternatives to Croftweaver, in five groups. The rule (CONTENT_GUIDE.md):
 // comparisons are factual, sourced and dated. Every `fact` below restates what the
-// linked page says about its own product, in this site's words, as of CHECKED, or as of
-// the group's own `checked` where it has one, or the row's own `checked` where it has one. Nothing here says what another product
-// lacks. Re-check every link a date covers before changing that date.
+// linked page says about its own product, in this site's words, as of the row's own
+// `checked` where it has one, else its group's `checked`, else CHECKED. Nothing here says
+// what another product lacks. Re-check every link a date covers before changing that date.
 export const CHECKED = { iso: '2026-10-14', label: '14 October 2026' } as const;
 // Rows added on 1 December 2026 carry this date; the rows around them keep theirs.
 // Sources and quotes: docs/competitors.md, "Rivals added on 1 December 2026".
@@ -98,7 +98,7 @@ export const GUIDE = [
 // The section "AI website builder or AI coding assistant?" on /compare, after the guide. It sums up
 // the groups and the sections it links, restating their lines.
 export const BUILDER_OR_ASSISTANT = {
-  what: 'Both start from what you write in plain language. On this page, the AI website builders are the AI app builders: you describe the site in a chat, and the service builds it and runs it. Claude Code, an AI coding assistant, works in your project: it reads your codebase, edits files and runs commands.',
+  what: 'Both start from what you write in plain language. On this page, the AI website builders are the AI app builders, and the hosted website builders whose own AI makes the site: you describe the site, and the service builds it and runs it. Claude Code, an AI coding assistant, works in your project: it reads your codebase, edits files and runs commands.',
   builder: {
     text: 'You want the site built and run for you from a chat, or you need an application: accounts, stored data, a checkout.',
     links: [{ label: 'AI app builders', href: '#apps' }],
@@ -157,7 +157,7 @@ export const GROUPS = [
       { name: 'Squarespace', url: 'https://www.squarespace.com/pricing', fact: 'A website builder with templates and shop features. Paid plans and a free trial.' },
       { name: 'Webflow', url: 'https://webflow.com/pricing', fact: 'A visual website builder. Paid site plans and a free starter plan.' },
       { name: 'Framer', url: 'https://www.framer.com/pricing', fact: 'A website builder and design tool. Paid plans and a free plan.' },
-      { name: 'Durable', url: 'https://durable.com/pricing', fact: 'An AI website builder for small businesses: its AI makes the site, and Durable hosts it. Paid plans and a free plan for trying it.', checked: DEC_1 },
+      { name: 'Durable', url: 'https://durable.com/pricing', fact: 'An AI website and business builder: its AI makes the site, and Durable hosts it. Paid plans and a free plan for trying it.', checked: DEC_1 },
       { name: 'Hostinger Website Builder', url: 'https://www.hostinger.com/website-builder', fact: 'A drag-and-drop website builder with AI, hosting included. Paid plans; you can try it for free until you publish.', checked: DEC_1 },
     ],
     chooseThem: 'You want to design by pointing and dragging, or have the builder\'s AI make the site, you want hosting taken care of, and a recurring fee is fine.',
@@ -192,7 +192,7 @@ export const GROUPS = [
     what: 'Instructions that an assistant such as Claude Code follows. This is the group Croftweaver belongs to.',
     examples: [
       { name: 'website-build-kit', url: 'https://github.com/nurkamol/website-build-kit', fact: 'A method and an Astro starter on Cloudflare Workers for marketing sites, with a playbook for moving a WordPress site to Astro. MIT licence.' },
-      { name: 'Go for Launch', url: 'https://github.com/govsoftusa/go-for-launch', fact: 'Documentation, checklists, templates and verifiers for converting sites to Astro (Webflow and WordPress tested in production, other platforms in alpha) and running them, with a PageSpeed score of 100 on mobile and desktop as the release gate, and guidance for maintenance by AI agents. Started and sponsored by GovSoft. MIT licence.', checked: DEC_1 },
+      { name: 'Go for Launch', url: 'https://github.com/govsoftusa/go-for-launch', fact: 'Documentation, checklists, templates and verifiers for converting sites to Astro (Webflow and WordPress tested in production, other platforms in alpha) and running them, with PageSpeed scores of 100 in all four categories, on mobile and desktop, as the release gate, and guidance for maintenance by AI agents. Started and sponsored by GovSoft. MIT licence.', checked: DEC_1 },
       { name: 'Omnia migration skill', url: 'https://www.useomnia.com/migrate', fact: 'A skill for Claude Code, Codex and other agents that moves a site from Webflow, WordPress, Framer, Wix, Squarespace, Ghost or a headless CMS to a static Astro site kept in git, for any static host. Free; the link to it comes by email.', checked: DEC_1 },
       { name: 'website-rebuild-skill', url: 'https://github.com/boyang-hu/website-rebuild-skill', fact: 'A skill that rebuilds an existing website line by line from its published code, for study and research, and checks the rebuild against the original down to the pixel. MIT licence.', checked: DEC_1 },
       { name: 'Wix Headless Kit', url: 'https://www.wix.com/headless/skill.md', fact: 'Wix\'s own skill for an AI coding assistant. It builds a site from a prompt: the pages are code in any web technology, and Wix runs the backend, such as a store, bookings, members or a blog, with their content kept in Wix. The pages go live on Wix hosting or another host.', checked: DEC_1 },
@@ -206,7 +206,7 @@ export const GROUPS = [
     // Added 2026-10-20: Croftweaver now has its own WordPress page, so the WordPress clause
     // above points there too. website-build-kit's playbook is still a sourced fact.
     themMore: { lead: 'Croftweaver\'s own route off WordPress:', href: '/from-wordpress', label: 'From WordPress to Astro' },
-    chooseCroftweaver: 'You want one suite that builds the site, keeps every page as files in your own repository, does the search and AI work by default, runs its tests before each push and on each pull request, and includes tools that read your Search Console data and point to the next edits. Its checks and measurements also work on a site that is already live, on any stack, without a rebuild; the ready-made test suite needs the Croftweaver starter.',
+    chooseCroftweaver: 'You want one suite that builds the site, does the search and AI work by default, runs its tests before each push and on each pull request, and includes tools that read your Search Console data and point to the next edits. Its checks and measurements also work on a site that is already live, on any stack, without a rebuild; the ready-made test suite needs the Croftweaver starter.',
     more: { href: '/established-sites', label: 'Croftweaver for established sites' },
     // Owner decision, 2026-10-14: present Croftweaver as the layer that builds and tests
     // the website, next to marketingskills, not as its rival. The clause about

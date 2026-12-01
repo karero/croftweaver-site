@@ -993,7 +993,8 @@ test('seo — the privacy page names the analytics host in an element marked dat
 // group's own date, the hero's date, and the Claude Code section's source link and date, and its
 // comparison table, links and two dates, to src/data/compare.ts. It does not check the positioning
 // note's own date, the links in the guide at the top, in that note, in the "Use them together" line
-// and in the Claude Code section's list, or the rest of the comparison's prose. Whether a value still matches its source stays a review job.
+// and in the Claude Code section's list, or the rest of the comparison's prose. Whether a value
+// still matches its source stays a review job.
 test('seo — /compare links each row, each sources-note link and the Claude Code source in place, with their dates', async ({ page }) => {
   await page.goto('/compare');
   const hero = page.locator('section.hero time');
@@ -1024,8 +1025,8 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
       }
     }
     if ('checked' in g) {
-      await expect(section.locator('time'), `${g.id}: its own date`).toHaveAttribute('datetime', g.checked.iso);
-      await expect(section.locator('time'), `${g.id}: its own date`).toHaveText(g.checked.label);
+      await expect(section.locator('p.needs time'), `${g.id}: its own date`).toHaveAttribute('datetime', g.checked.iso);
+      await expect(section.locator('p.needs time'), `${g.id}: its own date`).toHaveText(g.checked.label);
     }
   }
   // The quoting paragraph, the section's first: the link and the date sit next to the quotes.
