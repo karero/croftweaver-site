@@ -1,5 +1,5 @@
-# DIFF review: links to /from-wix from home, /compare and /from-wordpress
-Base `d2283cf` · depth: Normal · verdict: clean at `b528bdc` (2 rounds, 6 finding rows: 3 RISK, 2 NIT, 1 UNVERIFIABLE; every RISK fixed) · made by the Croftweaver manager `local_b167fc3a-03fc-48fb-89ed-3818dcde3251`
+# DIFF review: links to /from-wix, and its rankings wording
+Base `d2283cf` · depth: Normal · verdict: clean at `1e643bf` (4 rounds, 12 finding rows: 2 BUG, 3 RISK, 2 NIT, 5 UNVERIFIABLE; every BUG and RISK fixed) · made by the Croftweaver manager `local_b167fc3a-03fc-48fb-89ed-3818dcde3251`
 
 Task: the rest of row 1 in the market research list (`site-changes.md`): link the new page https://croftweaver.com/from-wix from the home page, /compare and /from-wordpress. /start already links to it (#215).
 
@@ -22,10 +22,27 @@ Evidence sent: READ 1, the title, description and H1 of `src/pages/from-wix.astr
 
 Clean: findings 1 to 3 verified fixed, 4 and 5 verified as kept on their stated grounds. Finding 6 still open until the re-run (below).
 
-Outside scope, reported and not fixed here: the /from-wix H1, its section heading and the /start link text still promise keeping Google rankings, while the page's FAQ says nobody can promise that. That wording came with #215 and is the owner's call.
+Outside scope, reported and not fixed here: the /from-wix H1, its section heading and the /start link text still promise keeping Google rankings, while the page's FAQ says nobody can promise that. That wording came with #215; the owner asked to fix it (rounds 3 and 4).
 
-## Checks on the final commit
+## Checks
 
-At `b528bdc`: `npm run check` passed (exit 0), `npm run build` ok, the built `index.html` and `compare.html` each hold the new link text once, `npx playwright test` 583 passed and 1 skipped. The first run, before the rebase onto `d2283cf`, had one failure in `tests/phone-images.spec.ts` on /security, a page this change does not touch; both runs since passed.
+At `b528bdc` (the links, before rounds 3 and 4): `npm run check` passed (exit 0), `npm run build` ok, the built `index.html` and `compare.html` each hold the new link text once, `npx playwright test` 583 passed and 1 skipped. The first run, before the rebase onto `d2283cf`, had one failure in `tests/phone-images.spec.ts` on /security, a page this change does not touch; both runs since passed.
 
-Cost: 73,911 Codex tokens over 2 rounds; fresh eyes 95,056 tokens (Sonnet).
+## Round 3 (Codex, base `9e5f796`): the rankings wording
+
+The owner asked to fix the /from-wix rankings promise too and approved the new wording in chat: the H1 now reads "Leave Wix or Squarespace: keep your email, and give your Google rankings their best chance", the section heading "Google rankings: one row per old page", the /start link "Leave Wix or Squarespace with your email intact", and the `llms.txt` line and the description no longer promise rankings. The title stays "Leave Wix or Squarespace: email and rankings", a list of topics: the first new title broke the 60-character limit in `tests/seo.spec.ts`.
+
+| # | Kind | Finding | Disposition |
+|---|---|---|---|
+| 7 | BUG | `llms.txt`: "every old address answering" overstates the move; the page lets you retire addresses | Fixed: "the old addresses that matter still answering" |
+| 8 | BUG | Description: "redirect each old page" contradicts keep, move or retire | Fixed: "copy the mail records first, then redirect the moved pages" (155 characters) |
+| 9 | UNVERIFIABLE | Toolkit and provider behaviour behind the page | Unchanged page content, reviewed in #215's gate |
+| 10 | UNVERIFIABLE | "their best chance" has no measured comparison | Kept: plain-language framing the owner approved; the FAQ's disclaimer stays |
+| 11 | UNVERIFIABLE | Test counts had no log | Full suite runs in the pre-push hook and CI |
+| 12 | UNVERIFIABLE | Owner approval not shown to the reviewer | The approval is in the manager's chat |
+
+## Round 4 (Codex, `--verify`, earned by `address-promise`)
+
+Clean: findings 7 and 8 verified fixed; 9 to 12 unchanged.
+
+Cost: 177,328 Codex tokens over 4 rounds (the gate's log); fresh eyes 95,056 tokens (Sonnet).
