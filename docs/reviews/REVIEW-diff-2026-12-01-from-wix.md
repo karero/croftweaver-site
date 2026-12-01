@@ -16,6 +16,8 @@ Round 2 added three READs:
 - READ 13: the trial's sitemap and address counts.
 - READ 14: the Squarespace nameserver page's disconnect and reset lines, and that the page has no line with "lock".
 
+Round 3 added READ 15: Cloudflare's page on proxy status, whole.
+
 The claims sweep (`sweep_claims.sh --base origin/main` over the page, the FAQ data, /start and `llms.txt`) listed 59 sentences. Each was checked against the READs before round 1. Four were narrowed:
 - the export guide's image warning, which is about a WordPress import;
 - Squarespace's contact-change lock, which depends on the registrar;
@@ -25,6 +27,7 @@ The claims sweep (`sweep_claims.sh --base origin/main` over the page, the FAQ da
 | Round | Head | Seconds, tokens |
 |---|---|---|
 | 1 | `787ef5b` | Codex 124 s / 69,865; fresh-eyes Sonnet 253 s / 197,636 (whole subagent) |
+| 2 | `b959b24` | Codex 110 s / 64,560 (verify) |
 
 | Sev | Round | Seat | Finding | Status | Evidence |
 |---|---|---|---|---|---|
@@ -44,5 +47,9 @@ The claims sweep (`sweep_claims.sh --base origin/main` over the page, the FAQ da
 | NIT | 1 | fresh-eyes | The page's header comment named a private local folder in a public repo | fixed: "the owner's market research" | — |
 | NIT | 1 | fresh-eyes | "What does not come along" named only Wix and said "stay on Wix", while the fit card names a Squarespace shop and says "stay where you are" | fixed: "Nor does a Squarespace shop", and "stay where you are" | — |
 | UNVERIFIABLE | 1 | fresh-eyes | That Squarespace allows custom nameservers while a domain is locked | narrowed: the page and FAQ now add only that Squarespace's nameserver help "names no lock that stops it"; not tried on a locked domain, and the PR says so | READ 14 |
+| BUG | 2 | Codex | `llms.txt` still said "one row per old address" | fixed: "one row per old page" | as round 1's BUG |
+| RISK | 2 | Codex | The proxy rule still rested on the toolkit's guide alone | fixed: the bullet now cites Cloudflare's proxy page: MX and TXT "are always DNS-only", and CNAME records "used for other purposes … should not be proxied" | READ 15 (round 3) |
+| RISK | 2 | Codex | Step 6's prompt still asked for "the export from the old provider" | fixed: "the records saved from the old provider" | READs 4, 8 |
+| — | 2 | Codex | Outside scope: the rankings wording has no measured evidence | not a new finding: round 1's RISK, refuted there; the headline is the owner's call | — |
 
 Checks: CHECKS_PLACEHOLDER

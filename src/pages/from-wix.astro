@@ -19,6 +19,7 @@ const SQ_IMAGES = 'https://support.squarespace.com/hc/en-us/articles/205814028-I
 const SQ_SITEMAP = 'https://support.squarespace.com/hc/en-us/articles/206543547-View-your-site-map';
 const SQ_TRANSFER = 'https://support.squarespace.com/hc/en-us/articles/205812338';
 const CF_SETUP = 'https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/';
+const CF_PROXY = 'https://developers.cloudflare.com/dns/proxy-status/';
 
 const fits = [
   'Your site is pages and posts: a club, a practice, a small business, a non-profit, a portfolio.',
@@ -67,7 +68,7 @@ const move = [
   {
     title: 'Move the DNS, mail records first',
     text: 'Cloudflare reads the domain’s records when you add it. Your assistant compares that list with the records you saved from Wix or Squarespace, entry by entry, twice, and you change the nameservers only when the two agree. Do this on launch day: at the switch, the domain leaves the old site. The section on email below has the details.',
-    say: 'Compare the DNS records Cloudflare imported with the export from the old provider, entry by entry.',
+    say: 'Compare the DNS records Cloudflare imported with the records saved from the old provider, entry by entry.',
   },
   {
     title: 'Launch, then watch',
@@ -156,7 +157,7 @@ const move = [
     <ul class="steps">
       <li><strong>Save the records first.</strong> Copy every one of the domain’s records from Wix or Squarespace before anything changes. Wix asks you to export them; for Squarespace, its help on transfers suggests a screenshot (<a href={SQ_TRANSFER}>Squarespace’s help</a>).</li>
       <li><strong>Compare twice.</strong> Cloudflare says its scan is not guaranteed to find every record (<a href={CF_SETUP}>Cloudflare’s docs</a>). Your assistant compares its list with the records you saved, entry by entry, twice: every MX record, every TXT record (SPF, DKIM, DMARC, verification), and the CNAME and SRV records of the mail service. You send a screenshot of the final list for one more look.</li>
-      <li><strong>Mail records stay grey.</strong> Only the website’s own addresses go through Cloudflare’s proxy. Mail records, and the CNAME records of mail and other services, stay DNS only.</li>
+      <li><strong>Mail records stay grey.</strong> Cloudflare’s proxy is for the records that serve the website. MX and TXT records are always DNS only, and Cloudflare says a CNAME used for anything else should not be proxied (<a href={CF_PROXY}>Cloudflare’s docs</a>). So the CNAME records of your mail service stay DNS only too.</li>
       <li><strong>DNSSEC off first.</strong> If DNSSEC is on at the old provider, turn it off before the nameservers change. Cloudflare warns that otherwise the domain can become unreachable.</li>
       <li><strong>A way back.</strong> Lower the records’ TTL a day ahead, and keep the old plan until the move has settled. Both builders let you reset the nameservers to theirs.</li>
       <li><strong>Then switch, launch, and test.</strong> Only when the lists agree do you change the nameservers, on the day the new site launches: the old site leaves the domain at that moment. Wix asks you to unassign the domain from the Wix site first, and Squarespace says the domain disconnects from your site. Afterwards, send a test email in both directions.</li>
