@@ -164,6 +164,31 @@ const cannotSee = [
     </div>
   </section>
 
+  <section class="wrap" id="php">
+    <h2>PHP 8.2: official security fixes until 31 December 2026</h2>
+    <p>
+      WordPress runs on PHP. The PHP project lists security support for PHP 8.2 until
+      31 December 2026, and for PHP 8.3 until 31 December 2027
+      (<a href="https://www.php.net/supported-versions.php">php.net</a>). WordPress.org
+      recommends PHP 8.3 or newer (<a href="https://wordpress.org/about/requirements/">its
+      requirements page</a>).
+    </p>
+    <p>
+      On 1 December 2026, 53% of the WordPress sites in
+      <a href="https://wordpress.org/about/stats/">WordPress.org’s statistics</a> ran PHP 8.2
+      or older. The figure counts only sites that check in with WordPress.org for updates.
+      It shows the PHP version, not whether a host keeps that version patched itself.
+    </p>
+    <p>
+      If your site runs PHP 8.2 or older, try a newer PHP first, on a copy of the site: ask
+      your host how to switch. An old theme or plugin can break on a newer PHP. A move to a static site makes sense when the upgrade breaks something and
+      nobody will pay to fix it, or when you rarely change the site’s content. A static site
+      runs no PHP and no plugins on the server. The build still
+      uses packages from npm, which need updates of their own (see
+      <a href="#changes">What changes on a static Astro site</a>).
+    </p>
+  </section>
+
   <section class="wrap" id="why">
     <h2>Why owners leave WordPress</h2>
     <p>
@@ -320,7 +345,8 @@ const cannotSee = [
     </div>
     <p class="aside">
       The example prompts use example.com. We checked the outside pages and their figures on
-      <time datetime="2026-10-18">18 October 2026</time>; the helper’s trial run above is dated
+      <time datetime="2026-10-18">18 October 2026</time>, and those in the PHP section on
+      <time datetime="2026-12-01">1 December 2026</time>; the helper’s trial run above is dated
       <time datetime="2026-10-20">20 October 2026</time>.
     </p>
   </section>
