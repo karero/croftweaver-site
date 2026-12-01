@@ -254,7 +254,7 @@ export const LOG: readonly Entry[] = [
     asked: 'Bring the site’s tests, scripts and bundled skills up to toolkit 0.39.',
     pr: 'https://github.com/karero/croftweaver-site/pull/207', checks: '568 tests; 1 skipped; review by Codex and GLM 5.3 at High depth, 1 round' },
   { kind: 'change', date: '2026-11-28', title: 'The site brought up to release 0.39',
-    asked: 'Bring /skills, /roadmap and /start up to Croftweaver 0.39.',
+    asked: 'Bring /skills, /roadmap, /start and /positioning up to Croftweaver 0.39.',
     pr: 'https://github.com/karero/croftweaver-site/pull/209', checks: '568 tests; 1 skipped; review by Codex at Normal depth, 3 rounds' },
   { kind: 'observation', date: '2026-11-30', title: 'Three more weeks, and still no assistant names it',
     seen: 'In the weekly AI checks of 16, 23 and 30 November, none of the answers to the two questions that do not name Croftweaver named it: 45 answers on 16 November, when one call failed, and 46 on each of the other two days. From 11 October to 28 November, Google showed croftweaver.com 761 times and it got 5 clicks.',
