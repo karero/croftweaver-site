@@ -36,6 +36,7 @@ export const PAGES = [
   '/roadmap',
   '/established-sites',
   '/from-wordpress',
+  '/from-wix',
   '/ai-website-seo-checklist',
   '/what-it-runs-on',
   '/partner-assets',
