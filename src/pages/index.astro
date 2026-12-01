@@ -227,6 +227,10 @@ const maintainerSchema = { '@context': 'https://schema.org', ...maintainerSchema
         <dd>Croftweaver itself is free and MIT-licensed, a GitHub account and a Cloudflare account are free to open, and <a href="#cost">Cloudflare's free plan hosts the site</a>. You still pay for your domain. Your AI assistant can cost money, and so can the optional weekly AI check.</dd>
       </div>
       <div>
+        <dt>Will my site go offline if I stop paying?</dt>
+        <dd>Not because of Croftweaver: it has no subscription. Your code sits in your own GitHub account, and the site runs on Cloudflare's free plan in your own Cloudflare account. Your domain is the bill to keep paying: let it lapse, and your site goes offline at that address. At <a href="https://developers.cloudflare.com/registrar/faq/">Cloudflare's own registrar</a>, a parking page replaces it 30 days after the domain expires. Stop paying for your AI assistant or the optional weekly AI check, and the site stays up; you make the next change by hand or with another assistant. And if a card fails on a paid Cloudflare plan, the account <a href="https://developers.cloudflare.com/billing/troubleshoot/troubleshoot-failed-payments/">moves to the free plan after five days</a>, and Cloudflare says that does not suspend your website.</dd>
+      </div>
+      <div>
         <dt>Is it safe to install?</dt>
         <dd>The skills are plain text instructions and small scripts in a public repository, so you or your assistant can read every one before you install it. You can check that a download arrived intact, and the one-line installer does that check for you. In its default settings, Claude Code asks before it runs a command. The site it builds is static files, with no database and no user accounts.</dd>
       </div>
