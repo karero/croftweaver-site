@@ -77,6 +77,7 @@ PAGES: list[tuple[str, str, list[str]]] = [
     ("roadmap", "Roadmap", ["What is missing, what comes next,", "and what stays out on purpose."]),
     ("established-sites", "Croftweaver for established sites", ["Know what to fix.", "Check what changed."]),
     ("from-wordpress", "From WordPress to Astro", ["Count the old site first,", "check every old address after."]),
+    ("from-wix", "Leave Wix or Squarespace", ["Keep your email working,", "and every old address."]),
     ("ai-website-seo-checklist", "SEO checklist for AI-built websites", ["Eight checks, the test behind each,", "and what a pass does not prove."]),
     ("what-it-runs-on", "What it runs on", ["Astro, Cloudflare and GitHub:", "what each does and what it costs."]),
     ("positioning", "Positioning first", ["What your site says,", "decided before the copy."]),

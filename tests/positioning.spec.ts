@@ -48,6 +48,7 @@ export const POSITIONING: Record<string, TermRule | SurfaceRule> = {
   '/roadmap': { term: 'roadmap' },
   '/established-sites': { term: 'established sites' },
   '/from-wordpress': { term: 'WordPress to Astro' },
+  '/from-wix': { term: 'Wix or Squarespace' },
   '/ai-website-seo-checklist': { term: 'SEO checklist for AI-built websites', body: ['vibe coded website SEO issues'] },
   '/what-it-runs-on': { term: 'what it runs on', body: ['tech stack'] },
   '/partner-assets': { term: 'partner assets' },
