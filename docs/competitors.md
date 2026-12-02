@@ -435,6 +435,6 @@ bestselling books and industry style guides, plus 14 **metaskills** — guided j
 "Available Skills" table lists 52 skills and 14 guided journeys, `create-website` still
 "Orchestrates 10 skills", and the repository has a `LICENSE` file that GitHub reports as MIT. The
 row now says fifty-two skills and fourteen journeys and carries its own date. The repository's
-GitHub description ("50 skills + 12 guided journeys") is older than its README; the row follows the
+GitHub description ("50 skills + 12 guided journeys") differs from its README; the row follows the
 README. The other older rows of the skills group (claude-seo, geo-seo-claude, marketingskills,
 website-build-kit and the rest) were not re-read; that is still a follow-up.
