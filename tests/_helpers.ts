@@ -33,6 +33,7 @@ export const PAGES = [
   '/positioning',
   '/why',
   '/compare',
+  '/claude-code-website',
   '/roadmap',
   '/established-sites',
   '/from-wordpress',

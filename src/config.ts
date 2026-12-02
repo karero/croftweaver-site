@@ -94,6 +94,7 @@ export const FOOTER: { heading: string; links: { label: string; href: string }[]
     links: [
       { label: 'Why', href: '/why' },
       { label: 'Alternatives', href: '/compare' },
+      { label: 'Claude Code website', href: '/claude-code-website' },
       { label: 'Positioning', href: '/positioning' },
       { label: 'Proof', href: '/proof' },
       { label: 'More proof', href: '/more-proof' },

@@ -991,10 +991,10 @@ test('seo — the privacy page names the analytics host in an element marked dat
 // product links the page it restates and carries the day it was read. This holds each group's row
 // links, each row's own date and own link to a page of this site where it has them, the links in a
 // group's sources note (`needs`), each group's own date, the hero's date, and the Claude Code
-// section's source link and date, and its comparison table, links and two dates, to
-// src/data/compare.ts. It does not check the positioning note's own date, the links in the guide at
-// the top, in that note, in the "Use them together" line and in the Claude Code section's list, or
-// the rest of the comparison's prose. Whether a value still matches its source stays a review job.
+// section's source link and date to src/data/compare.ts, and keeps the section's two old anchors on
+// its summaries, linking the full tests. It does not check the positioning note's own date, the links
+// in the guide at the top, in that note, in the "Use them together" line and in the Claude Code
+// section's list, or the summaries' prose. Whether a value still matches its source stays a review job.
 test('seo — /compare links each row, each sources-note link and the Claude Code source in place, with their dates', async ({ page }) => {
   await page.goto('/compare');
   const hero = page.locator('section.hero time');
@@ -1040,10 +1040,31 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
   await expect(ccLink, 'the Claude Code source link has the wrong text').toHaveText(CLAUDE_CODE.label);
   await expect(quoting.locator('time'), 'the Claude Code quotes: their date').toHaveAttribute('datetime', CLAUDE_CODE_CHECKED.iso);
   await expect(quoting.locator('time'), 'the Claude Code quotes: their date').toHaveText(CLAUDE_CODE_CHECKED.label);
+  // Old links to the two tests land on their summaries, which link the full tests and their limits.
+  for (const id of ['one-comparison', 'one-change']) {
+    await expect(page.locator(`section#claude-code #${id}`), `the anchor #${id} on /compare`).toHaveCount(1);
+  }
+  const closing = page.locator('section#claude-code #one-change ~ p').last();
+  await expect(closing.locator('a[href="/claude-code-website"]'), 'the summary links the full tests').toHaveCount(1);
+  await expect(closing.locator('a[href="/claude-code-website#limits"]'), 'the summary links their limits').toHaveCount(1);
+});
+
+// ── /claude-code-website: the two tests, from src/data/compare.ts ──
+// Site-specific: the two tables moved here from /compare on 2 December 2026, with their notes. This
+// holds the quote's source link and date, every column head and row of both tables, in order, and the
+// sites, repositories and dates in the note after each table, to src/data/compare.ts. It does not check
+// the running text, which repeats or derives from the tables: that stays a review job.
+test('seo — /claude-code-website shows both tests from the data, with their links and dates', async ({ page }) => {
+  await page.goto('/claude-code-website');
+  const quoting = page.locator('section#website-builder > p').first();
+  const ccLink = quoting.locator(`a[href="${CLAUDE_CODE.url}"]`);
+  await expect(ccLink, 'the Claude Code quote does not link its source').toHaveCount(1);
+  await expect(ccLink, 'the Claude Code source link has the wrong text').toHaveText(CLAUDE_CODE.label);
+  await expect(quoting.locator('time'), 'the Claude Code quote: its date').toHaveAttribute('datetime', CLAUDE_CODE_CHECKED.iso);
+  await expect(quoting.locator('time'), 'the Claude Code quote: its date').toHaveText(CLAUDE_CODE_CHECKED.label);
   // The comparison: the column heads and every row of the data in the table, in order; both sites and
   // both repositories linked with their labels; both dates.
-  const runHeads = page.locator('#runs-comparison thead th');
-  for (const [j, r] of RUNS.entries()) await expect(runHeads.nth(j + 1), `comparison column ${j + 1}`).toHaveText(r.name);
+  await expect(page.locator('#runs-comparison thead th'), 'the comparison column heads').toHaveText(['Measure', ...RUNS.map((r) => r.name)]);
   const runRows = page.locator('#runs-comparison tbody tr');
   await expect(runRows, 'the comparison table rows').toHaveCount(RUN_ROWS.length);
   for (const [i, row] of RUN_ROWS.entries()) {
@@ -1062,8 +1083,7 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
   await expect(runNote.locator('time').nth(1), 'the comparison: the day of the PageSpeed runs').toHaveAttribute('datetime', RUNS_PAGESPEED.iso);
   await expect(runNote.locator('time').nth(1), 'the comparison: the day of the PageSpeed runs').toHaveText(RUNS_PAGESPEED.label);
   // The maintenance test, the same way: heads, every row in order, its pages and branches linked, its dates.
-  const maintHeads = page.locator('#maintenance-comparison thead th');
-  for (const [j, r] of MAINT_RUNS.entries()) await expect(maintHeads.nth(j + 1), `maintenance column ${j + 1}`).toHaveText(r.name);
+  await expect(page.locator('#maintenance-comparison thead th'), 'the maintenance column heads').toHaveText(['Measure', ...MAINT_RUNS.map((r) => r.name)]);
   const maintRows = page.locator('#maintenance-comparison tbody tr');
   await expect(maintRows, 'the maintenance table rows').toHaveCount(MAINT_ROWS.length);
   for (const [i, row] of MAINT_ROWS.entries()) {

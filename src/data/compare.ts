@@ -23,9 +23,10 @@ export const MESSAGE_FIRST = [
   { name: 'website-build-kit', url: 'https://github.com/nurkamol/website-build-kit', fact: 'opens its method with discovery' },
 ] as const;
 
-// The section "Claude Code on its own, or with Croftweaver" quotes Claude Code's own overview, word
-// for word, read on CLAUDE_CODE_CHECKED. Its list restates this site's own pages, each linked there.
-export const CLAUDE_CODE_CHECKED = { iso: '2026-10-26', label: '26 October 2026' } as const;
+// The section "Claude Code on its own, or with Croftweaver" on /compare, and the section "Is Claude Code
+// a website builder?" on /claude-code-website, quote Claude Code's own overview, word for word, read on
+// CLAUDE_CODE_CHECKED. The list on /compare restates this site's own pages, each linked there.
+export const CLAUDE_CODE_CHECKED = { iso: '2026-12-02', label: '2 December 2026' } as const;
 export const CLAUDE_CODE = {
   url: 'https://code.claude.com/docs/en/overview',
   label: 'Claude Code overview',
@@ -33,6 +34,10 @@ export const CLAUDE_CODE = {
   skills: 'repeatable workflows',
 } as const;
 
+// The two tests below are shown in full on /claude-code-website, and summed up on /compare. The running
+// text of both pages repeats these figures or derives from them ("about seven times", "three points",
+// "about 18 times"): a corrected value here is corrected there by hand, since nothing fails if it is not.
+//
 // The two-run comparison of 26 October 2026: one brief for a fictional business, given to Claude Code
 // on its own and with Croftweaver, same model and settings. Every value is the run's own record or a
 // neutral tool's reading (never Croftweaver's own tests), taken on RUNS_MEASURED (PageSpeed on

@@ -45,6 +45,7 @@ export const POSITIONING: Record<string, TermRule | SurfaceRule> = {
   '/positioning': { term: 'positioning' },
   '/why': { term: 'search and AI visibility' },
   '/compare': { term: 'alternatives' },
+  '/claude-code-website': { term: 'build a website with Claude Code' },
   '/roadmap': { term: 'roadmap' },
   '/established-sites': { term: 'established sites' },
   '/from-wordpress': { term: 'WordPress to Astro' },
