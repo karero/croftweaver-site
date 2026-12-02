@@ -53,10 +53,10 @@ header='date,run_id,site,engine,mode,slot,rev,query,model_requested,models_repor
 row() { printf '%s,%s,croftweaver.com,openai,finds,%s,1,q,m,m,c,3,0,0,,,%s,direct\n' "$1" "$2" "$3" "$4"; }
 # runs NAME DATE...: a history with one weekly run (a broad and a narrow row) on each day
 runs() { local name=$1; shift; { echo "$header"; for d in "$@"; do row "$d" "r$d" broad ok; row "$d" "r$d" narrow ok; done; } > "$tmp/$name.csv"; }
-printf '{"property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-11-01", "daily": [{"date":"2026-10-31","clicks":0,"impressions":2},{"date":"2026-11-01","clicks":1,"impressions":3}]}\n' > "$tmp/google.json"
+printf '{"fetched": "2026-11-09", "property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-11-01", "daily": [{"keys": ["2026-10-31"], "clicks": 0, "impressions": 2}, {"keys": ["2026-11-01"], "clicks": 1, "impressions": 3}], "pages": [{"keys": ["2026-10-31", "https://croftweaver.com/"], "clicks": 0, "impressions": 2}, {"keys": ["2026-11-01", "https://croftweaver.com/"], "clicks": 1, "impressions": 3}]}\n' > "$tmp/google.json"
 runs h-nov2 2026-11-02
 runs h-nov9 2026-11-02 2026-11-09
-printf '{"property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-11-02", "daily": [{"date":"2026-10-31","clicks":0,"impressions":2},{"date":"2026-11-01","clicks":1,"impressions":3},{"date":"2026-11-02","clicks":0,"impressions":4}]}\n' > "$tmp/google-nov2.json"
+printf '{"fetched": "2026-11-09", "property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-11-02", "daily": [{"keys": ["2026-10-31"], "clicks": 0, "impressions": 2}, {"keys": ["2026-11-01"], "clicks": 1, "impressions": 3}, {"keys": ["2026-11-02"], "clicks": 0, "impressions": 4}], "pages": [{"keys": ["2026-10-31", "https://croftweaver.com/"], "clicks": 0, "impressions": 2}, {"keys": ["2026-11-01", "https://croftweaver.com/"], "clicks": 1, "impressions": 3}, {"keys": ["2026-11-02", "https://croftweaver.com/"], "clicks": 0, "impressions": 4}]}\n' > "$tmp/google-nov2.json"
 
 # ── Throwaway repositories ────────────────────────────────────────────────────────────────────────
 newrepo() { git init -q -b main "$1"; git -C "$1" config user.email t@example.com; git -C "$1" config user.name t
@@ -138,7 +138,7 @@ EOF
 
 # A1, the other file: Search Console has a finished day the committed file lacks. The AI check file matches.
 audit "$tmp/a1" --ref main --no-fetch --history "$tmp/h-nov2.csv" --google-data "$tmp/google-nov2.json" --today 2026-11-03
-want_has "A1: Search Console data older than the report cache: differs, both day counts, exit 1" 1 \
+want_has "A1: Search Console data older than the fetched file: differs, both day counts, exit 1" 1 \
   "AI check data: matches a fresh export (2 rows)." \
   "Search Console data: public/data/croftweaver-com-search-console.csv at main differs from a fresh export (committed 2 days, fresh 3 days)."
 

@@ -216,7 +216,7 @@ export const LOG: readonly Entry[] = [
     pr: 'https://github.com/karero/croftweaver-site/pull/185', checks: 'review by Codex at Normal depth, 1 round; the pull request gives no test count' },
   { kind: 'observation', date: '2026-11-09', title: 'Still no assistant names it',
     seen: 'In the weekly AI check of 9 November, none of 46 answers to the two questions that do not name Croftweaver named it, as on 2 November. From 11 October to 7 November, Google showed croftweaver.com 83 times and it got 4 clicks.',
-    source: 'the weekly AI check, run of 9 November; the Search Console file above, 11 October to 7 November' },
+    source: 'the weekly AI check, run of 9 November; Google Search Console, 11 October to 7 November, where a results page counts once however many of the site’s pages it shows (the file above has counted each page since 2 December)' },
   { kind: 'change', date: '2026-11-10', title: 'The home page links the guide in its text',
     asked: 'Link the free guide once in the home page’s text, in the section on what Croftweaver is.',
     pr: 'https://github.com/karero/croftweaver-site/pull/188', checks: 'the pull request gives no test count and names no outside review' },
@@ -257,8 +257,11 @@ export const LOG: readonly Entry[] = [
     asked: 'Bring /skills, /roadmap, /start and /positioning up to Croftweaver 0.39.',
     pr: 'https://github.com/karero/croftweaver-site/pull/209', checks: '568 tests; 1 skipped; review by Codex at Normal depth, 3 rounds' },
   { kind: 'observation', date: '2026-11-30', title: 'Three more weeks, and still no assistant names it',
-    seen: 'In the weekly AI checks of 16, 23 and 30 November, none of the answers to the two questions that do not name Croftweaver named it: 45 answers on 16 November, when one call failed, and 46 on each of the other two days. From 11 October to 28 November, Google showed croftweaver.com 761 times and it got 5 clicks.',
+    seen: 'In the weekly AI checks of 16, 23 and 30 November, none of the answers to the two questions that do not name Croftweaver named it: 45 answers on 16 November, when one call failed, and 46 on each of the other two days. From 11 October to 28 November, Google showed pages of croftweaver.com 269 times and they got 4 clicks. Corrected on 2 December: this entry said 761 times and 5 clicks, which included the guide at guide.croftweaver.com and counted each results page once.',
     source: 'the weekly AI check, runs of 16, 23 and 30 November; the Search Console file above, 11 October to 28 November' },
+  { kind: 'observation', date: '2026-12-02', title: '23 pages: 22 indexed by Google, 11 in Bing’s index',
+    seen: 'The site now has 23 pages. Google lists 22 of them as indexed; it does not know the newest, /from-wix, which went live on 1 December. Bing’s index held 11 pages of the site on 1 December, up from 5 on 21 November.',
+    source: 'the site’s sitemap; Google Search Console, URL inspection of every page, read on 2 December; Bing Webmaster Tools, daily count of pages in the index, read on 2 December' },
 ];
 
 const SITE_PR = 'https://github.com/karero/croftweaver-site/pull/';

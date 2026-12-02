@@ -4,13 +4,13 @@
 //   scripts/export-own-site.py, and LOG below. Every figure on /case-study comes from one of them; CARDS
 //   restates log entries. The hero's screenshot (CAPTURE) is separate evidence, not a figure.
 // The page says what was seen after a change, never that the change caused it (CONTENT_GUIDE.md).
-// Upkeep, weekly: rerun the export after the weekly AI check, add the week's entries to LOG, set UPDATED.
+// Upkeep, weekly, after the weekly AI check: run scripts/fetch-own-site-search.py, then the export, add the week's entries to LOG, set UPDATED.
 // `python3 scripts/case-study-audit.py` says what is due.
 import aiCsv from '../../public/data/croftweaver-com-ai-check.csv?raw';
 import searchCsv from '../../public/data/croftweaver-com-search-console.csv?raw';
 import { LOG, PR_REPOS, PRIVATE_REPOS, newestTestCount, type Entry } from './case-study-log';
 
-export const UPDATED = { iso: '2026-12-01', label: '1 December 2026' } as const;
+export const UPDATED = { iso: '2026-12-02', label: '2 December 2026' } as const;
 export const LAUNCH = { iso: '2026-10-12', label: '12 October 2026' } as const;
 
 const realDay = (s: string) => {
@@ -60,7 +60,7 @@ export const CAPTURE = { iso: '2026-10-27', label: dayLabel('2026-10-27') } as c
 // Card figures the CSV files do not hold are read from the log entry each card cites (named by date and
 // title; the tests card takes the newest change that states a test count, newestTestCount), so a card cannot
 // disagree with its entry. The build fails when an entry does not say a figure in
-// exactly these words. Bing's request is still pending in the log, so its card has no figure.
+// exactly these words.
 const cited = (date: string, title: string) => {
   const e = LOG.find((x) => x.date === date && x.title === title);
   if (!e) throw new Error(`src/data/case-study.ts: CARDS cites "${title}" (${date}), which is not in LOG.`);
@@ -71,26 +71,21 @@ const read = (text: string, re: RegExp, what: string) => {
   if (!m) throw new Error(`src/data/case-study.ts: the log entry a card cites no longer says ${what} as ${re}.`);
   return Number(m[1]);
 };
-const indexedEntry = cited('2026-10-25', 'Three new pages, 22 in all, all indexed by Google');
-const bingEntry = cited('2026-10-20', 'Bing indexing requested');
+const indexedEntry = cited('2026-12-02', '23 pages: 22 indexed by Google, 11 in Bing’s index');
 const newestTests = newestTestCount(LOG);
-if (indexedEntry.kind !== 'observation' || bingEntry.kind !== 'observation') {
-  throw new Error('src/data/case-study.ts: CARDS cites an entry of the wrong kind.');
-}
-if (!bingEntry.seen.includes('The outcome is pending.')) throw new Error('src/data/case-study.ts: the Bing request is no longer pending; give the Bing card its figure.');
+if (indexedEntry.kind !== 'observation') throw new Error('src/data/case-study.ts: CARDS cites an entry of the wrong kind.');
 export const CARDS = {
   google: {
     date: indexedEntry.date,
     pages: read(indexedEntry.seen, /\bThe site now has (\d+) pages\b/, 'the page count'),
-    indexed: read(indexedEntry.seen, /\bGoogle lists all (\d+) as indexed\b/, 'the indexed count'),
+    indexed: read(indexedEntry.seen, /\bGoogle lists (\d+) of them as indexed\b/, 'the indexed count'),
   },
-  bing: { date: bingEntry.date, indexed: null as number | null },
+  bing: { date: indexedEntry.date, indexed: read(indexedEntry.seen, /\bBing’s index held (\d+) pages of the site\b/, 'the Bing count') },
   tests: { date: newestTests.entry.date, tests: newestTests.tests },
 };
 export const TESTS_PR = newestTests.entry.pr;
-export const measured = (n: number | null, shown: (n: number) => string = String) => (n === null ? 'Not yet measured' : shown(n));
 
-// ── Google Search Console, daily ────────────────────────────────────────────────
+// ── Google Search Console, daily: this site's own pages, without guide.croftweaver.com ──
 const searchLines = searchCsv.trim().split(/\r?\n/);
 if (searchLines[0] !== 'date,clicks,impressions') throw new Error('croftweaver-com-search-console.csv: unexpected header line.');
 export const DAILY = searchLines.slice(1).map((line, i) => {

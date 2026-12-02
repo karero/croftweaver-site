@@ -2,7 +2,7 @@
 # Regression guard for scripts/export-own-site.py, the data of the case study page.
 #
 # The owner's rules (2026-10-21): the page's data holds ONE site, croftweaver.com, and counts only;
-# the Search Console file holds the unfiltered croftweaver.com property and finished days only.
+# the Search Console file holds the site's own pages, without guide.croftweaver.com, and finished days only.
 # This drives the real script with synthetic inputs and asserts, per scenario, what is written and
 # what stops it. A stop must leave both output files as they were.
 set -euo pipefail
@@ -18,12 +18,19 @@ header='date,run_id,site,engine,mode,slot,rev,query,model_requested,models_repor
 # row DATE RUN SITE ENGINE MODE SLOT OK NAMED CITED STATUS [REV MODEL CONFIG ROUTE]
 row() { printf '%s,%s,%s,%s,%s,%s,%s,q,m,%s,%s,%s,%s,%s,,,%s,%s\n' "$1" "$2" "$3" "$4" "$5" "$6" "${11-1}" "${12-m}" "${13-c}" "$7" "$8" "$9" "${10}" "${14-direct}"; }
 history() { { echo "$header"; cat; } > "$tmp/$1.csv"; }
-# google NAME [PROPERTY COUNTRY FINISHED DAILY-JSON]
+# google NAME [PROPERTY COUNTRY FINISHED DAILY-JSON PAGES-JSON]
+# A file of scripts/fetch-own-site-search.py. Without PAGES-JSON the home page has each day's counts.
 DAILY='[{"date":"2026-10-16","clicks":0,"impressions":2,"position":5},{"date":"2026-10-17","clicks":1,"impressions":3,"position":4}]'
 google() {
-  local daily=${5:-$DAILY}
-  printf '{"property": "%s", "country": "%s", "finished": "%s", "daily": %s}\n' \
-    "${2:-sc-domain:croftweaver.com}" "${3:-}" "${4:-2026-10-17}" "$daily" > "$tmp/$1.json"
+  python3 - "${2:-sc-domain:croftweaver.com}" "${3:-}" "${4:-2026-10-17}" "${5:-$DAILY}" "${6:-}" > "$tmp/$1.json" <<'PY'
+import json, sys
+prop, country, finished, daily, pages = sys.argv[1:]
+daily = json.loads(daily)
+home = [{**r, 'page': 'https://croftweaver.com/'} for r in daily]
+keyed = lambda rows, *names: [{'keys': [r[n] for n in names], 'clicks': r['clicks'], 'impressions': r['impressions']} for r in rows]
+json.dump({'fetched': '2026-11-20', 'property': prop, 'country': country, 'finished': finished,
+           'daily': keyed(daily, 'date'), 'pages': keyed(json.loads(pages) if pages else home, 'date', 'page')}, sys.stdout)
+PY
 }
 run() { python3 scripts/export-own-site.py --history "$tmp/$1.csv" --google-data "$tmp/$2.json" 2> "$tmp/stderr"; }
 ai_part() { sed -n '/^--- croftweaver-com-ai-check.csv$/,/^--- croftweaver-com-search-console.csv$/p' | sed '1d;$d'; }
@@ -65,6 +72,12 @@ if [ "$(run states good | ai_part)" = "$want" ]; then pass "no AI Overview is no
 google later sc-domain:croftweaver.com '' 2026-10-16 '[{"date":"2026-10-17","clicks":0,"impressions":5,"position":3},{"date":"2026-10-16","clicks":0,"impressions":2,"position":5}]'
 if [ "$(run one-site later | gsc_part)" = $'date,clicks,impressions\n2026-10-16,0,2' ]; then pass "keeps finished days only"; else fail "kept a day after the last finished day"; fi
 
+# 3b. A real answer of the Search Console API (searchconsole v1, entries cut): four days of the property,
+#     with the guide's pages in it. The expected sums were added up by hand from the page rows.
+CAPTURE=tests/fixtures/search-console-api-v1-2026-12-02-own-site.json
+got=$(python3 scripts/export-own-site.py --history "$tmp/one-site.csv" --google-data "$CAPTURE" 2> "$tmp/stderr" | gsc_part)
+if [ "$got" = $'date,clicks,impressions\n2026-10-14,1,20\n2026-11-09,0,0\n2026-11-10,0,1\n2026-11-11,0,10' ]; then pass "leaves the guide's pages out of a real answer"; else fail "a real answer is summed wrongly: $got"; fi
+
 # 4. Each of these must stop the script: a non-zero exit, nothing on standard output, no traceback,
 #    and a message with PHRASE, so it stops for the right reason.
 stops() { # HISTORY GOOGLE WHAT PHRASE
@@ -100,6 +113,22 @@ google nocount sc-domain:croftweaver.com '' 2026-10-17 '[{"date":"2026-10-16","c
 stops one-site nocount "a count that is not a number" "not counts"
 google nodays sc-domain:croftweaver.com '' 2026-10-10
 stops one-site nodays "no finished day" "no finished days"
+
+D16='[{"date":"2026-10-16","clicks":0,"impressions":5}]'
+pages() { google "$1" sc-domain:croftweaver.com '' 2026-10-17 "$D16" "$2"; }
+pages newhost '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":5},{"date":"2026-10-16","page":"https://shop.croftweaver.com/","clicks":0,"impressions":1}]'
+stops one-site newhost "a page of a host it does not know" "a host this script does not know"
+pages short '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":4}]'
+stops one-site short "page rows below the property total" "some are missing"
+pages pagetwice '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":5},{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":5}]'
+stops one-site pagetwice "a page twice on one day" "twice"
+pages noday '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":5},{"date":"2026-10-15","page":"https://croftweaver.com/","clicks":0,"impressions":5}]'
+stops one-site noday "page rows on a day without a daily row" "no daily row"
+# The weekly report's cache holds the whole property by day, guide included: it was published by mistake until 2 December 2026.
+printf '{"fetched": "2026-11-30", "property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-10-17", "daily": %s}\n' "$DAILY" > "$tmp/cache.json"
+stops one-site cache "the weekly report's cache, which counts the guide too" "not a file of scripts/fetch-own-site-search.py"
+row 2026-11-21 a $SITE openai finds broad 3 0 0 ok | history newer
+stops newer good "Google data fetched before the newest AI check" "before the AI check of 2026-11-21"
 
 # 4b. More inputs that must stop it: an assistant geo_check.py does not ask, and a value that is not plain.
 row 2026-10-18 a $SITE cohere finds broad 3 0 0 ok | history s-cohere;          stops s-cohere good "an assistant outside the list" "unexpected assistant name"
@@ -138,7 +167,7 @@ mkdir "$tmp/out3" "$tmp/out3/croftweaver-com-search-console.csv"
 python3 scripts/export-own-site.py --history "$tmp/one-site.csv" --google-data "$tmp/good.json" --out-dir "$tmp/out3" >/dev/null 2>&1 || true
 if [ ! -e "$tmp/out3/croftweaver-com-ai-check.csv" ] && ! compgen -G "$tmp/out3/*.tmp" >/dev/null; then pass "--out-dir: a failed first publication leaves no file"
 else fail "--out-dir: a failed first publication left a file behind"; fi
-printf '[1, 2]\n' > "$tmp/list.json"; stops one-site list "a cache that is not a record" "not the report cache"
+printf '[1, 2]\n' > "$tmp/list.json"; stops one-site list "a file that is not a record" "not a file of"
 stops no-such-history good "a history that does not exist" "cannot read"
 
 if [ "$failures" -ne 0 ]; then echo "$failures check(s) failed"; exit 1; fi
