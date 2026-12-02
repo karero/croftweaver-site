@@ -195,7 +195,7 @@ def main():
     parser.add_argument('--ref', default='origin/main', help='the commit to read everything from (default: %(default)s)')
     parser.add_argument('--no-fetch', action='store_true', help='skip `git fetch origin main`')
     parser.add_argument('--history', help='the AI check history, passed on to scripts/export-own-site.py')
-    parser.add_argument('--google-data', help='the report job cache, passed on to scripts/export-own-site.py')
+    parser.add_argument('--google-data', help='the Search Console file, passed on to scripts/export-own-site.py')
     parser.add_argument('--today', help=argparse.SUPPRESS)
     args = parser.parse_args()
     REF_NAME = args.ref

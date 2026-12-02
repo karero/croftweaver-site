@@ -27,15 +27,20 @@ so the page can mark a break where the question, the settings, the model or the 
 a value in those columns that is not plain stops the export: a new state or assistant in
 geo_check.py must be read here on purpose.
 
-Search Console: read from the report job's cache (search_report.py writes
-~/.config/gsc-insights/reports/croftweaver.com/google-data.json). Only the croftweaver.com domain
-property with no country filter is accepted. Days after the last finished day are left out.
-Counts may come as whole numbers written as floats (2.0); they are written as whole numbers.
+Search Console: read from the file scripts/fetch-own-site-search.py writes
+(~/.config/gsc-insights/reports/croftweaver.com/own-site-search.json). Only the croftweaver.com domain
+property with no country filter is accepted. That property also holds guide.croftweaver.com, so each
+day is the sum of the rows of croftweaver.com's own pages; the weekly report's cache has no page rows
+and is refused. Days after the last finished day are left out. Counts may come as whole numbers
+written as floats (2.0); they are written as whole numbers.
 
 The script stops, and leaves both files as they were, on: two rows for one key, a column the
 history lacks, a row cut short, a mode, slot, status, engine or date it does not know, counts that
-cannot be true, or Search Console data for another property, a country, a repeated day, a count
-that is not a whole number, or more clicks than impressions; on an existing output file it cannot
+cannot be true, or Search Console data for another property, a country, a repeated or missing day, a repeated page, a page of
+a host it does not know, a count that is not a whole number, more clicks than impressions, page rows
+that hold less than the property's own total for a day or differ from Google's own sum over the
+site's pages, or a file fetched before the newest AI check;
+on an existing output file it cannot
 read; and on an output folder it cannot write, where a file replaced before the failure gets its
 old contents back. If that putting-back fails too, the message names the file and either where its
 old contents were saved or that saving them failed as well. Recovery files carry this run's process
@@ -50,9 +55,12 @@ import json
 import os
 import re
 import sys
+from urllib.parse import urlsplit
 
 SITE = 'croftweaver.com'
 PROPERTY = 'sc-domain:croftweaver.com'
+# The property's hosts: True is published, False is left out. Any other host stops the export.
+HOSTS = {'croftweaver.com': True, 'www.croftweaver.com': True, 'guide.croftweaver.com': False}
 MODE = {'finds': 'with_search', 'knows': 'without_search'}
 QUESTION = {'broad': 1, 'narrow': 2}
 SKIPPED_SLOTS = {'branded'}
@@ -67,7 +75,7 @@ COLUMNS = {'date', 'run_id', 'site', 'engine', 'mode', 'slot', 'rev', 'query', '
 AI_FILE = 'croftweaver-com-ai-check.csv'
 GSC_FILE = 'croftweaver-com-search-console.csv'
 DEFAULT_HISTORY = os.path.expanduser('~/.config/gsc-insights/geo/geo_history.csv')
-DEFAULT_GOOGLE = os.path.expanduser('~/.config/gsc-insights/reports/croftweaver.com/google-data.json')
+DEFAULT_GOOGLE = os.path.expanduser('~/.config/gsc-insights/reports/croftweaver.com/own-site-search.json')
 
 
 def stop(message):
@@ -150,59 +158,92 @@ def ai_check(path):
     out.writerow(['date', 'engine', 'mode', 'question'] + fields)
     for key, v in sorted(kept.items()):
         out.writerow(list(key) + [v[f] for f in fields])
-    return text.getvalue(), len(kept)
+    return text.getvalue(), len(kept), max(key[0] for key in kept)
 
 
-def search_console(path):
+def counts(r, where):
+    clicks, impressions = r.get('clicks'), r.get('impressions')
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0 and float(x).is_integer()
+               for x in (clicks, impressions)):
+        stop(f'{where}: clicks {clicks!r}, impressions {impressions!r} are not counts')
+    if clicks > impressions:
+        stop(f'{where}: {int(clicks)} clicks but {int(impressions)} impressions')
+    return int(clicks), int(impressions)
+
+
+def keyed(data, name, size, path):
+    """The rows of one Search Console answer as {its keys: (clicks, impressions)}."""
+    rows = {}
+    for r in data[name]:
+        keys = r.get('keys') if isinstance(r, dict) else None
+        if not isinstance(keys, list) or len(keys) != size or not all(isinstance(k, str) for k in keys):
+            stop(f'{path}: a {name} entry without its {size} keys')
+        where = f'{path} {name} {" ".join(keys)}'
+        day(keys[0], where)
+        if tuple(keys) in rows:
+            stop(f'{where}: twice')
+        rows[tuple(keys)] = counts(r, where)
+    return rows
+
+
+def search_console(path, newest_check):
     try:
         data = json.load(open(path))
     except (OSError, ValueError) as e:
-        stop(f'{path}: cannot read ({e})')
-    if not isinstance(data, dict) or not isinstance(data.get('daily', []), list):
-        stop(f'{path}: not the report cache this script reads')
+        stop(f'{path}: cannot read ({e}). Run scripts/fetch-own-site-search.py first')
+    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ('daily', 'pages', 'own')):
+        stop(f'{path}: not a file of scripts/fetch-own-site-search.py, which holds daily, pages and own rows')
     if data.get('property') != PROPERTY:
         stop(f'{path}: property {data.get("property")!r}, not {PROPERTY}')
     if data.get('country') != '':
         stop(f'{path}: filtered to country {data.get("country")!r}; only unfiltered totals are published')
-    finished = day(data.get('finished'), f'{path} finished')
-    rows, seen = [], set()
-    for r in data.get('daily') or []:
-        if not isinstance(r, dict):
-            stop(f'{path}: a daily entry that is not a record')
-        d = day(r.get('date'), f'{path} daily')
+    fetched = day(data.get('fetched'), f'{path} fetched').isoformat()
+    if fetched < newest_check:
+        stop(f'{path}: fetched on {fetched}, before the AI check of {newest_check}. Run scripts/fetch-own-site-search.py first')
+    finished = day(data.get('finished'), f'{path} finished').isoformat()
+    daily = {d: v for (d,), v in keyed(data, 'daily', 1, path).items() if d <= finished}
+    if not daily:
+        stop(f'{path}: no finished days')
+    first, last = (datetime.date.fromisoformat(d) for d in (min(daily), max(daily)))
+    if (last - first).days + 1 != len(daily):  # Google sends a row of zeros for a day without appearances
+        stop(f'{path}: a day is missing between {first} and {last}')
+    own, every = {d: [0, 0] for d in daily}, {d: [0, 0] for d in daily}
+    for (d, page), (clicks, impressions) in keyed(data, 'pages', 2, path).items():
+        host = urlsplit(page).hostname
+        if host not in HOSTS:
+            stop(f'{path}: {d}: a page of a host this script does not know, {page}')
         if d > finished:
             continue
-        if d in seen:
-            stop(f'{path}: {d} twice')
-        seen.add(d)
-        clicks, impressions = r.get('clicks'), r.get('impressions')
-        def whole(x):
-            return (isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0
-                    and float(x).is_integer())
-        if not (whole(clicks) and whole(impressions)):
-            stop(f'{path}: {d}: clicks {clicks!r}, impressions {impressions!r} are not counts')
-        clicks, impressions = int(clicks), int(impressions)
-        if clicks > impressions:
-            stop(f'{path}: {d}: {clicks} clicks but {impressions} impressions')
-        rows.append((d.isoformat(), clicks, impressions))
-    if not rows:
-        stop(f'{path}: no finished days')
-    rows.sort()
+        if d not in daily:
+            stop(f'{path}: {d} has page rows but no daily row')
+        for total in (every, own) if HOSTS[host] else (every,):
+            total[d][0] += clicks
+            total[d][1] += impressions
+    for d, (clicks, impressions) in daily.items():
+        # Google counts a results page once for the property and once for each page of it shown there.
+        if every[d][0] < clicks or every[d][1] < impressions:
+            stop(f'{path}: {d}: the page rows hold less than the property total, so some are missing')
+    asked = {d: v for (d,), v in keyed(data, 'own', 1, path).items() if d <= finished}
+    for d in sorted(own.keys() | asked.keys()):
+        rows, google = tuple(own.get(d, (0, 0))), asked.get(d, (0, 0))
+        if rows != google:
+            stop(f'{path}: {d}: the site\'s page rows add up to {rows[0]} clicks and {rows[1]} impressions, '
+                 f'Google\'s own sum is {google[0]} and {google[1]}')
     text = io.StringIO()
     out = csv.writer(text, lineterminator='\n')
     out.writerow(['date', 'clicks', 'impressions'])
-    out.writerows(rows)
-    return text.getvalue(), len(rows)
+    out.writerows([d, *own[d]] for d in sorted(own))
+    return text.getvalue(), len(own)
 
 
 parser = argparse.ArgumentParser(description='Export the case study data for ' + SITE + '.')
 parser.add_argument('--history', default=DEFAULT_HISTORY, help='the AI check history (default: %(default)s)')
-parser.add_argument('--google-data', default=DEFAULT_GOOGLE, help='the report job cache (default: %(default)s)')
+parser.add_argument('--google-data', default=DEFAULT_GOOGLE, help='the file of scripts/fetch-own-site-search.py (default: %(default)s)')
 parser.add_argument('--out-dir', help='write both files here, only if both check out (default: print both to standard output)')
 args = parser.parse_args()
 
-ai_text, ai_rows = ai_check(args.history)
-gsc_text, gsc_rows = search_console(args.google_data)
+ai_text, ai_rows, newest_check = ai_check(args.history)
+gsc_text, gsc_rows = search_console(args.google_data, newest_check)
 
 if args.out_dir:
     # The old files are read into memory first. If replacing the second file fails after the first

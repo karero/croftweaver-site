@@ -1,0 +1,286 @@
+{
+ "fetched": "2026-12-02",
+ "property": "sc-domain:croftweaver.com",
+ "country": "",
+ "finished": "2026-11-30",
+ "daily": [
+  {
+   "keys": [
+    "2026-11-09"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 68.71428571428571
+  },
+  {
+   "keys": [
+    "2026-11-10"
+   ],
+   "clicks": 0,
+   "impressions": 7,
+   "ctr": 0,
+   "position": 69.28571428571429
+  },
+  {
+   "keys": [
+    "2026-11-11"
+   ],
+   "clicks": 0,
+   "impressions": 6,
+   "ctr": 0,
+   "position": 46.333333333333336
+  }
+ ],
+ "pages": [
+  {
+   "keys": [
+    "2026-11-09",
+    "https://guide.croftweaver.com/ai-seo-checklist"
+   ],
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 59.75
+  },
+  {
+   "keys": [
+    "2026-11-09",
+    "https://guide.croftweaver.com/how-ai-answers-work"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 91
+  },
+  {
+   "keys": [
+    "2026-11-09",
+    "https://guide.croftweaver.com/why-ai-doesnt-mention-you"
+   ],
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 75.5
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "https://croftweaver.com/privacy"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "https://guide.croftweaver.com/ai-crawlers"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 87
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "https://guide.croftweaver.com/glossary"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 56
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "https://guide.croftweaver.com/schema-and-faq"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 98
+  },
+  {
+   "keys": [
+    "2026-11-10",
+    "https://guide.croftweaver.com/why-ai-doesnt-mention-you"
+   ],
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 78.66666666666667
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/about"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/compare"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 4
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/established-sites"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 3
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/from-wordpress"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/partner-assets"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/privacy"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 10
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/start"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/terms"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/what-it-runs-on"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 5
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://croftweaver.com/why"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://guide.croftweaver.com/ai-crawlers"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 90
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://guide.croftweaver.com/how-long"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 98
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://guide.croftweaver.com/schema-and-faq"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 9
+  },
+  {
+   "keys": [
+    "2026-11-11",
+    "https://guide.croftweaver.com/why-ai-doesnt-mention-you"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 71
+  }
+ ],
+ "own": [
+  {
+   "keys": [
+    "2026-11-09"
+   ],
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "keys": [
+    "2026-11-10"
+   ],
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 8
+  },
+  {
+   "keys": [
+    "2026-11-11"
+   ],
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 6.2
+  }
+ ]
+}

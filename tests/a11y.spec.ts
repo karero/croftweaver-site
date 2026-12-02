@@ -1440,11 +1440,14 @@ test('case study — four dated, sourced summaries, with no false zeros', async 
   await expect(fig(3, 'with-search-sources')).toHaveText(`${t('with_search', 12)} of ${t('with_search', 10)}`);
   await expect(fig(3, 'without-search-named')).toHaveText(`${t('without_search', 11)} of ${t('without_search', 10)}`);
 
-  // Indexing: its date is an observation in the log; Bing has no figure yet, so it says so.
+  // Indexing: its date is an observation in the log, and so is Bing's figure.
   const read = await cards.nth(1).locator('[data-row="google"] time').getAttribute('datetime');
   await expect(page.locator(`#log li.observation:has(.when time[datetime="${read}"])`).filter({ hasText: 'indexed' }),
     'the indexing card restates an observation of the same day').not.toHaveCount(0);
-  await expect(fig(1, 'bing')).toHaveText('Not yet measured');
+  const bingRead = await cards.nth(1).locator('[data-row="bing"] time').getAttribute('datetime');
+  const bing = (await fig(1, 'bing').textContent())!.trim();
+  await expect(page.locator(`#log li.observation:has(.when time[datetime="${bingRead}"])`).filter({ hasText: `Bing’s index held ${bing} pages` }),
+    'the Bing figure restates an observation of the same day').toHaveCount(1);
 
   // Technical output: the test count belongs to a change in the log, of the same date, that names that count.
   const pr = await cards.nth(0).locator('[data-row="tests"] a').getAttribute('href');

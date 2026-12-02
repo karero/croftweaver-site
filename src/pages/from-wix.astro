@@ -1,0 +1,298 @@
+---
+// /from-wix: for owners leaving Wix or Squarespace, and the helpers who move their sites, who fear losing
+// email and Google rankings. Positioning term (tests/positioning.spec.ts): "Wix or Squarespace", in the
+// title, the description and the H1. Brief and research: the owner's 2026-12-01 approval, built from
+// the owner's market research (its list of site changes, row 1). Honesty limits: there is no import, and say so; Wix
+// Bookings, Stores and Members do not come along, and say so plainly; builder facts come from Wix's and
+// Squarespace's own help pages, each dated; the two address scripts are from the WordPress helper, and the
+// proof section says what their one Wix trial did and did not cover. Nothing here claims Wix has no export.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { WIX_FAQ, wixFaqSchema, WIX_LOCK, WIX_NAMESERVERS, SQUARESPACE_LOCKS, SQUARESPACE_NAMESERVERS } from '../data/wix-faq';
+
+// The release the steps were checked against; its two address scripts take any list of addresses.
+const SCRIPTS = 'https://github.com/karero/croftweaver/tree/v0.39/skills/wordpress-inspector/scripts';
+const DNS_GUIDE = 'https://github.com/karero/croftweaver/blob/v0.39/skills/new-website/references/CLOUDFLARE_FIRST_DEPLOY.md';
+
+const SQ_EXPORT = 'https://support.squarespace.com/hc/en-us/articles/206566687-Exporting-your-site';
+const SQ_IMAGES = 'https://support.squarespace.com/hc/en-us/articles/205814028-Importing-and-exporting-content';
+const SQ_SITEMAP = 'https://support.squarespace.com/hc/en-us/articles/206543547-View-your-site-map';
+const SQ_TRANSFER = 'https://support.squarespace.com/hc/en-us/articles/205812338';
+const CF_SETUP = 'https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/';
+const CF_PROXY = 'https://developers.cloudflare.com/dns/proxy-status/';
+
+const fits = [
+  'Your site is pages and posts: a club, a practice, a small business, a non-profit, a portfolio.',
+  'You, or the person who helps you with the site, work with an AI coding assistant such as Claude Code, or are ready to start.',
+  'You want the site’s files in your own GitHub account, with no monthly fee for the website builder.',
+];
+
+const notFits = [
+  'Your site sells through Wix Stores or a Squarespace shop, takes bookings through Wix Bookings, or has member log-ins through Wix Members.',
+  'Several people edit the site in the browser and do not use an AI assistant.',
+  'The site runs well and the price suits you. Then there is no pressing reason to move.',
+];
+
+const worries = [
+  { quote: 'losing board email would be worse than anything this fixes.', who: 'someone planning to move a neighbourhood association’s site, August 2026' },
+  { quote: 'Leave Squarespace without losing search ranking.', who: 'a site owner’s own to-do for a move, November 2026' },
+  { quote: 'They make migrating to another platform next to impossible, at a minimum, very costly and time consuming.', who: 'a Wix customer’s review, October 2026' },
+];
+
+const move = [
+  {
+    title: 'List the old addresses',
+    text: 'Your assistant reads the old site’s sitemap, the list of pages it gives search engines, and writes each address into a text file, one per line. Squarespace publishes it at /sitemap.xml, and so did the Wix site we tried. Add by hand any address the sitemap leaves out.',
+    say: 'Read the sitemap of example.com and list every page address in a text file, one per line.',
+  },
+  {
+    title: 'Decide what moves',
+    text: 'A script turns the list into the moves sheet: one row per old page, with an empty column for its new address. An address with and without a closing slash counts as one page. Go through it with your assistant and fill in each row: a page on the new site, keep (the same address), or let go.',
+    say: 'Write the moves sheet from that list, and go through it with me.',
+  },
+  {
+    title: 'Rebuild with the skills',
+    text: 'Your assistant builds the new site from the Croftweaver starter: positioning first, then the pages, with the tests running on every change. Copying the text and images across is part of this step: there is no import.',
+    say: 'Build the new site and rebuild the pages from the old ones.',
+  },
+  {
+    title: 'Write the redirects',
+    text: 'From the sheet, the same script writes a permanent redirect (301) for each address that moves, into the site’s redirect file. It refuses to send a deep page to the home page, and lists each row it could not write.',
+    say: 'Write a 301 redirect for each old address we decided to move.',
+  },
+  {
+    title: 'Check each address on the list',
+    text: 'Before the switch, a second script asks the new site’s preview for each address on the list and sorts them: kept, redirected, let go, missing, sent to the home page, or unreadable, among others. Missing, sent home and unreadable are findings, fixed before launch. Given the sheet, it also names each kept or moved address that does not end where the sheet says.',
+    say: 'Check each address on the list against the preview.',
+  },
+  {
+    title: 'Move the DNS, mail records first',
+    text: 'Cloudflare reads the domain’s records when you add it. Your assistant compares that list with the records you saved from Wix or Squarespace, entry by entry, twice, and you change the nameservers only when the two agree. Do this on launch day: at the switch, the domain leaves the old site. The section on email below has the details.',
+    say: 'Compare the DNS records Cloudflare imported with the records saved from the old provider, entry by entry.',
+  },
+  {
+    title: 'Launch, then watch',
+    text: 'The launch stage connects the domain to the new site and checks the live site from outside. Send a test email in both directions. Then watch Search Console for addresses Google cannot find, and keep the old plan running until the move has settled.',
+    say: 'Launch the site on example.com.',
+  },
+];
+---
+<Base
+  title="Leave Wix or Squarespace: email and rankings"
+  description="Leave Wix or Squarespace with your email working and the addresses that matter still answering: copy the mail records first, then redirect the moved pages."
+  image="/images/og/from-wix.jpg"
+  schemas={[wixFaqSchema]}
+>
+  <section class="wrap hero">
+    <h1>Leave Wix or Squarespace: keep your email, and give your Google rankings their best chance</h1>
+    <p class="lead">
+      Croftweaver’s website skills help your AI coding assistant rebuild a Wix or
+      Squarespace site as a static Astro site you own. There is no import: you and your
+      assistant rebuild the pages. Two things people fear losing in a move are their email
+      and their Google rankings, and this page is about both.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#move">See the move, step by step</a>
+      <a class="btn" href="#fit">Is it for you?</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="worries">
+    <h2>What people worry about before they leave</h2>
+    <ul class="steps">
+      {worries.map((w) => <li><q>{w.quote}</q> <span class="aside">({w.who})</span></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap" id="fit">
+    <h2>Is it for you?</h2>
+    <p>Croftweaver builds content sites, not every site Wix or Squarespace runs.</p>
+    <div class="grid two">
+      <div class="card">
+        <h3>A good fit when</h3>
+        <ul class="points">{fits.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3>Stay where you are when</h3>
+        <ul class="points">{notFits.map((f) => <li>{f}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="not-coming">
+    <h2>What does not come along</h2>
+    <ul class="steps">
+      <li><strong>Wix Bookings, Wix Stores and Wix Members do not come along.</strong> Nor does a
+      Squarespace shop. Croftweaver builds static pages: no shop, no booking calendar, no member
+      log-in. If your site needs one of them, stay where you are, or choose a separate service
+      for it before you move.</li>
+      <li><strong>Nothing is imported.</strong> Your assistant copies the text and images across as
+      it rebuilds each page.</li>
+      <li><strong>Squarespace’s own export holds only part of a site.</strong> It writes one file
+      in WordPress’s format with the layout pages, one blog with its posts, and text and image
+      blocks. It leaves out, among other things, store, album, portfolio, calendar and index pages, audio, video and
+      product blocks, drafts, style settings and custom CSS
+      (<a href={SQ_EXPORT}>Squarespace’s help</a>, last updated 9 October 2026).</li>
+      <li><strong>Save the Squarespace images before you cancel.</strong> Squarespace cannot
+      export images or uploaded videos in bulk, only one image at a time
+      (<a href={SQ_IMAGES}>Squarespace’s help</a>, last updated 28 October 2026). Its export
+      guide warns that where a WordPress import only links to the images, those links stop
+      working once the Squarespace site is cancelled.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="email">
+    <h2>Keep your email working</h2>
+    <p>
+      A Croftweaver site runs on Cloudflare, so the domain’s DNS moves there: its
+      nameservers change from Wix or Squarespace to Cloudflare. Your mailboxes stay where they
+      are, but the records that send mail to them must move too. Both builders say so.
+      Wix: <q>Wix mailboxes and email routing stop working unless your new DNS provider has
+      the correct MX records.</q> Squarespace: with other nameservers, you have to re-add
+      records <q>like MX or DKIM records controlling custom email</q> at the new provider
+      (<a href={WIX_NAMESERVERS}>Wix’s help</a> and <a href={SQUARESPACE_NAMESERVERS}>Squarespace’s
+      help</a>, read on 1 December 2026).
+    </p>
+    <p>Croftweaver’s <a href={DNS_GUIDE}>deploy guide</a> treats this as the riskiest moment of the move, and works through it as a checklist with you:</p>
+    <ul class="steps">
+      <li><strong>Save the records first.</strong> Copy every one of the domain’s records from Wix or Squarespace before anything changes. Wix asks you to export them; for Squarespace, its help on transfers suggests a screenshot (<a href={SQ_TRANSFER}>Squarespace’s help</a>).</li>
+      <li><strong>Compare twice.</strong> Cloudflare says its scan is not guaranteed to find every record (<a href={CF_SETUP}>Cloudflare’s docs</a>). Your assistant compares its list with the records you saved, entry by entry, twice: every MX record, every TXT record (SPF, DKIM, DMARC, verification), and the CNAME and SRV records of the mail service. You send a screenshot of the final list for one more look.</li>
+      <li><strong>Mail records stay grey.</strong> Cloudflare’s proxy is for the records that serve the website. MX and TXT records are always DNS only, and Cloudflare says a CNAME used for anything else should not be proxied (<a href={CF_PROXY}>Cloudflare’s docs</a>). So the CNAME records of your mail service stay DNS only too.</li>
+      <li><strong>DNSSEC off first.</strong> If DNSSEC is on at the old provider, turn it off before the nameservers change. Cloudflare warns that otherwise the domain can become unreachable.</li>
+      <li><strong>A way back.</strong> Lower the records’ TTL a day ahead, and keep the old plan until the move has settled. Both builders let you reset the nameservers to theirs.</li>
+      <li><strong>Then switch, launch, and test.</strong> Only when the lists agree do you change the nameservers, on the day the new site launches: the old site leaves the domain at that moment. Wix asks you to unassign the domain from the Wix site first, and Squarespace says the domain disconnects from your site. Afterwards, send a test email in both directions.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="addresses">
+    <h2>Google rankings: one row per old page</h2>
+    <p>
+      Every page Google knows has an address. If an old address answers “not found” after the
+      move, a visitor who follows an old link or search result to it lands on an error page. The moves sheet holds one row per old page, and each row ends in one of
+      three ways: the same address on the new site, a permanent redirect to the page that
+      replaced it, or let go, on purpose.
+    </p>
+    <p>
+      The two scripts that write the sheet and check it come from Croftweaver’s WordPress
+      helper, but neither needs WordPress: each takes a plain list of addresses, one per line
+      (<a href={SCRIPTS}>the scripts, release 0.39</a>). The sitemap is that list, though not
+      all of it. Squarespace’s leaves out pages hidden from search, password-protected and
+      disabled pages, the separate addresses of pages inside index pages, and the old addresses behind earlier redirects
+      (<a href={SQ_SITEMAP}>Squarespace’s help</a>, last updated 7 July 2026). Add the ones that
+      matter by hand.
+    </p>
+    <p>
+      What Google says about rankings after a move, and the steps for a move to any host, are in the
+      free Croftweaver guide:
+      <a href={`${SITE.guide}moving-without-losing-rankings`}>Will I lose my Google rankings if I move my website?</a>
+    </p>
+  </section>
+
+  <section class="wrap" id="lock">
+    <h2>The 60-day domain lock</h2>
+    <p>
+      If your domain is registered through Wix or Squarespace, you may not be able to move the
+      registration to another company for a while. Wix: it is not possible to transfer a
+      domain within 60 days of registering it, of changing the registrant’s contact details, or
+      of transferring it between providers, in either direction, and Wix cannot change that
+      (<a href={WIX_LOCK}>Wix’s help on the 60-day lock</a>, read on 1 December 2026).
+      Squarespace applies a 60-day lock after a new registration and after a transfer in, except
+      some country endings, such as .de, .uk and .eu. A change of contact details can lock it too, depending on the
+      registrar behind the domain (<a href={SQUARESPACE_LOCKS}>Squarespace’s
+      help on domain locks</a>, last updated 23 April 2026).
+    </p>
+    <ul class="steps">
+      <li><strong>The site does not have to wait.</strong> Wix lets you keep the domain registered with it and use another provider’s nameservers (<a href={WIX_NAMESERVERS}>Wix’s help</a>). Squarespace says a locked domain can still point to a site elsewhere (<a href={SQUARESPACE_LOCKS}>Squarespace’s help</a>), and its help on changing nameservers names no lock that stops it. Move the site first, the registration later, or never.</li>
+      <li><strong>Do not change the contact details before a transfer.</strong> On Wix that starts a new 60-day lock, and Wix advises transferring first.</li>
+      <li><strong>DNS is frozen during a Squarespace transfer.</strong> Squarespace says you cannot change the DNS settings or nameservers while a transfer runs, and that most hosts cannot keep the records through one: record them first (<a href={SQ_TRANSFER}>Squarespace’s help</a>, last updated 11 November 2026).</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="move">
+    <h2>The move, step by step</h2>
+    <p>
+      Seven steps, built around the two worries above. The scripts and the deploy guide
+      are part of Croftweaver; your assistant runs them, and the decisions stay yours.
+    </p>
+    <ol class="loop" role="list">
+      {move.map((m) => (
+        <li class="card">
+          <h3>{m.title}</h3>
+          <p>{m.text}</p>
+          <p class="say"><span>Say to the assistant:</span> <q>{m.say}</q></p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap" id="proof">
+    <h2>What has been tested so far</h2>
+    <p>
+      We have not yet moved a Wix or Squarespace site with Croftweaver. On 1 December 2026
+      we ran the two address scripts from <a href={SCRIPTS}>Croftweaver 0.39</a> on a public
+      Wix site that we do not run.
+    </p>
+    <ul class="steps">
+      <li><strong>The list.</strong> Its sitemap was an index of five sitemaps, with 68 page addresses between them. The script wrote a moves sheet of 68 rows.</li>
+      <li><strong>The redirects.</strong> With sample decisions (28 pages moved, 24 kept, 16 let go), it wrote 56 redirect lines, one for each moved address with and without a closing slash.</li>
+      <li><strong>The check.</strong> We left one kept page out of the new site on purpose. The check accounted for the other 67 addresses and named that one as missing.</li>
+    </ul>
+    <p>
+      The new site in that trial was a stand-in on our own computer that applied the redirect
+      file, not a real host. The email steps have not been run on a Wix or Squarespace domain.
+      For a move from WordPress, see <a href="/from-wordpress">From WordPress to Astro</a>;
+      to compare website builders with other ways to make a site, see
+      <a href="/compare">the alternatives</a>.
+    </p>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2>Questions and answers</h2>
+    {WIX_FAQ.map((item) => (
+      <div class="faq-item">
+        <h3>{item.q}</h3>
+        <div class="faq-answer" set:html={item.a} />
+      </div>
+    ))}
+    <div class="cta">
+      <a class="btn primary" href="/start">Quickstart</a>
+      <a class="btn" href={SITE.repo}>Get Croftweaver on GitHub</a>
+    </div>
+    <p class="aside">
+      The example prompts use example.com. We read Wix’s and Squarespace’s help pages, and ran
+      the trial above, on <time datetime="2026-12-01">1 December 2026</time>. The quotes near the
+      top are from public posts and reviews, August to November 2026.
+    </p>
+  </section>
+</Base>
+
+<style>
+  section.wrap { padding: 2.5rem 1.25rem; max-width: var(--maxw); margin: 0 auto; }
+  section.hero { padding-top: 3rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; hyphens: manual; }
+  h2 { margin-bottom: 0.8rem; line-height: 1.25; }
+  section p, .steps { max-width: 46rem; line-height: 1.7; hyphens: manual; }
+  .lead { font-size: 1.15rem; color: var(--muted); }
+  .aside { color: var(--muted); }
+  .steps { padding-left: 1.3rem; }
+  .steps li { margin-bottom: 0.6rem; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;
+    margin: 1.2rem 0; padding: 0; list-style: none;
+  }
+  .card h3 { margin-top: 0; }
+  .points { margin: 0; padding-left: 1.2rem; line-height: 1.6; }
+  .points li { margin-bottom: 0.4rem; }
+  /* role="list" in the markup: Safari drops list semantics when list-style is none. */
+  .loop {
+    display: grid; gap: 1rem; margin: 1.2rem 0; padding: 0; list-style: none; counter-reset: step;
+  }
+  .loop > li { counter-increment: step; }
+  .loop > li h3 { margin-top: 0; }
+  .loop > li h3::before { content: counter(step) ". "; color: var(--accent); }
+  .loop .card p { max-width: 46rem; line-height: 1.6; margin: 0 0 0.6rem; }
+  .loop .say { margin: 0; color: var(--muted); }
+  .faq-item { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+  .faq-item h3 { margin: 0 0 0.5rem; font-size: 1.05rem; line-height: 1.35; }
+  .faq-answer :global(p) { margin: 0 0 0.7rem; max-width: 46rem; line-height: 1.7; hyphens: manual; }
+</style>

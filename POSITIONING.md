@@ -241,6 +241,7 @@ is built.
 | Compare | `/compare` | alternatives | — | live |
 | Roadmap | `/roadmap` | roadmap | — | live |
 | From WordPress | `/from-wordpress` | WordPress to Astro | — | live |
+| From Wix or Squarespace | `/from-wix` | Wix or Squarespace | — | live |
 | AI-built website SEO checklist | `/ai-website-seo-checklist` | SEO checklist for AI-built websites (and "vibe coded website SEO issues" in the body) | — | live |
 | What it runs on | `/what-it-runs-on` | what it runs on (and "tech stack" in the body) | — | live |
 | Positioning | `/positioning` | positioning | — | live |
