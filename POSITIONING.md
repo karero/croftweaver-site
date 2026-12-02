@@ -239,6 +239,7 @@ is built.
 | More proof | `/more-proof` | more proof | — | live |
 | Why | `/why` | search and AI visibility | — | live |
 | Compare | `/compare` | alternatives | — | live |
+| Build a website with Claude Code | `/claude-code-website` | build a website with Claude Code | — | live |
 | Roadmap | `/roadmap` | roadmap | — | live |
 | From WordPress | `/from-wordpress` | WordPress to Astro | — | live |
 | From Wix or Squarespace | `/from-wix` | Wix or Squarespace | — | live |

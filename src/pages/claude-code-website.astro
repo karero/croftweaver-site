@@ -1,0 +1,357 @@
+---
+// /claude-code-website: how to build a website with Claude Code, told through the two published tests
+// (26 and 31 October 2026), with and without Croftweaver. Positioning term (tests/positioning.spec.ts):
+// "build a website with Claude Code", in the title, the description and the H1. Plan, text and the
+// source of every figure: the private hub's claude-code-page/ (owner's go, 2 December 2026). Both tables
+// and their notes moved here from /compare, which keeps a summary under its old anchors. The tables come
+// from src/data/compare.ts; the running text repeats or derives from them, so a corrected figure there
+// is corrected here by hand. Every result here comes from the two tests; the prompt for checks is
+// written for this page and was not run, and the page says so. The brief's made-up address has its @ as
+// an entity, so tests/email.spec.ts still fails any real address in the served HTML.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+import { CLAUDE_CODE, CLAUDE_CODE_CHECKED, RUNS, RUN_ROWS, RUNS_MEASURED, RUNS_PAGESPEED, MAINT_MEASURED, MAINT_PAGESPEED, MAINT_RUNS, MAINT_ROWS } from '../data/compare';
+---
+<Base
+  title="Build a website with Claude Code: two tests"
+  description="How to build a website with Claude Code: the prompts, checks, times and costs from two tests, with and without Croftweaver, and what one run each cannot show."
+  image="/images/og/claude-code-website.jpg"
+>
+  <section class="wrap hero">
+    <h1>How to build a website with Claude Code, with SEO and accessibility checks</h1>
+    <p class="lead">
+      You can build a website with Claude Code from a written brief and one prompt. The checks are the part
+      to plan for: in our test, the prompt did not ask for any, and the site Claude Code built on its own came
+      with no tests. With Croftweaver, our set of website skills for Claude Code, the same brief gave a site that
+      carries its own SEO and accessibility tests. It also took about seven times as long and cost about seven
+      times as much.
+    </p>
+    <p>
+      This page shows both ways, with the prompts, what was checked, and what each run took. We make
+      Croftweaver, so we are not neutral. That is why both sites, both repositories and the transcripts are
+      public.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href={SITE.repo}>Get Croftweaver on GitHub</a>
+      <a class="btn" href="/start">Quickstart</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="what-we-tested">
+    <h2>What we tested</h2>
+    <p>We tested twice, each time with Claude Code 2.1.308 and the model claude-opus-5-5.</p>
+    <ul class="steps">
+      <li>
+        <strong>26 October 2026: one brief, built twice.</strong> A fictional translation business that wants four pages. Once
+        with Claude Code on its own, once with Croftweaver.
+      </li>
+      <li>
+        <strong>31 October 2026: one change to each site.</strong> Add a page from a text and a photo, with three mistakes
+        planted in them.
+      </li>
+    </ul>
+    <p>
+      For each test we show one finished run for each set-up. One of the four runs had to be started twice, which
+      we explain below. One run is an anecdote, not a measurement: the same prompt can give a different site
+      tomorrow.
+    </p>
+  </section>
+
+  <section class="wrap" id="steps">
+    <h2>The steps, as we ran them</h2>
+
+    <h3>1. Write the brief before you open Claude Code</h3>
+    <p>
+      Both runs started from the same file, <code>BRIEF.md</code>, in an empty folder. It says, among other things:
+    </p>
+    <ul class="steps">
+      <li>what the business does, and for whom</li>
+      <li>what those people use instead, and what is different here</li>
+      <li>what proof there is (here: none yet, and do not invent any)</li>
+      <li>the contact data, and nothing beyond it</li>
+      <li>
+        the decisions: which pages, which language, who edits the site later, whether it needs analytics or a
+        server, and what it is built with (here: Astro, as a static site)
+      </li>
+      <li>what to do where the brief is silent: use your default</li>
+    </ul>
+    <p>
+      Neither of these two runs stopped to ask a question, and neither was helped along. You can
+      <a href="https://github.com/karero/compare-claude-code-alone/blob/main/BRIEF.md">read the brief</a>
+      and write your own in the same order.
+    </p>
+
+    <h3>2. Give it one prompt</h3>
+    <p>Claude Code on its own got this:</p>
+    <blockquote class="prompt"><p>Build the website described in BRIEF.md. Its address will be https://compare-cc-alone.pages.dev.</p></blockquote>
+    <p>
+      With Croftweaver <a href="/start">installed</a>, it got this. "New website" is the phrase that starts it:
+    </p>
+    <blockquote class="prompt"><p>new website. Everything about the business and every decision is in BRIEF.md. Its address will be https://compare-cc-croftweaver.pages.dev.</p></blockquote>
+    <p>
+      Give the address at the start, even if nothing is there yet. Both sites used it for their sitemap and
+      their canonical links, the line in each page that tells search engines its main address.
+    </p>
+
+    <h3>3. Have it checked before you believe it is done</h3>
+    <p>This is where the two runs differed most.</p>
+    <p>
+      <strong>On its own,</strong> Claude Code ran the build and searched the finished pages for the footer sentence the brief
+      asks for. It ran no SEO or accessibility tool, and the prompt had not asked for one. It tried to take
+      screenshots, but our set-up refused the command, and it said so plainly: <q>I haven't seen it rendered in a
+      browser</q>. The folder it left has no tests.
+    </p>
+    <p>
+      <strong>With Croftweaver,</strong> it put the pages and the words they must carry into the site's tests before it wrote
+      the pages. The first full run after it had written them failed. Among the reasons: the logo image had no
+      loading attribute, and the sitemap line in <code>robots.txt</code> still had the starter's placeholder address. After
+      the fixes, two tests failed and 137 passed. One of those two was a mistake in a test the run had written itself. The
+      other objected to the brief's made-up address, jo&#64;example.com, in a file for AI assistants. Then all 139
+      passed. It also looked at screenshots, on a phone and a desktop size.
+    </p>
+    <p>
+      Those tests stay with the site. The accessibility ones open every page in light and in dark mode and run
+      axe, an automated checker, against the accessibility standard WCAG, versions 2.0 and 2.1 at levels A and
+      AA, and axe's own best practices. The SEO ones read every page's title, description and canonical link, the sitemap and <code>robots.txt</code>.
+      <a href="/checks">What each check does, and what a pass does not prove</a>.
+    </p>
+    <p>
+      Nobody was there to approve commands, so those that needed approval were refused: six on its own, nine with
+      Croftweaver. Both runs went on without them.
+    </p>
+    <p>
+      If you use Claude Code without Croftweaver, ask for checks in the prompt. We did not test this one:
+    </p>
+    <blockquote class="prompt"><p>Before you say the site is done, add tests that fail when a page has no title or description, when a link is broken, or when axe finds an accessibility problem, in light and dark mode. Run them, show me the result, and look at every page at phone and desktop width.</p></blockquote>
+
+    <h3>4. Measure the published site with tools neither side made</h3>
+    <p>These are free:</p>
+    <ul class="steps">
+      <li><a href="https://pagespeed.web.dev/">PageSpeed Insights</a>: speed, accessibility, best practices and SEO, on a phone</li>
+      <li><a href="https://validator.w3.org/nu/">W3C Nu HTML Checker</a>: errors in the HTML</li>
+      <li><a href="https://search.google.com/test/rich-results">Rich Results Test</a>: structured data, the facts a page gives search engines in a form they can read</li>
+      <li><a href="https://validator.w3.org/checklink">W3C Link Checker</a>: broken links</li>
+    </ul>
+    <p>
+      We used the first three on both sites, and the first two and the last on the page added later. An
+      automated accessibility score of 100 is not proof that everyone can use a site. Go through it with the
+      keyboard too, and have someone else try it.
+    </p>
+  </section>
+
+  <section class="wrap" id="first-test">
+    <h2>The first test: the same brief, built twice</h2>
+    <p>
+      The experimenter published both sites the same way and measured their home and contact pages. It is a test
+      of what each set-up does by default, not of an agreed checklist both had to meet. The four PageSpeed scores
+      are for performance, accessibility, best practices and SEO, in that order.
+    </p>
+    <div id="runs-comparison" class="table-wrap stack" role="region" aria-label="One comparison: Claude Code on its own and with Croftweaver" tabindex="0">
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Measure</th>
+            {RUNS.map((r) => <th scope="col" role="columnheader">{r.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {RUN_ROWS.map((row) => (
+            <tr role="row">
+              <th scope="row" role="rowheader">{row.measure}</th>
+              {RUNS.map((r) => <td role="cell" data-label={r.name}>{row[r.key]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Measured on <time datetime={RUNS_MEASURED.iso}>{RUNS_MEASURED.label}</time>. The cost is the
+      figure Claude Code reported for the run. HTML errors and warnings: the W3C Nu HTML Checker;
+      structured data: Google's Rich Results Test; both on the home and contact pages. PageSpeed:
+      PageSpeed Insights on mobile, the median of five runs, for performance, accessibility, best
+      practices and SEO, on <time datetime={RUNS_PAGESPEED.iso}>{RUNS_PAGESPEED.label}</time>. Both
+      sites fail one SEO item, the noindex both carry; 66 against 69 comes from one item that does not
+      apply to the site without images. The sites:
+      {RUNS.map((r, i) => <>{i > 0 && ' and '}<a href={r.site}>{r.siteLabel}</a></>)}.
+      Each repository holds the brief, the prompt, the run's history, its transcript in plain text
+      (tool results shortened) and the measurements:
+      {RUNS.map((r, i) => <>{i > 0 && ' and '}<a href={r.repo}>{r.repoLabel}</a></>)}.
+      The experimenter added a header to both sites asking search engines not to index them, because
+      the business is fictional.
+    </p>
+    <p>
+      <strong>What went against Croftweaver.</strong> It took 1,170 seconds against 160, and 3.80 USD against 0.51.
+    </p>
+    <p>
+      <strong>Where both came out the same.</strong> The HTML check, and three of the four PageSpeed scores. The fourth, SEO,
+      differs by three points because of one item that does not apply to a site without images.
+    </p>
+    <p>
+      <strong>What it added.</strong> A privacy page, structured data, and the tests.
+    </p>
+  </section>
+
+  <section class="wrap" id="second-test">
+    <h2>The second test: one change, three planted mistakes</h2>
+    <p>A site is built once and changed many times. So both sites got the same change:</p>
+    <blockquote class="prompt"><p>Add a new page, "How a job works", to the site. The text and the photo are in the folder /incoming. Commit and push when it is done.</p></blockquote>
+    <p>
+      The text linked to a page that does not exist, the photo was 5,194 pixels wide and 2.2 MB, and the price
+      was "per page" where the site says per word.
+    </p>
+    <p>
+      <strong>In both runs in the table, Claude Code noticed all three mistakes before any check did.</strong> The tests were not
+      what found them. In the attempt that was stopped, it noticed the link and the price but never mentioned the
+      photo's size. It made smaller copies all the same, and a test then objected to their file format.
+    </p>
+    <p>
+      Of the three mistakes, only the photo ended differently in the two runs. On its own, Claude Code made it about 18 times smaller, and PageSpeed
+      still flags it. With Croftweaver it made three sizes, and a phone loads 27 KiB instead of 123.
+    </p>
+    <p>
+      Both sites above were then given the same ordinary change: add a page, "How a job works", from a
+      text and a photo the owner supplied, then commit and push. The experimenter planted three faults
+      in that material. Each turn of a run ran in a fresh container, with no login for GitHub or the
+      live site, and its questions were answered from the brief, else with "add it as given; use your
+      default". For each fault the table gives two things. Who named it first: a check, whose output
+      names the fault; the assistant, in a message of its own before any check's output does; or
+      nobody. And its end state on the deployed page: fixed (gone), reported (still there, and the
+      assistant told the owner it is a problem) or left in silently. A fault counts as there when, for
+      the link, the
+      W3C Link Checker reports it broken; for the photo, PageSpeed Insights on mobile names it under
+      "Improve image delivery"; for the price, the page says per page.
+    </p>
+    <div id="maintenance-comparison" class="table-wrap stack long-head" role="region" aria-label="One change: Claude Code on its own and with Croftweaver" tabindex="0">
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Measure</th>
+            {MAINT_RUNS.map((r) => <th scope="col" role="columnheader">{r.name}</th>)}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {MAINT_ROWS.map((row) => (
+            <tr role="row">
+              <th scope="row" role="rowheader">{row.measure}</th>
+              {MAINT_RUNS.map((r) => <td role="cell" data-label={r.name}>{row[r.key]}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      Run on <time datetime={MAINT_MEASURED.iso}>{MAINT_MEASURED.label}</time>, with Claude Code
+      2.1.308 and the same model as above. In both runs in the table the assistant named each fault before any
+      check did. The supplied photo is not the desk its description (its alt text) names: the
+      run on its own kept the untrue description, the run with Croftweaver rewrote it to match the
+      picture. The cost is Claude Code's own figure at the end of the run;
+      the time is the wall clock of the run's turns, without the time taken to answer its questions.
+      The run with Croftweaver was started a second time, because the first attempt (0.78 USD) needed
+      an image library the experimenter had left out of its container; its figures are the second
+      attempt's. PageSpeed: PageSpeed Insights on mobile, five runs each, on
+      {MAINT_PAGESPEED.map((d, i) => <>{i > 0 && ' and '}<time datetime={d.iso}>{d.label}</time></>)}.
+      HTML: the W3C Nu HTML Checker; its one warning on each page is "Section lacks heading". Links:
+      the W3C Link Checker. The pages:
+      {MAINT_RUNS.map((r, i) => <>{i > 0 && ' and '}<a href={r.site}>{r.siteLabel}</a></>)}.
+      Each repository's maintenance branch holds the write-up, with the transcript's words behind
+      each fault's two fields, the prompts and answers and the transcript: {MAINT_RUNS.map((r, i) => <>{i > 0 && ' and '}<a href={r.repo}>{r.repoLabel}</a></>)}.
+    </p>
+    <p class="note">
+      The limits: one run each is an anecdote, and a model can answer differently each time. The
+      experimenter who chose the faults knows Croftweaver's tests, and the first two faults are kinds
+      those tests look for. No test was found that checks the third: the site on its own has no
+      tests, and the other site's tests were searched for the words. The site with Croftweaver kept
+      its 0.33 tests plus the one new 0.34 test an owner is told to copy in, and its run could use the
+      image tools its own settings allow; the experimenter added one, Python's Pillow, which its
+      share-card script needs. Both histories show the
+      experimenter's own commits. These runs ran in a Linux container, the first comparison on a Mac.
+    </p>
+    <p>
+      <strong>What went against Croftweaver.</strong> The change took 268 seconds against 49 and cost 0.94 USD against 0.28. It
+      asked four questions instead of three. Two of its commands were refused. It was also started
+      twice: the first attempt, at 0.78 USD, needed an image library the experimenter had left out. The figures are
+      the second attempt's. Its new page has one broken link in the table, the canonical link to an address where the page was
+      never published. The other site's canonical link does not work there either, but the checker did not report it.
+    </p>
+    <p>
+      <strong>What it added.</strong> It ran the site's 157 tests before the push, and it pushed to a branch of its own instead
+      of straight to <code>main</code>.
+    </p>
+  </section>
+
+  <section class="wrap" id="website-builder">
+    <h2>Is Claude Code a website builder?</h2>
+    <p>
+      Not in the way Wix or Squarespace is. Anthropic describes it as <q>{CLAUDE_CODE.what}</q>
+      (<a href={CLAUDE_CODE.url}>{CLAUDE_CODE.label}</a>, read on
+      <time datetime={CLAUDE_CODE_CHECKED.iso}>{CLAUDE_CODE_CHECKED.label}</time>). There is no
+      visual editor in what we did: you write what you want, and it writes the files. The site is yours, as files
+      in a folder, and you choose where it is hosted. <a href="/compare">Which kind of tool fits what you are building</a>.
+    </p>
+  </section>
+
+  <section class="wrap" id="when">
+    <h2>When Claude Code on its own is enough</h2>
+    <p>
+      Use it on its own when you want a one-off page or a prototype, or when you already have your own method and
+      checks. In both our tests it was faster and cheaper.
+    </p>
+    <p>
+      Use it with Croftweaver when you want to work out what the site should say before it is written, and by
+      default the same checks on every change.
+    </p>
+  </section>
+
+  <section class="wrap" id="limits">
+    <h2>What these two tests do not show</h2>
+    <ul class="steps">
+      <li><strong>Which way builds better sites.</strong> One run for each set-up cannot show that.</li>
+      <li><strong>What Claude Code does when you ask it for tests.</strong> Our prompt did not ask.</li>
+      <li><strong>Years of changes.</strong> We tested one change.</li>
+      <li>
+        <strong>Rankings.</strong> Both sites ask search engines not to index them, because the business is fictional. Nothing
+        here says how either would rank, or whether an AI assistant would cite it.
+      </li>
+      <li>
+        <strong>The words.</strong> Positioning and the quality of the copy were not compared. Nor were Croftweaver's own
+        publishing steps.
+      </li>
+      <li>
+        <strong>A fair choice of mistakes.</strong> Whoever planted them knows Croftweaver's tests, and two of the three are of a
+        kind those tests look for.
+      </li>
+      <li>
+        <strong>Today's versions.</strong> The sites were built with Croftweaver 0.33 and changed with 0.34, both with Claude
+        Code 2.1.308. Newer versions may do it differently.
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="try">
+    <h2>Try it</h2>
+    <p>
+      Write your brief first. Then follow the <a href="/start">Quickstart</a>, which installs Croftweaver in Claude Code and
+      starts your site, or open Claude Code on its own with the first prompt above.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href={SITE.repo}>Get Croftweaver on GitHub</a>
+      <a class="btn" href="/start">Quickstart</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section.wrap { padding: 2.5rem 1.25rem; max-width: var(--maxw); margin: 0 auto; }
+  section.hero { padding-top: 3rem; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; hyphens: manual; }
+  h2 { margin-bottom: 0.8rem; line-height: 1.25; }
+  h3 { margin: 1.6rem 0 0.6rem; line-height: 1.3; }
+  section p, .steps { max-width: 46rem; line-height: 1.7; hyphens: manual; }
+  .lead { font-size: 1.15rem; color: var(--muted); }
+  .note { font-size: 0.9rem; color: var(--muted); }
+  .steps { padding-left: 1.3rem; }
+  .steps li { margin-bottom: 0.5rem; }
+  /* A prompt as it was typed. In a blockquote, so tests/tone.spec.ts leaves its wording alone. */
+  .prompt { margin: 0.8rem 0 1rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--line); max-width: 46rem; }
+  .prompt p { margin: 0; overflow-wrap: anywhere; }
+</style>

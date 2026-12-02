@@ -381,6 +381,13 @@ https://github.com/karero/compare-claude-code-alone and
 https://github.com/karero/compare-claude-code-croftweaver. One run each is an anecdote; the section
 says so, and that positioning, copy quality, Croftweaver's own publishing steps and later changes were not compared.
 
+**Where the tests are now (2 December 2026).** Both tables, their notes and the change test of 31 October
+moved to `/claude-code-website`, the page on building a website with Claude Code; `/compare` keeps a summary
+of each test under its old anchors (`#one-comparison`, `#one-change`), with links to the full tests and their
+limits. The owner's go, 2 December 2026; plan and sources in the private hub's `claude-code-page/`. The
+overview was read again on 2 December 2026: both quotes still stand word for word, so `CLAUDE_CODE_CHECKED`
+carries that date.
+
 ## Rivals added on 1 December 2026
 
 **The question.** Market research (12 November to 1 December 2026) found rivals `/compare` did not

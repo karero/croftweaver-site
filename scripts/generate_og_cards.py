@@ -74,6 +74,7 @@ PAGES: list[tuple[str, str, list[str]]] = [
     ("start", "Quickstart", ["From nothing to your first site,", "with your AI coding assistant."]),
     ("why", "Why build for search and AI visibility", ["The case, for the person", "who decides."]),
     ("compare", "Croftweaver and its alternatives", ["When to choose which,", "sourced and dated."]),
+    ("claude-code-website", "Build a website with Claude Code", ["Two tests, with the prompts,", "the checks and the costs."]),
     ("roadmap", "Roadmap", ["What is missing, what comes next,", "and what stays out on purpose."]),
     ("established-sites", "Croftweaver for established sites", ["Know what to fix.", "Check what changed."]),
     ("from-wordpress", "From WordPress to Astro", ["Count the old site first,", "check every old address after."]),
