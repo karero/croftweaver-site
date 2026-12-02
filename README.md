@@ -125,9 +125,9 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
 - **Left on purpose** (each with its reason in a `left_out:` line of `tests/TESTS-VERSION`;
   the toolkit's copies are at 0.39, the site's older ones at the 0.35 to 0.38 text):
   `AGENTS.md`, `PUBLISHING.md`, `scripts/deploy.sh`, `scripts/verify.mjs`, `tests/check_deploy.sh`.
-  `package.json` stays with Dependabot: the toolkit's 0.39 has Wrangler 4.168.0, `@axe-core/playwright`
-  4.14.1 and `@types/node` 26.6.11, the site has 4.162.0, 4.14.0 and 24.19.2. The toolkit's `PUBLISHING.md` at 0.39 says that from 4.168 Wrangler's login
-  asks for a billing permission (not checked here); the owner decides when to take it. Also left: the rest of `SETUP.md`,
+  `package.json` stays with Dependabot: the toolkit's 0.39 has `@types/node` 26.6.11, the site stays on 24.
+  Wrangler's login asks for a billing permission from 4.168 on, which the site now has; publishing does not
+  use that login (Workers Builds does it); the rollback and deployment-list commands in `PUBLISHING.md` do. Also left: the rest of `SETUP.md`,
   `.github/workflows/ci.yml` and `dependabot.yml`, `public/_headers`, the rest of
   `scripts/hooks/pre-push` and `.claude/settings.json`, and three files the site does not have:
   `CROFTWEAVER-LICENSE.md`, `.gitattributes`, `.claude/hooks/git-stand.mjs`. Bundled skills the
