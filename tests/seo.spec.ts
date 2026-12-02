@@ -1044,9 +1044,9 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
   for (const id of ['one-comparison', 'one-change']) {
     await expect(page.locator(`section#claude-code #${id}`), `the anchor #${id} on /compare`).toHaveCount(1);
   }
-  const ccSection = page.locator('section#claude-code');
-  await expect(ccSection.locator('a[href="/claude-code-website"]'), 'the summary links the full tests').toHaveCount(1);
-  await expect(ccSection.locator('a[href="/claude-code-website#limits"]'), 'the summary links their limits').toHaveCount(1);
+  const closing = page.locator('section#claude-code #one-change ~ p').last();
+  await expect(closing.locator('a[href="/claude-code-website"]'), 'the summary links the full tests').toHaveCount(1);
+  await expect(closing.locator('a[href="/claude-code-website#limits"]'), 'the summary links their limits').toHaveCount(1);
 });
 
 // ── /claude-code-website: the two tests, from src/data/compare.ts ──
@@ -1064,8 +1064,7 @@ test('seo — /claude-code-website shows both tests from the data, with their li
   await expect(quoting.locator('time'), 'the Claude Code quote: its date').toHaveText(CLAUDE_CODE_CHECKED.label);
   // The comparison: the column heads and every row of the data in the table, in order; both sites and
   // both repositories linked with their labels; both dates.
-  const runHeads = page.locator('#runs-comparison thead th');
-  for (const [j, r] of RUNS.entries()) await expect(runHeads.nth(j + 1), `comparison column ${j + 1}`).toHaveText(r.name);
+  await expect(page.locator('#runs-comparison thead th'), 'the comparison column heads').toHaveText(['Measure', ...RUNS.map((r) => r.name)]);
   const runRows = page.locator('#runs-comparison tbody tr');
   await expect(runRows, 'the comparison table rows').toHaveCount(RUN_ROWS.length);
   for (const [i, row] of RUN_ROWS.entries()) {
@@ -1084,8 +1083,7 @@ test('seo — /claude-code-website shows both tests from the data, with their li
   await expect(runNote.locator('time').nth(1), 'the comparison: the day of the PageSpeed runs').toHaveAttribute('datetime', RUNS_PAGESPEED.iso);
   await expect(runNote.locator('time').nth(1), 'the comparison: the day of the PageSpeed runs').toHaveText(RUNS_PAGESPEED.label);
   // The maintenance test, the same way: heads, every row in order, its pages and branches linked, its dates.
-  const maintHeads = page.locator('#maintenance-comparison thead th');
-  for (const [j, r] of MAINT_RUNS.entries()) await expect(maintHeads.nth(j + 1), `maintenance column ${j + 1}`).toHaveText(r.name);
+  await expect(page.locator('#maintenance-comparison thead th'), 'the maintenance column heads').toHaveText(['Measure', ...MAINT_RUNS.map((r) => r.name)]);
   const maintRows = page.locator('#maintenance-comparison tbody tr');
   await expect(maintRows, 'the maintenance table rows').toHaveCount(MAINT_ROWS.length);
   for (const [i, row] of MAINT_ROWS.entries()) {

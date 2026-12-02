@@ -7,7 +7,7 @@
 // from src/data/compare.ts; the running text repeats or derives from them, so a corrected figure there
 // is corrected here by hand. Every result here comes from the two tests; the prompt for checks is
 // written for this page and was not run, and the page says so. The brief's made-up address has its @ as
-// an entity, so tests/email.spec.ts still fails any real address in the served HTML.
+// an entity, because tests/email.spec.ts fails a plain address in the served HTML; a real one goes in <EmailLink>.
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { CLAUDE_CODE, CLAUDE_CODE_CHECKED, RUNS, RUN_ROWS, RUNS_MEASURED, RUNS_PAGESPEED, MAINT_MEASURED, MAINT_PAGESPEED, MAINT_RUNS, MAINT_ROWS } from '../data/compare';
