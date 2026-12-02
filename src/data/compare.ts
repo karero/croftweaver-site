@@ -7,6 +7,8 @@ export const CHECKED = { iso: '2026-10-14', label: '14 October 2026' } as const;
 // Rows added on 1 December 2026 carry this date; the rows around them keep theirs.
 // Sources and quotes: docs/competitors.md, "Rivals added on 1 December 2026".
 const DEC_1 = { iso: '2026-12-01', label: '1 December 2026' } as const;
+// The Wondel.ai row was re-read on 2 December 2026, in docs/competitors.md.
+const DEC_2 = { iso: '2026-12-02', label: '2 December 2026' } as const;
 
 // The section "Croftweaver starts with your positioning and keeps your pages on it" on
 // /compare (until 2026-10-14 "Croftweaver begins with the end in mind") says what Croftweaver
@@ -201,7 +203,7 @@ export const GROUPS = [
       { name: 'claude-seo', url: 'https://github.com/AgriciDaniel/claude-seo', fact: 'An SEO skill for Claude Code that covers technical SEO, structured data and AI search. MIT licence.' },
       { name: 'geo-seo-claude', url: 'https://github.com/zubair-trabzada/geo-seo-claude', fact: 'An SEO skill for Claude Code that puts AI search first. MIT licence.' },
       { name: 'marketingskills', url: 'https://github.com/coreyhaines31/marketingskills', fact: 'Marketing skills for Claude Code and other agents. MIT licence. Seven of the skills in Croftweaver are derived from it, with credit.' },
-      { name: 'Wondel.ai skills', url: 'https://github.com/wondelai/skills', fact: 'Fifty-one skills built on business, marketing, UX and coding books and style guides, with fourteen guided journeys, one of them for creating a website. MIT licence.' },
+      { name: 'Wondel.ai skills', url: 'https://github.com/wondelai/skills', fact: 'Fifty-two skills built on business, marketing, UX and coding books and style guides, with fourteen guided journeys, one of them for creating a website. MIT licence.', checked: DEC_2 },
     ],
     chooseThem: 'You want one focused SEO or AI-search audit (the two SEO skills); you are moving off WordPress (website-build-kit) or a hosted builder (the Omnia skill); you want a line-by-line rebuild of an existing site to study it (website-rebuild-skill); you run Astro sites to a strict release standard (Go for Launch); you need a store, bookings or members and are happy for Wix to run the backend and keep that content (Wix\'s skill), or your site is on Webflow and stays there (Webflow\'s skills); or you want marketing help beyond a website (marketingskills, the Wondel.ai skills).',
     // Added 2026-10-20: Croftweaver now has its own WordPress page, so the WordPress clause
