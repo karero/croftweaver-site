@@ -9,7 +9,7 @@
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 import { UPDATED, LAUNCH, LOG_NEWEST, prLabel, prPrivate, dayLabel, DAILY, SEARCH, AI_DAYS, BREAKS, BREAK_DAYS,
-  SITE_REPO, CAPTURE, CARDS, TESTS_PR, measured } from '../data/case-study';
+  SITE_REPO, CAPTURE, CARDS, TESTS_PR } from '../data/case-study';
 
 const named = (n: number, of: number) => `${n} of ${of}`;
 const assistants = (n: number) => `${n} ${n === 1 ? 'assistant' : 'assistants'}`;
@@ -86,11 +86,11 @@ const testsPr = prLabel(TESTS_PR);
         <dl>
           <div data-row="google">
             <dt>Google</dt>
-            <dd><span class="figure">{measured(CARDS.google.indexed, (n) => `${n} of ${CARDS.google.pages}`)}</span> pages indexed, read on <time datetime={CARDS.google.date}>{dayLabel(CARDS.google.date)}</time></dd>
+            <dd><span class="figure">{named(CARDS.google.indexed, CARDS.google.pages)}</span> pages indexed, read on <time datetime={CARDS.google.date}>{dayLabel(CARDS.google.date)}</time></dd>
           </div>
           <div data-row="bing">
             <dt>Bing</dt>
-            <dd><span class="figure">{measured(CARDS.bing.indexed)}</span> since indexing of the home page was requested on <time datetime={CARDS.bing.date}>{dayLabel(CARDS.bing.date)}</time></dd>
+            <dd><span class="figure">{CARDS.bing.indexed}</span> pages in its index, read on <time datetime={CARDS.bing.date}>{dayLabel(CARDS.bing.date)}</time></dd>
           </div>
         </dl>
         <p class="source">Source: Google Search Console, URL inspection of every page; Bing Webmaster Tools. Indexed is not the same as ranked.</p>
@@ -100,7 +100,7 @@ const testsPr = prLabel(TESTS_PR);
         <p class="period">From <time datetime={SEARCH.from}>{dayLabel(SEARCH.from)}</time> to <time datetime={SEARCH.to}>{dayLabel(SEARCH.to)}</time></p>
         <dl>
           <div data-row="appearances">
-            <dt>Appearances in Google’s results</dt>
+            <dt>Appearances of its pages in Google’s results</dt>
             <dd><span class="figure">{SEARCH.impressions}</span></dd>
           </div>
           <div data-row="clicks">
@@ -108,7 +108,7 @@ const testsPr = prLabel(TESTS_PR);
             <dd><span class="figure">{SEARCH.clicks}</span></dd>
           </div>
         </dl>
-        <p class="source">Source: Google Search Console, whole site, all countries, finished days (<a href="#search">by day, below</a>).</p>
+        <p class="source">Source: Google Search Console, the pages of croftweaver.com each counted, without the guide at guide.croftweaver.com, all countries, finished days (<a href="#search">by day, below</a>).</p>
       </article>
       <article class="card">
         <h3>AI answers</h3>
@@ -179,8 +179,8 @@ const testsPr = prLabel(TESTS_PR);
     <h2>What Google shows</h2>
     <p>
       From <time datetime={SEARCH.from}>{dayLabel(SEARCH.from)}</time> to
-      <time datetime={SEARCH.to}>{dayLabel(SEARCH.to)}</time>, croftweaver.com appeared
-      {SEARCH.impressions} {SEARCH.impressions === 1 ? 'time' : 'times'} in Google's results and was clicked {SEARCH.clicks}
+      <time datetime={SEARCH.to}>{dayLabel(SEARCH.to)}</time>, pages of croftweaver.com appeared
+      {SEARCH.impressions} {SEARCH.impressions === 1 ? 'time' : 'times'} in Google's results and were clicked {SEARCH.clicks}
       {SEARCH.clicks === 1 ? 'time' : 'times'}.
     </p>
     <div class="table-wrap figures" role="region" aria-label="Daily clicks and appearances in Google for croftweaver.com" tabindex="0">
@@ -200,8 +200,9 @@ const testsPr = prLabel(TESTS_PR);
       </table>
     </div>
     <p class="note">
-      Source: Google Search Console, whole site, all countries, finished days only. The figures in
-      files: <a href="/data/croftweaver-com-search-console.csv">Google, daily</a> and
+      Source: Google Search Console, the pages of croftweaver.com, all countries, finished days only.
+      The guide at guide.croftweaver.com is a separate site and is left out. When one results page
+      shows several pages of the site, each one counts. The figures in files: <a href="/data/croftweaver-com-search-console.csv">Google, daily</a> and
       <a href="/data/croftweaver-com-ai-check.csv">the AI check</a>.
     </p>
   </section>
