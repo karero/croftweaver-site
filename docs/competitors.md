@@ -436,7 +436,12 @@ not in the owner's approval, so the page does not say it. Durable ("Drive high q
 Google AI and ChatGPT") and Hostinger ("automatically optimized for Google Search and AI search")
 do say it on their pages, if a later change wants it.
 
-**Seen while checking, not changed.** The Wondel.ai row (dated 14 October) says fifty-one skills
-and fourteen journeys; on 1 December 2026 the repository's README said "66 agent skills" and its
-GitHub description "50 skills + 12 guided journeys". The row keeps its own date; re-checking the
-older rows of the skills group is a follow-up.
+**Wondel.ai row re-read on 2 December 2026.** The row said fifty-one skills; the repository's
+README (https://github.com/wondelai/skills) says: "66 agent skills ... 52 expert frameworks from
+bestselling books and industry style guides, plus 14 **metaskills** — guided journeys". Its
+"Available Skills" table lists 52 skills and 14 guided journeys, `create-website` still
+"Orchestrates 10 skills", and the repository has a `LICENSE` file that GitHub reports as MIT. The
+row now says fifty-two skills and fourteen journeys and carries its own date. The repository's
+GitHub description ("50 skills + 12 guided journeys") differs from its README; the row follows the
+README. The other older rows of the skills group (claude-seo, geo-seo-claude, marketingskills,
+website-build-kit and the rest) were not re-read; that is still a follow-up.
