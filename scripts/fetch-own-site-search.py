@@ -27,10 +27,14 @@ import search_report as report  # noqa: E402
 
 today = datetime.date.today()
 service = report.make_service()
-body = {'startDate': START.isoformat(), 'endDate': today.isoformat()}
+body = {'startDate': START.isoformat(), 'endDate': today.isoformat(), 'dataState': 'final'}
+# Google's own daily sum over the site's pages: the export compares it with the page rows.
+own_pages = [{'filters': [{'dimension': 'page', 'operator': 'includingRegex',
+                           'expression': r'^https?://(www\.)?croftweaver\.com/'}]}]
 _, answer = report.run_query(service, PROPERTY, {**body, 'dimensions': ['date'], 'dataState': 'all'})
 daily, _ = report.run_query(service, PROPERTY, {**body, 'dimensions': ['date']})
 pages, _ = report.run_query(service, PROPERTY, {**body, 'dimensions': ['date', 'page']})
+own, _ = report.run_query(service, PROPERTY, {**body, 'dimensions': ['date'], 'dimensionFilterGroups': own_pages})
 incomplete = (answer.get('metadata') or {}).get('firstIncompleteDate')
 if incomplete:
     finished = (datetime.date.fromisoformat(incomplete) - datetime.timedelta(days=1)).isoformat()
@@ -40,6 +44,6 @@ else:
     sys.exit('fetch-own-site-search: Google returned no days (nothing written)')
 with open(args.out + '.tmp', 'w') as f:
     json.dump({'fetched': today.isoformat(), 'property': PROPERTY, 'country': '', 'finished': finished,
-               'daily': daily, 'pages': pages}, f, indent=1)
+               'daily': daily, 'pages': pages, 'own': own}, f, indent=1)
 os.replace(args.out + '.tmp', args.out)
 print(f'{args.out}: finished days up to {finished}, {len(pages)} page rows', file=sys.stderr)

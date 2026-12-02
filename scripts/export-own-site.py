@@ -38,7 +38,8 @@ The script stops, and leaves both files as they were, on: two rows for one key, 
 history lacks, a row cut short, a mode, slot, status, engine or date it does not know, counts that
 cannot be true, or Search Console data for another property, a country, a repeated day or page, a page of
 a host it does not know, a count that is not a whole number, more clicks than impressions, page rows
-that hold less than the property's own total for a day, or a file fetched before the newest AI check;
+that hold less than the property's own total for a day or differ from Google's own sum over the
+site's pages, or a file fetched before the newest AI check;
 on an existing output file it cannot
 read; and on an output folder it cannot write, where a file replaced before the failure gets its
 old contents back. If that putting-back fails too, the message names the file and either where its
@@ -190,8 +191,8 @@ def search_console(path, newest_check):
         data = json.load(open(path))
     except (OSError, ValueError) as e:
         stop(f'{path}: cannot read ({e}). Run scripts/fetch-own-site-search.py first')
-    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ('daily', 'pages')):
-        stop(f'{path}: not a file of scripts/fetch-own-site-search.py, which holds daily and pages rows')
+    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ('daily', 'pages', 'own')):
+        stop(f'{path}: not a file of scripts/fetch-own-site-search.py, which holds daily, pages and own rows')
     if data.get('property') != PROPERTY:
         stop(f'{path}: property {data.get("property")!r}, not {PROPERTY}')
     if data.get('country') != '':
@@ -219,6 +220,12 @@ def search_console(path, newest_check):
         # Google counts a results page once for the property and once for each page of it shown there.
         if every[d][0] < clicks or every[d][1] < impressions:
             stop(f'{path}: {d}: the page rows hold less than the property total, so some are missing')
+    asked = {d: v for (d,), v in keyed(data, 'own', 1, path).items() if d <= finished}
+    for d in sorted(own.keys() | asked.keys()):
+        rows, google = tuple(own.get(d, (0, 0))), asked.get(d, (0, 0))
+        if rows != google:
+            stop(f'{path}: {d}: the site\'s page rows add up to {rows[0]} clicks and {rows[1]} impressions, '
+                 f'Google\'s own sum is {google[0]} and {google[1]}')
     text = io.StringIO()
     out = csv.writer(text, lineterminator='\n')
     out.writerow(['date', 'clicks', 'impressions'])

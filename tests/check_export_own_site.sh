@@ -19,7 +19,8 @@ header='date,run_id,site,engine,mode,slot,rev,query,model_requested,models_repor
 row() { printf '%s,%s,%s,%s,%s,%s,%s,q,m,%s,%s,%s,%s,%s,,,%s,%s\n' "$1" "$2" "$3" "$4" "$5" "$6" "${11-1}" "${12-m}" "${13-c}" "$7" "$8" "$9" "${10}" "${14-direct}"; }
 history() { { echo "$header"; cat; } > "$tmp/$1.csv"; }
 # google NAME [PROPERTY COUNTRY FINISHED DAILY-JSON PAGES-JSON]
-# A file of scripts/fetch-own-site-search.py. Without PAGES-JSON the home page has each day's counts.
+# A file of scripts/fetch-own-site-search.py. Without PAGES-JSON the home page has each day's counts. Google's own
+# sum (own) is the day's sum over the pages that are not the guide's.
 DAILY='[{"date":"2026-10-16","clicks":0,"impressions":2,"position":5},{"date":"2026-10-17","clicks":1,"impressions":3,"position":4}]'
 google() {
   python3 - "${2:-sc-domain:croftweaver.com}" "${3:-}" "${4:-2026-10-17}" "${5:-$DAILY}" "${6:-}" > "$tmp/$1.json" <<'PY'
@@ -28,8 +29,12 @@ prop, country, finished, daily, pages = sys.argv[1:]
 daily = json.loads(daily)
 home = [{**r, 'page': 'https://croftweaver.com/'} for r in daily]
 keyed = lambda rows, *names: [{'keys': [r[n] for n in names], 'clicks': r['clicks'], 'impressions': r['impressions']} for r in rows]
+pages = json.loads(pages) if pages else home
+site = [r for r in pages if '//guide.' not in r['page']]
+add = lambda d, what: sum(r[what] for r in site if r['date'] == d and isinstance(r[what], (int, float)))
+own = [{'date': d, 'clicks': add(d, 'clicks'), 'impressions': add(d, 'impressions')} for d in sorted({r['date'] for r in site})]
 json.dump({'fetched': '2026-11-20', 'property': prop, 'country': country, 'finished': finished,
-           'daily': keyed(daily, 'date'), 'pages': keyed(json.loads(pages) if pages else home, 'date', 'page')}, sys.stdout)
+           'daily': keyed(daily, 'date'), 'pages': keyed(pages, 'date', 'page'), 'own': keyed(own, 'date')}, sys.stdout)
 PY
 }
 run() { python3 scripts/export-own-site.py --history "$tmp/$1.csv" --google-data "$tmp/$2.json" 2> "$tmp/stderr"; }
@@ -124,6 +129,14 @@ pages pagetwice '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks
 stops one-site pagetwice "a page twice on one day" "twice"
 pages noday '[{"date":"2026-10-16","page":"https://croftweaver.com/","clicks":0,"impressions":5},{"date":"2026-10-15","page":"https://croftweaver.com/","clicks":0,"impressions":5}]'
 stops one-site noday "page rows on a day without a daily row" "no daily row"
+# The real answer without one page of the site: the property's total is still covered, Google's own sum is not.
+python3 - "$CAPTURE" > "$tmp/lostpage.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+data['pages'].remove(next(r for r in data['pages'] if r['keys'] == ['2026-11-11', 'https://croftweaver.com/about']))
+json.dump(data, sys.stdout)
+PY
+stops one-site lostpage "a page of the site missing from the page rows" "2026-11-11: the site's page rows add up to 0 clicks and 9 impressions, Google's own sum is 0 and 10"
 # The weekly report's cache holds the whole property by day, guide included: it was published by mistake until 2 December 2026.
 printf '{"fetched": "2026-11-30", "property": "sc-domain:croftweaver.com", "country": "", "finished": "2026-10-17", "daily": %s}\n' "$DAILY" > "$tmp/cache.json"
 stops one-site cache "the weekly report's cache, which counts the guide too" "not a file of scripts/fetch-own-site-search.py"
