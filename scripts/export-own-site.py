@@ -36,7 +36,7 @@ written as floats (2.0); they are written as whole numbers.
 
 The script stops, and leaves both files as they were, on: two rows for one key, a column the
 history lacks, a row cut short, a mode, slot, status, engine or date it does not know, counts that
-cannot be true, or Search Console data for another property, a country, a repeated day or page, a page of
+cannot be true, or Search Console data for another property, a country, a repeated or missing day, a repeated page, a page of
 a host it does not know, a count that is not a whole number, more clicks than impressions, page rows
 that hold less than the property's own total for a day or differ from Google's own sum over the
 site's pages, or a file fetched before the newest AI check;
@@ -204,6 +204,9 @@ def search_console(path, newest_check):
     daily = {d: v for (d,), v in keyed(data, 'daily', 1, path).items() if d <= finished}
     if not daily:
         stop(f'{path}: no finished days')
+    first, last = (datetime.date.fromisoformat(d) for d in (min(daily), max(daily)))
+    if (last - first).days + 1 != len(daily):  # Google sends a row of zeros for a day without appearances
+        stop(f'{path}: a day is missing between {first} and {last}')
     own, every = {d: [0, 0] for d in daily}, {d: [0, 0] for d in daily}
     for (d, page), (clicks, impressions) in keyed(data, 'pages', 2, path).items():
         host = urlsplit(page).hostname

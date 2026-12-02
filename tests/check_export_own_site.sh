@@ -77,11 +77,11 @@ if [ "$(run states good | ai_part)" = "$want" ]; then pass "no AI Overview is no
 google later sc-domain:croftweaver.com '' 2026-10-16 '[{"date":"2026-10-17","clicks":0,"impressions":5,"position":3},{"date":"2026-10-16","clicks":0,"impressions":2,"position":5}]'
 if [ "$(run one-site later | gsc_part)" = $'date,clicks,impressions\n2026-10-16,0,2' ]; then pass "keeps finished days only"; else fail "kept a day after the last finished day"; fi
 
-# 3b. A real answer of the Search Console API (searchconsole v1, entries cut): four days of the property,
+# 3b. A real answer of the Search Console API (searchconsole v1, entries cut): three days of the property,
 #     with the guide's pages in it. The expected sums were added up by hand from the page rows.
 CAPTURE=tests/fixtures/search-console-api-v1-2026-12-02-own-site.json
 got=$(python3 scripts/export-own-site.py --history "$tmp/one-site.csv" --google-data "$CAPTURE" 2> "$tmp/stderr" | gsc_part)
-if [ "$got" = $'date,clicks,impressions\n2026-10-14,1,20\n2026-11-09,0,0\n2026-11-10,0,1\n2026-11-11,0,10' ]; then pass "leaves the guide's pages out of a real answer"; else fail "a real answer is summed wrongly: $got"; fi
+if [ "$got" = $'date,clicks,impressions\n2026-11-09,0,0\n2026-11-10,0,1\n2026-11-11,0,10' ]; then pass "leaves the guide's pages out of a real answer"; else fail "a real answer is summed wrongly: $got"; fi
 
 # 4. Each of these must stop the script: a non-zero exit, nothing on standard output, no traceback,
 #    and a message with PHRASE, so it stops for the right reason.
@@ -112,6 +112,8 @@ google other sc-domain:genai-wednesday.de;   stops one-site other "another Searc
 google country sc-domain:croftweaver.com deu; stops one-site country "a country filter" "country"
 google dupday sc-domain:croftweaver.com '' 2026-10-17 '[{"date":"2026-10-16","clicks":0,"impressions":2},{"date":"2026-10-16","clicks":0,"impressions":2}]'
 stops one-site dupday "a day twice" "twice"
+google gap sc-domain:croftweaver.com '' 2026-10-18 '[{"date":"2026-10-16","clicks":0,"impressions":2},{"date":"2026-10-18","clicks":0,"impressions":2}]'
+stops one-site gap "a day missing between two others" "a day is missing between 2026-10-16 and 2026-10-18"
 google clicks sc-domain:croftweaver.com '' 2026-10-17 '[{"date":"2026-10-16","clicks":3,"impressions":2}]'
 stops one-site clicks "more clicks than impressions" "clicks but"
 google nocount sc-domain:croftweaver.com '' 2026-10-17 '[{"date":"2026-10-16","clicks":"1","impressions":2}]'

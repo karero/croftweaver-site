@@ -27,7 +27,8 @@ import search_report as report  # noqa: E402
 
 today = datetime.date.today()
 service = report.make_service()
-body = {'startDate': START.isoformat(), 'endDate': today.isoformat(), 'dataState': 'final'}
+body = {'startDate': START.isoformat(), 'endDate': today.isoformat(), 'dataState': 'final',
+        'aggregationType': 'auto'}  # auto: by page when a query names pages, else by property
 # Google's own daily sum over the site's pages: the export compares it with the page rows.
 own_pages = [{'filters': [{'dimension': 'page', 'operator': 'includingRegex',
                            'expression': r'^https?://(www\.)?croftweaver\.com/'}]}]
