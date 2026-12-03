@@ -1017,9 +1017,11 @@ test('seo — /compare links each row, each sources-note link and the Claude Cod
       } else {
         await expect(rowTime, `${g.id}: the row for ${e.name} shows a date it does not have`).toHaveCount(0);
       }
-      // A row's own pointer to a page of this site, where it has one.
+      // A row's own pointer to a page of this site, where it has one, after its lead-in: the
+      // pointer leads away from the row's product, and the lead-in says so.
       if ('more' in e) {
         await expect(rows.nth(i).locator(`a[href="${e.more.href}"]`), `${g.id}: the row for ${e.name} does not link ${e.more.href}`).toHaveText(e.more.label);
+        await expect(rows.nth(i), `${g.id}: the row for ${e.name}: its lead-in before the link`).toContainText(`${e.more.lead} ${e.more.label}.`);
       }
     }
     if ('needs' in g) {

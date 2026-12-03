@@ -140,7 +140,7 @@ import { GROUPS, CHECKED, MESSAGE_FIRST, FIRST_CHECKED, GUIDE, BUILDER_OR_ASSIST
       <p>{group.what}</p>
       <ul class="examples" role="list">
         {group.examples.map((e) => (
-          <li><a href={e.url}>{e.name}</a><span>{e.fact}{'checked' in e && <> Read on <time datetime={e.checked.iso}>{e.checked.label}</time>.</>}{'more' in e && <> <a href={e.more.href}>{e.more.label}</a>.</>}</span></li>
+          <li><a href={e.url}>{e.name}</a><span>{e.fact}{'checked' in e && <> Read on <time datetime={e.checked.iso}>{e.checked.label}</time>.</>}{'more' in e && <> {e.more.lead} <a href={e.more.href}>{e.more.label}</a>.</>}</span></li>
         ))}
       </ul>
       {'needs' in group && (
