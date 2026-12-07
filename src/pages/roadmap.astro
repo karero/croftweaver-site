@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 
 // Edit both by hand, and only after re-reading this page against that release.
-const REVIEWED = { version: '0.39', iso: '2026-11-28', label: '28 November 2026' } as const;
+const REVIEWED = { version: '0.40', iso: '2026-12-07', label: '7 December 2026' } as const;
 
 const next = [
   { title: 'Moving your domain to Cloudflare, with your assistant', text: 'Many people who start a site already have a domain. Its DNS records, which point it at a website and at mailboxes, sit with another provider. Today a checklist in the toolkit walks you through moving those records to Cloudflare by hand, comparing each one twice. Next, your assistant is to lead that move with you. The plan is written; none of it is built yet.' },
@@ -68,23 +68,20 @@ const out = [
   </section>
 
   <section class="wrap" id="done">
-    <h2>Done in releases 0.38 and 0.39</h2>
+    <h2>Done in releases 0.39 and 0.40</h2>
     <ul class="steps">
+      <li><strong>No security warnings after installing.</strong> Cloudflare's upload tool, Wrangler, is updated to 4.171, and the three high-severity warnings a new site showed after installing are gone. They concerned only the tools on your own computer, never the site your visitors see.</li>
+      <li><strong>A language test with one gap fewer.</strong> A page that lists its versions in other languages but leaves itself out of that list could slip past before. Now the test fails until the page names itself.</li>
       <li><strong>Pages that stay in step in every language.</strong> When a page exists in two or more languages, your assistant makes each change in every version in the same pull request. If a number differs between versions, it tells you in plain words and asks whether that is meant. A new test fails when versions differ in headings, pictures or the versions they list; it only warns about numbers. A site with one language skips it.</li>
       <li><strong>A new page that looks at the pages you already have.</strong> The page brief lists your pages that aim at the same search, with a decision for each: a new page, or extend the old one instead. When another page names the same subject in its title, heading or description, your assistant asks you before it writes; otherwise you see its decisions when you give the go.</li>
       <li><strong>Main pictures in one style.</strong> You make a few pictures in your favourite image tool, and your assistant reads their style, keeps it in your brand file and fills a ready prompt for every new page.</li>
-      <li><strong>A positioning test that reads what visitors read first.</strong> It takes the sentence right under the page heading as the intro, not a small label above it.</li>
-      <li><strong>No surprise at the Cloudflare login.</strong> The upload tool, Wrangler, is updated to 4.168. Its first login also asks for a billing permission, and the publishing guide tells you before, how to avoid it with a token and how to take it back.</li>
-      <li><strong>New pages that arrive linked and ready for AI answers.</strong> After your assistant builds a new page, it checks that an AI answer can find and quote it, and that at least two pages link to it, one of them inside the text of a page. It also checks that the page links back to its section's main page and is at most three clicks from your home page, and fixes what it finds in the same change. The page brief has a new Links field, so you approve which pages will link to the new page, and the sentence each gets.</li>
-      <li><strong>A check of your approved words that reads whole sentences.</strong> A link with a small icon, or a hidden "(opens in a new tab)" note, no longer cuts a sentence into false changes.</li>
-      <li><strong>Tests that say what is wrong.</strong> If your site is not built yet, or its address is missing, <code>npm test</code> says so in one line.</li>
-      <li><strong>A link check that stays on your side.</strong> It no longer lists your 404 page as a lost page, and it stops with a clear message when the build failed. Pages you leave unlinked on purpose, such as an ad's landing page, go in a plain list, <code>orphan-exempt.txt</code>.</li>
-      <li><strong>Publishing that reads your settings right.</strong> <code>npm run ship</code> checks the address your site really uses, says which settings file it read, and says what happens if GitHub refuses the push. The build also spots Astro's tab icon after an optimizer has rewritten it.</li>
+      <li><strong>A positioning test that reads what visitors read first.</strong> It takes the paragraph right under the page heading as the intro, not a small label above it.</li>
+      <li><strong>No surprise at the Cloudflare login.</strong> The upload tool, Wrangler, was updated to 4.168. Its first login also asks for a billing permission, and the publishing guide tells you before, how to avoid it with a token and how to take it back.</li>
     </ul>
     <p>
       The rest of what the releases brought is in the release notes for
-      <a href={`${SITE.repo}/releases/tag/v0.39`}>0.39</a> and
-      <a href={`${SITE.repo}/releases/tag/v0.38`}>0.38</a>.
+      <a href={`${SITE.repo}/releases/tag/v0.40`}>0.40</a> and
+      <a href={`${SITE.repo}/releases/tag/v0.39`}>0.39</a>.
     </p>
   </section>
 
