@@ -120,11 +120,12 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   which took 0.40's changes with its hook check unchanged: the route lists in `tests/positioning.spec.ts`
   (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
   in the pinned examples of `tests/placeholders.spec.ts`, the `COMPANY.logo` check in
-  `tests/icons.spec.ts`, and the pre-push hook check at the end of `tests/check_ship_push.sh`.
+  `tests/icons.spec.ts`, and the pre-push hook check in `tests/check_ship_push.sh`.
   `src/layouts/Base.astro` keeps its Organization and Person nodes (see "The structured data keeps the operator" below).
 - **Left on purpose** (each with its reason in a `left_out:` line of `tests/TESTS-VERSION`;
-  0.40 changed none of the five, so the site's copies stay at the 0.35 to 0.38 text):
-  `AGENTS.md`, `PUBLISHING.md`, `scripts/deploy.sh`, `scripts/verify.mjs`, `tests/check_deploy.sh`.
+  0.40 changed none of the five): `AGENTS.md` and `PUBLISHING.md`, where the site keeps its own
+  text, and `scripts/deploy.sh`, `scripts/verify.mjs` and `tests/check_deploy.sh`, which it does
+  not have.
   `package.json` versions otherwise stay with Dependabot; 0.40's Wrangler 4.171.0 was taken with the sync,
   for its `ws` advisory. The toolkit's 0.40 has `@types/node` 26.6.11, the site stays on 24.
   Wrangler's login asks for a billing permission from 4.168 on, which the site now has; publishing does not
