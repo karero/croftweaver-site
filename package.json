@@ -31,7 +31,7 @@
     "@playwright/test": "^1.65.1",
     "@types/node": "^24.19.4",
     "typescript": "^6.0.3",
-    "wrangler": "4.169.0"
+    "wrangler": "4.171.0"
   },
   "allowScripts": {
     "sharp@0.34.5": true,

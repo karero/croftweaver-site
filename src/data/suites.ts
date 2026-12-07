@@ -93,7 +93,7 @@ export const SUITES: {
   },
   {
     file: 'language-versions', group: 'message', name: 'Language versions',
-    checks: 'Where a page lists versions in other languages, every version lists all the others and has the same headings per level and the same number of images. A number that differs is reported for the owner to judge.',
+    checks: 'Where a page lists versions in other languages, every version lists all of them, itself included, and has the same headings per level and the same number of images. A number that differs is reported for the owner to judge.',
     example: 'A German version with one heading fewer than the English one fails.',
     limit: 'It compares counts, not wording or meaning, and a differing number is only a warning. It skips on a one-language site, as this one is.',
   },
