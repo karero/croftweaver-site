@@ -1,5 +1,5 @@
 # DIFF review: croftweaver.com content for Croftweaver release 0.40
-Base `6d43129` · depth: Normal · verdict: CLEAN at round 2 · 2 rounds · made by session `local_8d1fb49f-25d3-453e-b5e5-6161dd128630`
+Base `6d43129` · depth: Normal · verdict: CLEAN · 2 rounds and a wording pass · made by session `local_8d1fb49f-25d3-453e-b5e5-6161dd128630`, which created the branch, the worktree and the pull request (karero/croftweaver-site#228)
 
 Task: the site's content for release 0.40 (`website-builder-release` Step 7): `src/data/skills.ts`, `public/llms.txt`, `src/pages/roadmap.astro`, README row 5k. The claim ceiling is the customer part of the release notes of `v0.40`.
 
@@ -11,6 +11,7 @@ Evidence sent: the release notes' customer part, the tag's 40 skill folders (the
 |---|---|---|
 | 1 | `43c95c0` | Codex 133 s / 45,399 |
 | 2 (delta) | `abfd62f` | Codex 181 s / 28,806 |
+| wording pass (the pull request number) | `44d0f5e` | Codex 51 s / 30,893 |
 
 | Sev | Round | Finding | Status | Evidence |
 |---|---|---|---|---|
@@ -19,3 +20,5 @@ Evidence sent: the release notes' customer part, the tag's 40 skill folders (the
 | UNVERIFIABLE | 2 | Whether any `ws` code reaches the built site | looked | the built v0.40 starter's `dist` has no file that mentions `WebSocket` or `permessage-deflate` |
 
 One wording choice, stricter than the release notes: they say a page that leaves itself out of its list "is now compared with them too". The v0.40 test fails such a page; where it lists only one other version, no comparison runs until it names itself. The site says the test "fails until the page names itself".
+
+Checks: `npm run check` (0 errors), `npm run build`, every `tests/check_*.sh`, the full Playwright suite (598 passed, 1 skipped). The push gate runs them again on the pushed head.
