@@ -113,7 +113,8 @@ recorded). The skills, the repository `karero/croftweaver`, are worked on in
 Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull request per sync.
 
 - **Last synced:** release 0.40 (`a53ba098`), 2026-12-07, PR #TBD, wrangler, two test files and one bundled skill (`website-qa`); review trail `docs/reviews/REVIEW-diff-2026-12-07-release-040.md`.
-  The stamps are `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`; earlier syncs are in status row 11.
+  The stamps are `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`. Before it: 0.39, PR #207
+  (trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`); syncs up to 0.38 are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
   lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
   re-checked at 0.39). Merged and checked at 0.39, and unchanged by 0.40 apart from the ship test,
