@@ -18,7 +18,7 @@ export const SITE = {
   // 120–160 chars: default meta description + Organization/WebPage schema text.
   description:
     'Croftweaver is a free, open-source suite of website skills for AI coding assistants. ' +
-    'Weave websites that rank and host them free on Cloudflare.',
+    'Weave websites that rank and host them on Cloudflare\'s free plan.',
   repo: 'https://github.com/karero/croftweaver',   // the toolkit; goes live with the repo rename
   guide: 'https://guide.croftweaver.com/',          // the free guide, on its own site: a header item and a footer link
 } as const;
