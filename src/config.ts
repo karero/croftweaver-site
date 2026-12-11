@@ -10,15 +10,15 @@ export const SITE = {
   locale: 'en',
   themeColor: '#2e6e4e',               // croft moss-green; matches brand primary + manifest
   // Home <title> is special-cased (NOT "Example | Example"). Keep ≤ 60 chars.
-  titleHome: 'Croftweaver: website skills for search and AI visibility',
+  titleHome: 'Croftweaver: free website skills for search & AI visibility',
   tagline: 'Your own plot of the web.',
   // The line under the logo in the header, on every page: what Croftweaver is for, in the
   // words that open the toolkit's README.
   claim: 'Build for search and AI.',
   // 120–160 chars: default meta description + Organization/WebPage schema text.
   description:
-    'Croftweaver is a suite of open-source website skills for AI coding assistants. ' +
-    'Weave websites that rank, then keep improving them week by week.',
+    'Croftweaver is a free, open-source suite of website skills for AI coding assistants. ' +
+    'Weave websites that rank and host them on Cloudflare\'s free plan.',
   repo: 'https://github.com/karero/croftweaver',   // the toolkit; goes live with the repo rename
   guide: 'https://guide.croftweaver.com/',          // the free guide, on its own site: a header item and a footer link
 } as const;
