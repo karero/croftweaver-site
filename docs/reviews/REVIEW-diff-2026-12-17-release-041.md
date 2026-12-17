@@ -9,7 +9,7 @@ Depth and seats: High, because Wrangler is the deploy tool and the ship test gua
 |---|---|---|
 | 1 | `3420427` | Codex 269 s / 154,277; GLM 333 s / 110,836; fresh-eyes (Opus) 188 s / 148,867 |
 | final full read | `93034b2` | Claude Opus 129 s / 149,683 |
-| wording pass (delta since `3420427`) | see below | Codex |
+| wording pass (delta since `3420427`) | `82d06a4` | Codex 104 s / 52,424 |
 
 Triage. Every BUG and RISK of round 1 is in a toolkit file exactly as `v0.41` ships it (byte comparison, B1, and the three merged files differ from the template only by the site's earlier edits), or is refuted. Kit findings go to the Croftweaver manager and are listed as deferred in the pull request; none is fixed in this site. No fix changed what runs, so no second round was owed.
 
@@ -34,5 +34,7 @@ Triage. Every BUG and RISK of round 1 is in a toolkit file exactly as `v0.41` sh
 | NIT | final | the stamp says `WRANGLER_HIDE_BANNER=1`; the tag sets `=true` | fixed | the `left_out:` line now says 0.41 hides the banner |
 | NIT | final | the public checklist page cites a run whose report is not in the repository | accepted | the same as at 0.40; the breaks doc says so |
 | KIT | final | `motion-fixture.test.mjs` skips quietly in a site; `prerender` loads get no reveal | deferred (kit) | reported with the others |
+
+The commits after round 1 touch only README, `tests/TESTS-VERSION` wording and this record, so no further round ran; Codex read them all in the wording pass: no finding. (The pass was run a second time by mistake, with the same input; that run's output was not used.)
 
 Checks before round 1: `npm run check` (0 errors), `npm run build`, every `tests/check_*.sh` (`SHIP_TEST_TTY=1` for `check_ship_push.sh`: 96 outcomes, 732 checks), the full Playwright suite (598 passed, 1 skipped: `language-versions.spec.ts`, which has nothing to compare on a one-language site; one run of `phone-images.spec.ts` ended "did not settle at its end within 20 s" at a load average of 75 and passed alone). `npm audit`: 1 moderate (`semver` 7.8.5) after `npm install`, 0 after `npm audit fix`, which took the lockfile's `semver` 7.8.6 as the template does. The push gate runs the check and the tests again on the pushed head.
