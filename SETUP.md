@@ -62,7 +62,7 @@ npx playwright install chromium        # per machine, once
 > the tools with the macOS/Linux commands above (including `pip3 install Pillow`) inside the
 > WSL2 shell, not the PowerShell ones.
 
-> **Node 22.23.5+, 24.22.3+ or 26.13.1+ required** (package.json's engines: Node's security fixes of 2026-11-10 and 2026-11-11; Astro 7.4.2 needs 22.23.4) — the repo's
+> **Node 22.24.0+, 24.24.0+ or 26.15.0+ required** (package.json's engines: Node's security fixes of 2026-12-09) — the repo's
 > `.nvmrc` pins 26 for local builds and Cloudflare's (Workers Builds for the live site, Pages for the previews). On **npm ≥11.16**, `npm install` warns
 > "packages have install scripts not yet covered" for scripts it hasn't been told to trust
 > — per npm's own docs this is currently advisory only (the scripts still run; a future

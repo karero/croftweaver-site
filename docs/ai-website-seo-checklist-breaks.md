@@ -26,7 +26,7 @@ again when the toolkit changes. A row of the table is only as good as its break.
   which is `v0.32` itself (it named `0597a28` until PR 115, 2026-10-22; at that commit the template's four
   specs were byte-identical to the `v0.32` ones). Since 2026-10-25 it named `a1f30899`, which is `v0.33`; since 2026-11-16 it named `8825573b`, which is `v0.35`,
   the version of an earlier run; since 2026-11-19 it named `39118dc7`, which is `v0.36`; since the sync of
-  2026-11-20 it named `8e3c002e`, which is `v0.38`; since the sync of 2026-11-28 it named `6bd794ea`, which is `v0.39`; since the sync of 2026-12-07 it names `a53ba098`, which is `v0.40`, the version of the last run. So the table
+  2026-11-20 it named `8e3c002e`, which is `v0.38`; since the sync of 2026-11-28 it named `6bd794ea`, which is `v0.39`; since the sync of 2026-12-07 it named `a53ba098`, which is `v0.40`; since the sync of 2026-12-17 it names `5eff3fbb`, which is `v0.41`, the version of the last run. So the table
   describes the starter, and these breaks were not run against this site's copies.
 - 29 October 2026, at `v0.34` (`99b72e10`), Node v26.13.0, Playwright 1.64.1, the starter copied out the
   same way. In the four specs, the tests these breaks use are unchanged from `v0.33`: `images`,
@@ -70,8 +70,18 @@ again when the toolkit changes. A row of the table is only as good as its break.
   (`SITE.name` set to "Probe", icons made). Baseline: 105 passed and 2 skipped. Every break failed in the
   same test with the same message as before, and run 4 timed out again, as it does by design: the other
   eight tests of that spec passed, and a build with the same edit had no canonical link in
-  `dist/index.html`. The seo spec has eleven tests, so the tie and C2 pass 11. The table below gives these
-  counts.
+  `dist/index.html`. The seo spec has eleven tests, so the tie and C2 pass 11. The table below gave these
+  counts until the next run.
+- 17 December 2026, at `v0.41` (`5eff3fbb`), Node v26.15.0, npm 11.21.3, Playwright 1.66.0 from the
+  starter's lockfile, every run with `--workers=1` at a one-minute load average of 27 to 40. All eighteen
+  lines were run again, because the template's `package.json` (Astro, Wrangler, Playwright) and tests
+  (`icons`, `check_ship_push.sh`, `language-versions`) changed since `v0.40`. The starter was prepared as
+  before (`SITE.name` set to "Probe", icons made). Baseline: 106 passed and 2 skipped; the extra pass is
+  in none of the four specs the breaks cover. Every break failed in the same test with the same message
+  as before, and run 4 timed out again, as it does by design: the other eight tests of that spec passed,
+  and a build with the same edit had no canonical link in `dist/index.html`. The seo spec has eleven
+  tests, so the tie and C2 pass 11. The table below gives these counts. The run was made by a subagent,
+  from the files in the starter at the tag; its report is not kept in the repository.
 
 ## The breaks
 

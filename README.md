@@ -112,23 +112,28 @@ recorded). The skills, the repository `karero/croftweaver`, are worked on in
 
 Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull request per sync.
 
-- **Last synced:** release 0.40 (`a53ba098`), 2026-12-07, PR #227, wrangler, two test files and one bundled skill (`website-qa`); review trail `docs/reviews/REVIEW-diff-2026-12-07-release-040.md`.
-  The stamps are `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`. Before it: 0.39, PR #207
+- **Last synced:** release 0.41 (`5eff3fbb`), 2026-12-17, PR #231: `package.json` and the lockfile (Astro, Wrangler, Playwright, `node-html-parser`, the `css-what` override, the Node floor, `semver`), three test files and `scripts/generate_og_cards.py`, and four bundled skills; review trail `docs/reviews/REVIEW-diff-2026-12-17-release-041.md`.
+  The stamps are `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`. Before it: 0.40, PR #227
+  (trail `docs/reviews/REVIEW-diff-2026-12-07-release-040.md`); 0.39, PR #207
   (trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`); syncs up to 0.38 are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
   lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
-  re-checked at 0.39). Merged and checked at 0.39, and unchanged by 0.40 apart from the ship test,
-  which took 0.40's changes with its hook check unchanged: the route lists in `tests/positioning.spec.ts`
+  re-checked at 0.39). Merged and checked at 0.39, and unchanged by 0.41 apart from the ship test and
+  the icon test, which took 0.41's changes beside their site edits: the route lists in `tests/positioning.spec.ts`
   (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
   in the pinned examples of `tests/placeholders.spec.ts`, the `COMPANY.logo` check in
-  `tests/icons.spec.ts`, and the pre-push hook check in `tests/check_ship_push.sh`.
+  `tests/icons.spec.ts`, the pre-push hook check in `tests/check_ship_push.sh`, and the site's page
+  list and colours in `scripts/generate_og_cards.py`.
   `src/layouts/Base.astro` keeps its Organization and Person nodes (see "The structured data keeps the operator" below).
 - **Left on purpose** (each with its reason in a `left_out:` line of `tests/TESTS-VERSION`;
-  0.40 changed none of the five): `AGENTS.md` and `PUBLISHING.md`, where the site keeps its own
+  0.41 changed `scripts/deploy.sh` and `tests/check_deploy.sh`, and none of the other three): `AGENTS.md` and `PUBLISHING.md`, where the site keeps its own
   text, and `scripts/deploy.sh`, `scripts/verify.mjs` and `tests/check_deploy.sh`, which it does
-  not have.
-  `package.json` versions otherwise stay with Dependabot; 0.40's Wrangler 4.171.0 was taken with the sync,
-  for its `ws` advisory. The toolkit's 0.40 has `@types/node` 26.6.11, the site stays on 24.
+  not have. 0.41's change to `deploy.sh` hides Wrangler's banner; the site calls Wrangler from no script of its own.
+  `package.json` versions otherwise stay with Dependabot; 0.41's were taken with the sync, as 0.40's Wrangler was:
+  Astro, `@astrojs/sitemap`, `node-html-parser`, Playwright, Wrangler 4.173.1, the `overrides` block for `css-what` and the Node floor
+  (22.24.0, 24.24.0, 26.15.0, with the same line in `SETUP.md` and on `/start`). Astro resolved to 7.5.2, inside `^7.5.1`.
+  The toolkit's 0.41 has `@types/node` 26.6.12, the site stays on 24. `website-motion` is bundled but unused here, so its new
+  `motion.spec.ts` was not copied into `tests/`.
   Wrangler's login asks for a billing permission from 4.168 on, which the site now has; publishing does not
   use that login (Workers Builds does it); the rollback and deployment-list commands in `PUBLISHING.md` do. Also left: the rest of `SETUP.md`,
   `.github/workflows/ci.yml` and `dependabot.yml`, `public/_headers`, the rest of
