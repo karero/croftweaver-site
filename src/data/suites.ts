@@ -51,7 +51,7 @@ export const SUITES: {
   },
   {
     file: 'icons', group: 'people', name: 'Icons',
-    checks: 'Six icon files for browser tabs and phone home screens, and the logo the structured data names, are linked and served, each a real image at the size it must have.',
+    checks: 'Six icon files for browser tabs and phone home screens, and the logo the structured data names, are linked and served, each a real image at the size it must have, and a PNG that an icon link names has the size the link declares.',
     example: 'An icon the page links to but the site does not serve fails, and so does a PNG that decodes to the wrong size.',
     limit: 'It checks files, not pictures: an icon in the wrong colour, or badly drawn, passes.',
   },

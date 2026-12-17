@@ -7,11 +7,11 @@
 // (tests/llms-coverage.spec.ts fails until it matches), and open the footer's release-notes link once:
 // the tests build it from RELEASE and SITE.repo, so they cannot see a wrong tag name. The site cannot check the toolkit at
 // build time, but the build stops when the list, the release's skill count and ADDED_SINCE do not add up.
-export const RELEASE = { version: '0.40', iso: '2026-12-07', label: '7 December 2026', skills: 40 } as const;
+export const RELEASE = { version: '0.41', iso: '2026-12-17', label: '17 December 2026', skills: 40 } as const;
 // The skills on the toolkit's main branch that the release above does not have, and the day
 // the list was last checked against the toolkit. The page says both (tests/a11y.spec.ts).
 export const ADDED_SINCE: readonly string[] = [];
-export const AS_OF = { iso: '2026-12-07', label: '7 December 2026' } as const;
+export const AS_OF = { iso: '2026-12-17', label: '17 December 2026' } as const;
 
 export const STAGES = [
   { id: 'build', title: 'Build', intro: 'From a brief to a finished site.' },
@@ -81,7 +81,7 @@ export const SKILL_COUNT = SKILLS.length;
 
 // What the three most recent releases added (from the toolkit's release notes).
 export const RECENT = [
+  { version: '0.41', label: '17 December 2026', text: 'A new site starts on Astro 7.5 and the latest Cloudflare upload tool, and publishing stays quiet: the tool now suggests installing a second tool on every upload, and Croftweaver keeps that out of your assistant\'s way. Four medium-severity flaws in tools your site uses while it is built are fixed, so a new site installs with zero security warnings, and the starter asks for Node\'s December security releases, so your computer warns you when its Node is older. Headings that fade in no longer hide the heading a link lands on. A long title on a share picture shrinks until its lines stay clear of the web address at the bottom. Behind the scenes: a link checker that reads lists and paragraphs the way browsers do, a page check that finds an FAQ under German headings, and an icon test that checks the sizes your PNG icons claim.' },
   { version: '0.40', label: '7 December 2026', text: 'A fresh install starts with zero security warnings: Cloudflare\'s upload tool is updated, and the three high-severity warnings a new site showed after installing are gone. They concerned only the tools on your own computer, never the site your visitors see. The language test misses one gap fewer: a page that lists its versions in other languages but leaves itself out of that list could slip past before, and the test now fails until the page names itself. Behind the scenes: sharper review tools, clearer messages when the publishing test stops, and a steadier release test.' },
   { version: '0.39', label: '28 November 2026', text: 'Your pages stay in step in every language: when a page exists in two or more, your assistant makes each change in every version, and when a number differs between versions it tells you in plain words and asks whether that is meant. A new test flags versions with a different number of headings or pictures. A new page is checked against the pages you already have: its brief lists those that aim at the same search, with a decision for each, and your assistant asks you before it writes when another page names the same subject. Your main pictures share one style, which your assistant reads from pictures you made and keeps in your brand file. The positioning test reads the paragraph right under the page heading as the intro. Cloudflare\'s upload tool is newer, and the publishing guide tells you beforehand about the billing permission its first login asks for, how to avoid it and how to take it back.' },
-  { version: '0.38', label: '20 November 2026', text: 'New pages arrive linked and ready for AI answers: your assistant checks that an AI answer can find and quote the page, that at least two pages link to it, one of them inside the text of a page, that it links back to its section, and that it is at most three clicks from your home page. The page brief has a new Links field, so you approve which pages will link to the new one. The check of your approved words reads whole sentences. Tests say what is wrong when your site is not built yet or its address is missing, and the link check no longer lists your 404 page as a lost page. Publishing reads the address your site really uses.' },
 ] as const;
