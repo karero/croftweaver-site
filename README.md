@@ -118,8 +118,8 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   (trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`); syncs up to 0.38 are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
   lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
-  re-checked at 0.39). Merged and checked at 0.39, and unchanged by 0.41 apart from the ship test and
-  the icon test, which took 0.41's changes beside their site edits: the route lists in `tests/positioning.spec.ts`
+  re-checked at 0.39). Merged and checked at 0.39, and unchanged by 0.41 apart from the ship test,
+  the icon test and `scripts/generate_og_cards.py`, which took 0.41's changes beside their site edits: the route lists in `tests/positioning.spec.ts`
   (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
   in the pinned examples of `tests/placeholders.spec.ts`, the `COMPANY.logo` check in
   `tests/icons.spec.ts`, the pre-push hook check in `tests/check_ship_push.sh`, and the site's page
