@@ -596,7 +596,8 @@ built a preview for every other branch. Publishing was a plain
 not run.
 
 - The editor screen on the live site opened on `main`. A save there reached the preview and not
-  the live site. The screen shows what is on `main`, so the edit looks saved.
+  the live site. The screen shows what is on `main`, so the editor sees the new text there while
+  the live site does not have it.
 - The push took it live.
 - The branch picker also offers `production`. A save there went live without a preview. `main`
   was then behind `production`, and the push from `main` was refused. `scripts/ship.sh` makes the
@@ -604,6 +605,8 @@ not run.
   `production` into `main`.
 - Logging in to the editor screen failed on the preview address (500). The three secrets were set
   for production only; setting them for previews was not tried.
-- After the push, an open editor screen showed `production` as it had been before, until the page
-  was reloaded. Whether a save from that view would overwrite newer text was not tried.
-- CI failed on both of the editor's commits. Neither deploy waited for it.
+- After the first, successful push, switching the open editor screen to `production` showed it as
+  it had been before that push, until the page was reloaded. Whether a save from that view would
+  overwrite newer text was not tried.
+- CI failed on both of the editor's commits: the shortened site with the adapter does not pass
+  all of the tests. No deploy waited for CI.
