@@ -206,7 +206,7 @@ export const GROUPS = [
       { name: 'Surreal CMS', url: 'https://www.surrealcms.com/pricing', fact: 'A hosted editor that publishes plain files to your own server, over FTP, SFTP or a storage bucket such as Cloudflare R2. Free for personal, non-profit and educational sites; paid plans from $9 a month.' },
     ],
     needs: {
-      text: 'Of these, only Keystatic\'s GitHub mode was tried with Croftweaver, once, on 23 December 2026: on a test site made from the Croftweaver starter, running as a Cloudflare Worker that goes live as soon as its main branch changes, an edit saved in the browser was live about a minute later, with no second publishing step and no wait for the tests. It took changes Croftweaver does not make for you.',
+      text: 'Of these, only Keystatic\'s GitHub mode was tried with Croftweaver, on 23 December 2026. On a test site made from the Croftweaver starter, running as a Cloudflare Worker that goes live as soon as its main branch changes, an edit saved in the browser was live about a minute later, with no second publishing step and no wait for the tests. On a copy of that site set up to publish in two steps, a save to the main branch reached only the preview until it was published; a save to the live branch went live without a preview or a wait for the tests, and blocked the next publish. Both setups took changes Croftweaver does not make for you.',
       sources: [
         { label: 'Keystatic GitHub mode', url: 'https://keystatic.com/docs/github-mode' },
         { label: 'our test notes', url: 'https://github.com/karero/croftweaver-site/blob/main/docs/competitors.md#editing-after-the-hand-over-checked-23-december-2026' },
