@@ -1,9 +1,10 @@
 // The questions and answers at the bottom of /from-wordpress. Written 18 October 2026 from the
 // toolkit at tag v0.32 (skills/wordpress-inspector, skills/new-website/templates/SETUP.md,
 // skills/website-contact-form, skills/keystatic-setup) and the outside pages each answer links,
-// read that day. Answers are HTML written here, so the same text feeds the page and the FAQPage
-// structured data (tests/seo.spec.ts compares them word for word). plain() is shared with
-// /established-sites, so both pages turn answers into markup text the same way.
+// read that day; the Keystatic GitHub mode page was read on 23 December 2026. Answers are HTML
+// written here, so the same text feeds the page and the FAQPage structured data
+// (tests/seo.spec.ts compares them word for word). plain() is shared with /established-sites, so
+// both pages turn answers into markup text the same way.
 import { plain, type FaqItem } from './established-faq';
 
 // Cloudflare's own announcement of EmDash: the source for "from Cloudflare" here and on the page.
@@ -24,7 +25,7 @@ export const WORDPRESS_FAQ: FaqItem[] = [
   },
   {
     q: 'Who edits the site after the move?',
-    a: '<p>You and your AI assistant: you say what should change, the assistant edits the files, and the tests run before the change goes out. There is no editor in the browser for a colleague who does not use an assistant. An editor screen on your own computer can be added with the <code>keystatic-setup</code> skill.</p>',
+    a: '<p>You and your AI assistant: you say what should change, the assistant edits the files, and the tests run before the change goes out.</p><p>For a colleague who does not use an assistant, Croftweaver sets up no editor in the browser. The <code>keystatic-setup</code> skill can add an editor screen that runs on your own computer. Keystatic’s <a href="https://keystatic.com/docs/github-mode">GitHub mode</a> puts that screen on the published site: the colleague logs in with GitHub, edits a form and saves, and the change goes straight into your repository. In one test on 23 December 2026, on a test site made from the Croftweaver starter, running as a Cloudflare Worker that goes live as soon as its main branch changes, an edit saved in the browser was live about a minute later. In that setup, a saved edit went live without waiting for the tests. We did not try it on a site that publishes in two steps. It needs a GitHub App, three stored secrets and changes to the site’s Cloudflare setup, every editor needs a GitHub account with write access to the repository, and Croftweaver’s own tests and publishing checks would need changes too. Croftweaver does not set this up for you. Other editors are listed on <a href="/compare#handover">the comparison page</a>.</p>',
   },
   {
     q: 'What does it cost?',

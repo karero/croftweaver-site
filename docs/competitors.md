@@ -445,3 +445,143 @@ row now says fifty-two skills and fourteen journeys and carries its own date. Th
 GitHub description ("50 skills + 12 guided journeys") differs from its README; the row follows the
 README. The other older rows of the skills group (claude-seo, geo-seo-claude, marketingskills,
 website-build-kit and the rest) were not re-read; that is still a follow-up.
+
+## Editing after the hand-over (checked 23 December 2026)
+
+**The question.** Who changes the text of a handed-over site when that person does not work with an
+AI coding assistant? `/compare` answers with the group "Editing after the hand-over", and the FAQ on
+`/from-wordpress` says what one test of Keystatic's GitHub mode showed.
+
+Each row restates the linked page, read on 23 December 2026. Unlike the older rows of `/compare`,
+three of these name a price, so a re-read checks the prices too.
+
+| Row | Read | What the page says, in short quotes |
+|---|---|---|
+| Keystatic | https://keystatic.com/docs/github-mode | "you'll need your project on an existing GitHub repository"; "You will be prompted to login with GitHub"; "Collaborators will need write access to this repository"; "Create a custom GitHub App". |
+| Kiln | https://kilncms.pages.dev/pricing | "Click the words. Type. Publish."; "On a site built by Astro, a developer adds one line for each part you want to edit"; under "Kiln Cloud", "$4.99a month per site"; under "Kiln Cloud + hosting", "$14.99a month per site"; "Kiln is open source. You can run it free on your own Cloudflare and GitHub accounts". |
+| heyweb | https://heyweb.ai/ | "heyweb puts them online, and your clients change texts, prices and photos by chat"; "€12 a month per site once it runs on its own domain, plus VAT"; "Free at a heyweb.page address". The page also offers a launch special, the first site free on its own domain for 12 months; the row gives the regular price. |
+| Surreal CMS | https://www.surrealcms.com/pricing | "We run the CMS and publish plain files to your server"; "SFTP", "FTP" and "Cloudflare R2" in the list of ways to publish; "Free for personal, non-profit, and educational websites"; under "Solo", "$9 / month". |
+
+### The Keystatic test, 23 December 2026
+
+One trial. Kiln, heyweb and Surreal CMS were not tried.
+
+**The test site.** A shortened copy of the toolkit's starter (toolkit commit `4bf372c3`), with
+Keystatic added by the steps of `keystatic-setup`, in newer package versions than it then named,
+and switched to GitHub mode, running as a Cloudflare Worker. Single-stage: Workers Builds deploys
+`main` as production.
+
+**Versions.** `astro` 7.5.1, `@keystatic/core` 0.6.10, `@keystatic/astro` 6.0.0, `@astrojs/react`
+7.1.11, `@astrojs/markdoc` 2.1.7, `react` and `react-dom` 19.3.1, `@types/react` 19.3.4,
+`@types/react-dom` 19.3.0, `@astrojs/cloudflare` 14.4.11, `wrangler` 4.173.1 (what the deploy in
+Workers Builds ran; the manual calls used 4.156.0).
+
+**Configuration as tested.** Names of the test's account, app, Worker and repository are
+placeholders, and most comments are left out. The tested site also kept what adding adapter 15
+had left (see "What happened"): `cloudflare.config.ts`, a `.cloudflare/types` entry in
+`tsconfig.json`, and in `package.json` a `cf` 1.3.0 dependency and a `generate-types` script.
+
+`astro.config.mjs`:
+
+```js
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import markdoc from '@astrojs/markdoc';
+import cloudflare from '@astrojs/cloudflare';
+import keystatic from '@keystatic/astro';
+const isDev = process.argv.includes('dev'); // dev runs in Node so Keystatic can create the GitHub App
+export default defineConfig({
+  site: 'https://<host>',
+  compressHTML: true,
+  trailingSlash: 'never',
+  build: {
+    format: 'file',                 // emit /about.html → Cloudflare serves it at /about (no slash)
+    inlineStylesheets: 'always',    // drop the render-blocking CSS request (LCP)
+  },
+  vite: { preview: { strictPort: true } },
+  integrations: [// No lastmod: stamping build time on every URL tells crawlers all pages changed
+  sitemap({ changefreq: 'monthly', priority: 0.7 }), react(), markdoc(), keystatic()],
+  adapter: isDev ? undefined : cloudflare({ imageService: 'compile' }),
+  session: false,
+});
+```
+
+`wrangler.jsonc`:
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "<worker>",
+  "routes": [{ "pattern": "<host>", "custom_domain": true }],
+  "compatibility_date": "2026-10-30",
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/keystatic", "/keystatic/*", "/api/keystatic/*"]
+  }
+}
+```
+
+`keystatic.config.ts`:
+
+```ts
+import { config, fields, collection } from '@keystatic/core';
+export default config({
+  storage: { kind: 'github', repo: '<owner>/<repo>' },
+  collections: {
+    news: collection({
+      label: 'News',
+      slugField: 'title',
+      path: 'src/content/news/*',
+      format: { contentField: 'content' },
+      schema: {
+        title: fields.slug({ name: { label: 'Title' } }),
+        content: fields.markdoc({ label: 'Content' }),
+      },
+    }),
+  },
+});
+```
+
+`src/content.config.ts`:
+
+```ts
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.mdoc', base: './src/content/news' }),
+  schema: z.object({ title: z.string() }),
+});
+export const collections = { news };
+```
+
+**Workers Builds and the Worker.** Production branch `main`; build command `npm run build`; deploy
+command `npx wrangler deploy`; preview builds off; build variable
+`PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Worker secrets: `KEYSTATIC_GITHUB_CLIENT_ID`,
+`KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`.
+
+**What happened.**
+
+- `npx astro add cloudflare` installed the adapter 15.0.0, which replaces Wrangler with the `cf`
+  CLI. The kit's build then failed (`ENOENT: no such file or directory, scandir 'dist'`). The
+  adapter 14.4.11 built and deployed with Wrangler.
+- With the kit's `"not_found_handling": "404-page"`, a browser got the site's 404 page at
+  `/keystatic` and at its login route. A plain request to `/keystatic` got 200. `run_worker_first`
+  for the Keystatic paths fixed it.
+- With the adapter, dev ran in workerd and Keystatic's API failed. Without it, Keystatic's setup
+  page created the GitHub App. Typing in that page's "Deployed App URL" field crashed it; pasting
+  the whole URL worked. GitHub's install page offered all repositories by default.
+- At `/keystatic`: "Log in with GitHub", edit, Save. The commit landed on `main` under the editor's
+  GitHub name at 10:12:52Z, and the live site showed the edit by 10:13:49Z.
+- The site's CI ran on that commit and failed (for one thing, the shortened site does not pass all
+  of the kit's tests). The edit went live anyway: Workers Builds did not wait for CI.
+- With the adapter, `/build.txt` answered 404 and `tests/served-build.spec.ts` failed:
+  `scripts/build-marker.mjs` writes `dist/`, the adapter serves `dist/client`.
+
+**Not tested.** A two-stage site (`main` is the preview, `production` is live), `npm run ship`, a
+ruleset that requires pull requests on `main`, and a second editor's account. That every editor
+needs write access to the repository comes from Keystatic's documentation.

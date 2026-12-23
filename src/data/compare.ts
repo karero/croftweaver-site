@@ -1,4 +1,4 @@
-// /compare: alternatives to Croftweaver, in five groups. The rule (CONTENT_GUIDE.md):
+// /compare: alternatives to Croftweaver, in six groups. The rule (CONTENT_GUIDE.md):
 // comparisons are factual, sourced and dated. Every `fact` below restates what the
 // linked page says about its own product, in this site's words, as of the row's own
 // `checked` where it has one, else its group's `checked`, else CHECKED. Nothing here says
@@ -193,6 +193,28 @@ export const GROUPS = [
     ],
     chooseThem: 'You want a visual editor and open-source code.',
     chooseCroftweaver: 'You prefer to edit files with an assistant, with the tests of your site running before each push and on each pull request. The default setup needs no editor.',
+  },
+  {
+    // Added 2026-12-23. Sources, quotes and the test: docs/competitors.md, "Editing after the hand-over".
+    id: 'handover',
+    title: 'Editing after the hand-over',
+    what: 'Editors for someone who does not work with an AI coding assistant and has to change the text once the site is handed over. A Croftweaver site is built from the files in your repository, so its editor has to change those files. Keystatic, and Kiln when you keep the site on GitHub, change them; Croftweaver can set up Keystatic on your own computer. heyweb and Surreal CMS edit the site where it is hosted, so with them the site is published their way instead.',
+    examples: [
+      { name: 'Keystatic', url: 'https://keystatic.com/docs/github-mode', fact: 'For a project kept on GitHub: people log in with GitHub to edit its content, through a GitHub App you create, and each editor needs write access to the repository.' },
+      { name: 'Kiln', url: 'https://kilncms.pages.dev/pricing', fact: 'Click the words on your page, type and publish. On an Astro site a developer first adds one line for each part to be edited. Free to run yourself; Kiln Cloud runs the editor for $4.99 a month per site, or $14.99 with hosting.' },
+      { name: 'heyweb', url: 'https://heyweb.ai/', fact: 'Hosting with an editor built in: you build the site with a coding agent, heyweb puts it online, and your client changes texts and pictures by chat. Free at a heyweb.page address; €12 a month per site, plus VAT, on its own domain.' },
+      { name: 'Surreal CMS', url: 'https://www.surrealcms.com/pricing', fact: 'A hosted editor that publishes plain files to your own server, over FTP, SFTP or a storage bucket such as Cloudflare R2. Free for personal, non-profit and educational sites; paid plans from $9 a month.' },
+    ],
+    needs: {
+      text: 'Of these, only Keystatic\'s GitHub mode was tried with Croftweaver, once, on 23 December 2026: on a test site made from the Croftweaver starter, running as a Cloudflare Worker that goes live as soon as its main branch changes, an edit saved in the browser was live about a minute later, with no second publishing step and no wait for the tests. It took changes Croftweaver does not make for you.',
+      sources: [
+        { label: 'Keystatic GitHub mode', url: 'https://keystatic.com/docs/github-mode' },
+        { label: 'our test notes', url: 'https://github.com/karero/croftweaver-site/blob/main/docs/competitors.md#editing-after-the-hand-over-checked-23-december-2026' },
+      ],
+    },
+    checked: { iso: '2026-12-23', label: '23 December 2026' },
+    chooseThem: 'Someone who does not work with an AI coding assistant has to change the text after you hand the site over, and setting up an editor, or publishing the site through heyweb or Surreal CMS, is fine.',
+    chooseCroftweaver: 'You want the site built, checked and kept as files in your own repository, and whoever edits it next works with an AI assistant, or with Keystatic on their own computer and sends the change to GitHub.',
   },
   {
     id: 'skills',
