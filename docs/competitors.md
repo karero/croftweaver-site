@@ -450,7 +450,7 @@ website-build-kit and the rest) were not re-read; that is still a follow-up.
 
 **The question.** Who changes the text of a handed-over site when that person does not work with an
 AI coding assistant? `/compare` answers with the group "Editing after the hand-over", and the FAQ on
-`/from-wordpress` says what one test of Keystatic's GitHub mode showed.
+`/from-wordpress` says what two tests of Keystatic's GitHub mode showed.
 
 Each row restates the linked page, read on 23 December 2026. Unlike the older rows of `/compare`,
 three of these name a price, so a re-read checks the prices too.
@@ -464,7 +464,8 @@ three of these name a price, so a re-read checks the prices too.
 
 ### The Keystatic test, 23 December 2026
 
-One trial. Kiln, heyweb and Surreal CMS were not tried.
+One trial here, and a second on a two-step copy of the site (below). Kiln, heyweb and Surreal CMS
+were not tried.
 
 **The test site.** A shortened copy of the toolkit's starter (toolkit commit `4bf372c3`), with
 Keystatic added by the steps of `keystatic-setup`, in newer package versions than it then named,
@@ -582,6 +583,27 @@ command `npx wrangler deploy`; preview builds off; build variable
 - With the adapter, `/build.txt` answered 404 and `tests/served-build.spec.ts` failed:
   `scripts/build-marker.mjs` writes `dist/`, the adapter serves `dist/client`.
 
-**Not tested.** A two-stage site (`main` is the preview, `production` is live), `npm run ship`, a
-ruleset that requires pull requests on `main`, and a second editor's account. That every editor
-needs write access to the repository comes from Keystatic's documentation.
+**Not tested.** `npm run ship`, a ruleset that requires pull requests on `main`, and a second
+editor's account. That every editor needs write access to the repository comes from Keystatic's
+documentation.
+
+### The two-step test, 23 December 2026
+
+Run later the same day, 13:01 to 13:14 UTC, on a copy of the test site: a second Worker with its
+own private repository and GitHub App. Workers Builds deployed `production` as the live site and
+built a preview for every other branch. Publishing was a plain
+`git push origin origin/main:production`, the push `npm run ship` makes; `npm run ship` itself was
+not run.
+
+- The editor screen on the live site opened on `main`. A save there reached the preview and not
+  the live site. The screen shows what is on `main`, so the edit looks saved.
+- The push took it live.
+- The branch picker also offers `production`. A save there went live without a preview. `main`
+  was then behind `production`, and the push from `main` was refused. `scripts/ship.sh` makes the
+  same check before it pushes (read, not run), so publishing waits until someone merges
+  `production` into `main`.
+- Logging in to the editor screen failed on the preview address (500). The three secrets were set
+  for production only; setting them for previews was not tried.
+- After the push, an open editor screen showed `production` as it had been before, until the page
+  was reloaded. Whether a save from that view would overwrite newer text was not tried.
+- CI failed on both of the editor's commits. Neither deploy waited for it.
