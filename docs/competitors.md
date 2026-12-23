@@ -574,7 +574,7 @@ command `npx wrangler deploy`; preview builds off; build variable
 - At `/keystatic`: "Log in with GitHub", edit, Save. The commit landed on `main` under the editor's
   GitHub name at 10:12:52Z, and the live site showed the edit by 10:13:49Z.
 - The site's CI ran on that commit and failed (the shortened site fails the kit's tests). The edit
-  went live anyway: nothing makes the deploy wait for CI.
+  went live anyway: Workers Builds did not wait for CI.
 - With the adapter, `/build.txt` answered 404 and `tests/served-build.spec.ts` failed:
   `scripts/build-marker.mjs` writes `dist/`, the adapter serves `dist/client`.
 
