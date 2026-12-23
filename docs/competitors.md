@@ -458,24 +458,28 @@ three of these name a price, so a re-read checks the prices too.
 | Row | Read | What the page says, in short quotes |
 |---|---|---|
 | Keystatic | https://keystatic.com/docs/github-mode | "you'll need your project on an existing GitHub repository"; "You will be prompted to login with GitHub"; "Collaborators will need write access to this repository"; "Create a custom GitHub App". |
-| Kiln | https://kilncms.pages.dev/pricing | "Click the words. Type. Publish."; "On a site built by Astro, a developer adds one line for each part you want to edit"; "Kiln Cloud $4.99 a month per site"; "Kiln Cloud + hosting $14.99 a month per site"; "Kiln is open source. You can run it free on your own Cloudflare and GitHub accounts". |
+| Kiln | https://kilncms.pages.dev/pricing | "Click the words. Type. Publish."; "On a site built by Astro, a developer adds one line for each part you want to edit"; under "Kiln Cloud", "$4.99a month per site"; under "Kiln Cloud + hosting", "$14.99a month per site"; "Kiln is open source. You can run it free on your own Cloudflare and GitHub accounts". |
 | heyweb | https://heyweb.ai/ | "heyweb puts them online, and your clients change texts, prices and photos by chat"; "€12 a month per site once it runs on its own domain, plus VAT"; "Free at a heyweb.page address". The page also offers a launch special, the first site free on its own domain for 12 months; the row gives the regular price. |
-| Surreal CMS | https://www.surrealcms.com/pricing | "We run the CMS and publish plain files to your server"; "SFTP", "FTP" and "Cloudflare R2" in the list of ways to publish; "Free for personal, non-profit, and educational websites"; "Solo $9 / month". |
+| Surreal CMS | https://www.surrealcms.com/pricing | "We run the CMS and publish plain files to your server"; "SFTP", "FTP" and "Cloudflare R2" in the list of ways to publish; "Free for personal, non-profit, and educational websites"; under "Solo", "$9 / month". |
 
 ### The Keystatic test, 23 December 2026
 
 One trial. Kiln, heyweb and Surreal CMS were not tried.
 
 **The test site.** A shortened copy of the toolkit's starter (toolkit commit `4bf372c3`), with
-Keystatic added as `keystatic-setup` then said and switched to GitHub mode, running as a
-Cloudflare Worker. Single-stage: Workers Builds deploys `main` as production.
+Keystatic added by the steps of `keystatic-setup`, in newer package versions than it then named,
+and switched to GitHub mode, running as a Cloudflare Worker. Single-stage: Workers Builds deploys
+`main` as production.
 
 **Versions.** `astro` 7.5.1, `@keystatic/core` 0.6.10, `@keystatic/astro` 6.0.0, `@astrojs/react`
-7.1.11, `@astrojs/markdoc` 2.1.7, `react` 19.3.1, `@types/react` 19.3.4, `@astrojs/cloudflare`
-14.4.11, `wrangler` 4.173.1 (what the deploy in Workers Builds ran; the manual calls used 4.156.0).
+7.1.11, `@astrojs/markdoc` 2.1.7, `react` and `react-dom` 19.3.1, `@types/react` 19.3.4,
+`@types/react-dom` 19.3.0, `@astrojs/cloudflare` 14.4.11, `wrangler` 4.173.1 (what the deploy in
+Workers Builds ran; the manual calls used 4.156.0).
 
 **Configuration as tested.** Names of the test's account, app, Worker and repository are
-placeholders.
+placeholders, and most comments are left out. The tested site also kept what adding adapter 15
+had left (see "What happened"): `cloudflare.config.ts`, a `.cloudflare/types` entry in
+`tsconfig.json`, and in `package.json` a `cf` 1.3.0 dependency and a `generate-types` script.
 
 `astro.config.mjs`:
 
@@ -573,8 +577,8 @@ command `npx wrangler deploy`; preview builds off; build variable
   the whole URL worked. GitHub's install page offered all repositories by default.
 - At `/keystatic`: "Log in with GitHub", edit, Save. The commit landed on `main` under the editor's
   GitHub name at 10:12:52Z, and the live site showed the edit by 10:13:49Z.
-- The site's CI ran on that commit and failed (the shortened site fails the kit's tests). The edit
-  went live anyway: Workers Builds did not wait for CI.
+- The site's CI ran on that commit and failed (for one thing, the shortened site does not pass all
+  of the kit's tests). The edit went live anyway: Workers Builds did not wait for CI.
 - With the adapter, `/build.txt` answered 404 and `tests/served-build.spec.ts` failed:
   `scripts/build-marker.mjs` writes `dist/`, the adapter serves `dist/client`.
 
