@@ -119,9 +119,9 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   (trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`); syncs up to 0.38 are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
   lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
-  re-checked at 0.39). Merged and checked at 0.39. Since then 0.41 changed the ship test, the icon test
-  and `scripts/generate_og_cards.py`, and 0.42 the ship test; each took the release's changes beside
-  its site edits. Kept: the route lists in `tests/positioning.spec.ts`
+  re-checked at 0.39). Merged and checked at 0.39. Since then 0.40 changed the ship test, 0.41 the
+  ship test, the icon test and `scripts/generate_og_cards.py`, and 0.42 the ship test; each took the
+  release's changes beside its site edits. Kept: the route lists in `tests/positioning.spec.ts`
   (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
   in the pinned examples of `tests/placeholders.spec.ts`, the `COMPANY.logo` check in
   `tests/icons.spec.ts`, the pre-push hook check in `tests/check_ship_push.sh`, and the site's page
@@ -134,7 +134,8 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   `package.json` versions otherwise stay with Dependabot; 0.42's were taken with the sync, as 0.41's were:
   Astro `^7.5.3`, `@playwright/test` `^1.66.1`, Wrangler 4.177.0 and `css-select` `^7.0.0` in the `svgo` overrides.
   The lockfile was not remade from scratch: that also moved packages the release does not ask for, so only
-  `svgo`'s old `css-select` entry was dropped before `npm install`.
+  `svgo`'s old `css-select` entry was dropped before `npm install`, and `@ungap/structured-clone`, which
+  that moved without a reason, was put back to 1.4.0.
   The toolkit's 0.42 has `@types/node` 26.6.12, the site stays on 24. `website-motion` is bundled but unused here, so its new
   `motion.spec.ts` was not copied into `tests/`.
   Wrangler's login asks for a billing permission from 4.168 on, which the site now has; publishing does not
