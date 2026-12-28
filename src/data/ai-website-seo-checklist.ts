@@ -2,8 +2,8 @@
 // suite that covers each, what happened when we broke it, and what a pass does not prove.
 // The breaks, the commands and what failed: docs/ai-website-seo-checklist-breaks.md.
 //
-// Every "what happened" cell is something we saw, on 17 December 2026 (and the same in the earlier runs), in a copy of the
-// starter at toolkit version 0.41: we made one edit, ran the suite that covers it, and wrote down what failed.
+// Every "what happened" cell is something we saw, on 28 December 2026 (and the same in the earlier runs), in a copy of the
+// starter at toolkit version 0.42: we made one edit, ran the suite that covers it, and wrote down what failed.
 // The page prints no failure message word for word: several carry a long dash or a contraction,
 // which tests/tone.spec.ts rejects in body text.
 //
@@ -20,13 +20,13 @@
 import { SUITES, SUITE_FILES, SUITES_VERSION } from './suites';
 
 export const RED_RUNS = {
-  toolkit: '0.41',
+  toolkit: '0.42',
   node: '26',
   nodeStarterAsks: '26',
-  iso: '2026-12-17',
-  label: '17 December 2026',
-  // The toolkit commit named in tests/TESTS-VERSION: v0.41 (5eff3fbb), the one the breaks ran at.
-  suiteCommit: '5eff3fbb0c9e21e448bd733f08041ec196420e44',
+  iso: '2026-12-28',
+  label: '28 December 2026',
+  // The toolkit commit named in tests/TESTS-VERSION: v0.42 (5b84c81d), the one the breaks ran at.
+  suiteCommit: '5b84c81da8896bf55b37a775f56c6e0a47a6ddaa',
 } as const;
 
 const COVERED = ['seo', 'images', 'navigation', 'anchors'] as const;
