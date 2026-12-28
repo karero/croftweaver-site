@@ -19,5 +19,5 @@ Depth and seats: Normal, Codex alone (REVIEW-RULES): public page text and data, 
 
 Round 1's Codex claims marked UNVERIFIABLE (tag facts, the advisories, the Keystatic run, links and checks, the dates): the dates became F1; the rest rest on the evidence file, which quotes the tag and the release notes, and on the checks below.
 
-Checks before round 1 and after the fixes: `npm run check` (0 errors), `npm run build`, the full Playwright suite (599 passed, 1 skipped). The push gate runs the check and the tests again on the pushed head.
+Checks before round 1 and after the fixes: `npm run check` (0 errors), `npm run build`, the full Playwright suite (599 passed, 1 skipped). The push gate builds and runs the tests again on the pushed head (not `npm run check`).
 Notes: round 2 read the three fixes: no finding. The wording pass over the commit that adds this record and the pull request number runs after it; its figures and outcome are in the pull request comment.
