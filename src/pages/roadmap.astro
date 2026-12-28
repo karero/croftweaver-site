@@ -7,12 +7,12 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 
 // Edit both by hand, and only after re-reading this page against that release.
-const REVIEWED = { version: '0.41', iso: '2026-12-17', label: '17 December 2026' } as const;
+const REVIEWED = { version: '0.42', iso: '2026-12-23', label: '23 December 2026' } as const;
 
 const next = [
   { title: 'Moving your domain to Cloudflare, with your assistant', text: 'Many people who start a site already have a domain. Its DNS records, which point it at a website and at mailboxes, sit with another provider. Today a checklist in the toolkit walks you through moving those records to Cloudflare by hand, comparing each one twice. Next, your assistant is to lead that move with you. The plan is written; none of it is built yet.' },
   { title: 'Checks that go deeper and cannot be skipped', text: 'Required checks on the publishing branch, so a failing build cannot go live. Deeper checks on the message of a page. The starter has had a test for leftover template slots and filler text since release 0.30.' },
-  { title: 'Listings where people look for plugins', text: "Croftweaver has been a plugin for Claude Code and for Codex since release 0.32, and it is listed on skills.sh. Since release 0.37, what it offers Anthropic's plugin directory is one text-only page that says what Croftweaver is and gives the install commands to type yourself. Next is a listing in OpenAI's own plugin directory." },
+  { title: 'Listings where people look for plugins', text: "Croftweaver has been a plugin for Claude Code and for Codex since release 0.32, and it is listed on skills.sh. Since release 0.42, what it offers Anthropic's plugin directory is a text-only plugin that says what Croftweaver is and links to the install steps; it installs and runs nothing. Next is a listing in OpenAI's own plugin directory." },
   { title: 'Import of an existing site', text: "Bring the content and structure of a site you already have into the Croftweaver starter, under the same tests. Four parts are still to build: taking the content out, including what a count from outside cannot see; bringing it in as pages, with its images; rebuilding the old page layouts and the brand; and settling how the old site's forms and regularly updated records, such as events, work after the move. They will be built during the first real moves, and what a second move repeats goes into Croftweaver." },
 ];
 const later = [
@@ -68,19 +68,21 @@ const out = [
   </section>
 
   <section class="wrap" id="done">
-    <h2>Done in releases 0.40 and 0.41</h2>
+    <h2>Done in releases 0.41 and 0.42</h2>
     <ul class="steps">
+      <li><strong>Safer parts in every new site.</strong> Six flaws, two high and four moderate, in a tool that new sites install are fixed, so a new site installs with zero security warnings again. The tool only runs if a site turns on SVG optimizing, which new sites do not.</li>
+      <li><strong>Newer tools.</strong> A new site starts on Astro 7.5.3 and on newer versions of Playwright, which runs its tests, and of Cloudflare's upload tool, Wrangler.</li>
+      <li><strong>Steps for editing in the browser.</strong> The skill that adds the Keystatic editor now gives steps that worked in one test: a person logs in on the live site, edits a form, and the change is live about a minute later. They are for sites published in one step on Cloudflare Workers only, and they still break Croftweaver's own checks, so your assistant says so before it offers them.</li>
+      <li><strong>Clearer messages.</strong> The update check names your share-picture script when Croftweaver has changed it, and publishing says so, and asks you to run it again, when GitHub drops the connection after your checks have passed.</li>
       <li><strong>Newer Astro and Cloudflare tools, and a quieter publish.</strong> A new site starts on Astro 7.5, and Cloudflare's upload tool, Wrangler, is updated to 4.173. That tool now suggests installing a second tool on every upload; Croftweaver keeps the suggestion out of your assistant's way.</li>
       <li><strong>Safer parts, and a warning for an old Node.</strong> Four medium-severity flaws in tools your site uses while it is built are fixed, so a new site installs with zero security warnings. The starter now asks for Node's December security releases, so your computer warns you when its Node is older.</li>
       <li><strong>Headings that fade in behave on every visit.</strong> A link straight to a section no longer hides the heading it lands on, and the motion tests can no longer pass without checking anything. This is for sites that use the optional motion effects.</li>
       <li><strong>Share pictures that keep their text apart.</strong> A long title on a share picture shrinks until its lines stay clear of the web address at the bottom.</li>
-      <li><strong>No security warnings after installing.</strong> Cloudflare's upload tool, Wrangler, was updated to 4.171, and the three high-severity warnings a new site showed after installing are gone. They concerned only the tools on your own computer, never the site your visitors see.</li>
-      <li><strong>A language test with one gap fewer.</strong> A page that lists its versions in other languages but leaves itself out of that list could slip past before. Now the test fails until the page names itself.</li>
     </ul>
     <p>
       The rest of what the releases brought is in the release notes for
-      <a href={`${SITE.repo}/releases/tag/v0.41`}>0.41</a> and
-      <a href={`${SITE.repo}/releases/tag/v0.40`}>0.40</a>.
+      <a href={`${SITE.repo}/releases/tag/v0.42`}>0.42</a> and
+      <a href={`${SITE.repo}/releases/tag/v0.41`}>0.41</a>.
     </p>
   </section>
 
