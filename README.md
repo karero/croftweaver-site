@@ -112,14 +112,14 @@ recorded). The skills, the repository `karero/croftweaver`, are worked on in
 
 Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull request per sync.
 
-- **Last synced:** release 0.42 (`5b84c81d`), 2026-12-28, PR #TBD: `package.json` and the lockfile (Astro, Playwright, Wrangler, the `css-select` override), `scripts/ship.sh`, `tests/check_ship_push.sh`, one bundled skill (`website-motion`) and the break runs behind `/ai-website-seo-checklist`; review trail `docs/reviews/REVIEW-diff-2026-12-28-release-042.md`.
+- **Last synced:** release 0.42 (`5b84c81d`), 2026-12-28, PR #235: `package.json` and the lockfile (Astro, Playwright, Wrangler, the `css-select` override), `scripts/ship.sh`, `tests/check_ship_push.sh`, one bundled skill (`website-motion`) and the break runs behind `/ai-website-seo-checklist`; review trail `docs/reviews/REVIEW-diff-2026-12-28-release-042.md`.
   The stamps are `tests/TESTS-VERSION` and `.claude/skills/SUITE-VERSION`. Before it: 0.41, PR #231
   (trail `docs/reviews/REVIEW-diff-2026-12-17-release-041.md`); 0.40, PR #227
   (trail `docs/reviews/REVIEW-diff-2026-12-07-release-040.md`); 0.39, PR #207
   (trail `docs/reviews/REVIEW-diff-2026-11-28-release-039.md`); syncs up to 0.38 are in status row 11.
 - **Kept at each sync:** the site's edits to template files are the `# changed:` and `kept:`
   lines of `tests/TESTS-VERSION`, and the other site-only choices are in status row 11 (not
-  re-checked at 0.39). Merged and checked at 0.39. Since then 0.40 changed the ship test, 0.41 the
+  re-checked at 0.39). The edits under "Kept:" below were merged and checked at 0.39. Since then 0.40 changed the ship test, 0.41 the
   ship test, the icon test and `scripts/generate_og_cards.py`, and 0.42 the ship test; each took the
   release's changes beside its site edits. Kept: the route lists in `tests/positioning.spec.ts`
   (0.39's intro is the paragraph right after the H1), `UNFILLED_UNTIL_LAUNCH` empty and `/imprint`
@@ -136,8 +136,8 @@ Run the `website-site-sync` skill from `~/Devel/website-builder`, one pull reque
   The lockfile was not remade from scratch: that also moved packages the release does not ask for, so only
   `svgo`'s old `css-select` entry was dropped before `npm install`, and `@ungap/structured-clone`, which
   that moved without a reason, was put back to 1.4.0.
-  The toolkit's 0.42 has `@types/node` 26.6.12, the site stays on 24. `website-motion` is bundled but unused here, so its new
-  `motion.spec.ts` was not copied into `tests/`.
+  The toolkit's 0.42 has `@types/node` 26.6.12, the site stays on 24. `website-motion` is bundled but unused here, so its
+  `motion.spec.ts` is not in `tests/`.
   Wrangler's login asks for a billing permission from 4.168 on, which the site now has; publishing does not
   use that login (Workers Builds does it); the rollback and deployment-list commands in `PUBLISHING.md` do. Also left: the rest of `SETUP.md`,
   `.github/workflows/ci.yml` and `dependabot.yml`, `public/_headers`, the rest of
