@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 
 // Edit both by hand, and only after re-reading this page against that release.
-const REVIEWED = { version: '0.42', iso: '2026-12-28', label: '28 December 2026' } as const;
+const REVIEWED = { version: '0.43', iso: '2026-12-29', label: '29 December 2026' } as const;
 
 const next = [
   { title: 'Moving your domain to Cloudflare, with your assistant', text: 'Many people who start a site already have a domain. Its DNS records, which point it at a website and at mailboxes, sit with another provider. Today a checklist in the toolkit walks you through moving those records to Cloudflare by hand, comparing each one twice. Next, your assistant is to lead that move with you. The plan is written; none of it is built yet.' },
@@ -21,7 +21,7 @@ const later = [
   'A few worked example sites to look at.',
 ];
 const out = [
-  { title: 'A visual editor.', text: 'You work with your assistant in plain language.' },
+  { title: 'A visual editor.', text: 'You work with your assistant in plain language. The optional browser editor has forms for posts, events and the like. You cannot drag things around a page in it.' },
   { title: 'Shops and accounts.', text: 'A shop platform such as Shopify, or a tool that builds and runs web applications, serves you better there.' },
   { title: 'Hosting by us.', text: 'Your site stays on hosting you control.' },
   { title: 'A form that sends through a server.', text: "The visitor's own email program sends the message: it reads like a personal note, they keep a copy, and there is nothing for you to look after." },
@@ -68,21 +68,18 @@ const out = [
   </section>
 
   <section class="wrap" id="done">
-    <h2>Done in releases 0.41 and 0.42</h2>
+    <h2>Done in releases 0.42 and 0.43</h2>
     <ul class="steps">
+      <li><strong>Editing in the browser.</strong> Someone who does not use an assistant can add posts, events or team members on your live site: they log in with GitHub, fill in a form and click Save. It is off until you ask, and most sites do not need it. It runs on Cloudflare Workers, and each editor needs a GitHub account that may change your whole site. The steps of 0.42 broke Croftweaver's own checks; the steps of 0.43 pass them. We tried it with the owner's login, not yet with a second person's account. <a href="/what-it-runs-on#keystatic">What it needs</a>.</li>
+      <li><strong>Browser editing with a preview.</strong> On a site that publishes in two steps, an edit goes to the preview, and you publish it. Your assistant first sets two rules on GitHub that guard the live version: only you, as the repository’s admin, can update it, and nobody can delete it. GitHub offers these rules for public projects and on paid plans.</li>
       <li><strong>Six more flaws fixed in every new site.</strong> Six flaws, two high and four moderate, in a tool that new sites install are fixed, so a new site installs with zero security warnings again. The tool only runs if a site turns on SVG optimizing, which new sites do not.</li>
       <li><strong>Newer tools.</strong> A new site starts on Astro 7.5.3 and on newer versions of Playwright, which runs its tests, and of Cloudflare's upload tool, Wrangler.</li>
-      <li><strong>Steps for editing in the browser.</strong> The skill that adds the Keystatic editor now gives steps that worked in one test: a person logs in on the live site, edits a form, and the change is live about a minute later. They are for sites published in one step on Cloudflare Workers only, and they still break Croftweaver's own checks, so your assistant says so before it offers them. By default the skill still sets up the editor on your own computer.</li>
       <li><strong>Clearer messages.</strong> The update check names your share-picture script when Croftweaver has changed it, and publishing says so, and asks you to run it again, when GitHub drops the connection after your checks have passed.</li>
-      <li><strong>Newer Astro and Cloudflare tools, and a quieter publish.</strong> A new site started on Astro 7.5, and Cloudflare's upload tool, Wrangler, was updated to 4.173. That tool now suggests installing a second tool on every upload; Croftweaver keeps the suggestion out of your assistant's way.</li>
-      <li><strong>Safer parts, and a warning for an old Node.</strong> Four medium-severity flaws in tools your site uses while it is built were fixed, so a new site installed with zero security warnings. The starter now asks for Node's December security releases, so your computer warns you when its Node is older.</li>
-      <li><strong>Headings that fade in behave on every visit.</strong> A link straight to a section no longer hides the heading it lands on, and the motion tests can no longer pass without checking anything. This is for sites that use the optional motion effects.</li>
-      <li><strong>Share pictures that keep their text apart.</strong> A long title on a share picture shrinks until its lines stay clear of the web address at the bottom.</li>
     </ul>
     <p>
       The rest of what the releases brought is in the release notes for
-      <a href={`${SITE.repo}/releases/tag/v0.42`}>0.42</a> and
-      <a href={`${SITE.repo}/releases/tag/v0.41`}>0.41</a>.
+      <a href={`${SITE.repo}/releases/tag/v0.43`}>0.43</a> and
+      <a href={`${SITE.repo}/releases/tag/v0.42`}>0.42</a>.
     </p>
   </section>
 

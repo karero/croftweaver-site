@@ -35,7 +35,7 @@
 
 ## Facts
 - Open source: https://github.com/karero/croftweaver (MIT licence)
-- Current release: 0.42, 23 December 2026. Release notes: https://github.com/karero/croftweaver/releases/tag/v0.42
+- Current release: 0.43, 29 December 2026. Release notes: https://github.com/karero/croftweaver/releases/tag/v0.43
 - Maintainer: Daniel Melter, Munich, Germany
 - Origin: GenAI Wednesday Munich (https://genai-wednesday.de/croftweaver)
 - Stack it builds: Astro, Markdown, GitHub, Cloudflare Workers (static-first; sites made before release 0.35 started on Cloudflare Pages)

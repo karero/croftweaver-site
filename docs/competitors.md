@@ -450,7 +450,7 @@ website-build-kit and the rest) were not re-read; that is still a follow-up.
 
 **The question.** Who changes the text of a handed-over site when that person does not work with an
 AI coding assistant? `/compare` answers with the group "Editing after the hand-over", and the FAQ on
-`/from-wordpress` says what two tests of Keystatic's GitHub mode showed.
+`/from-wordpress` says what browser editing needs since release 0.43 (the test of 28 December, below).
 
 Each row restates the linked page, read on 23 December 2026. Unlike the older rows of `/compare`,
 three of these name a price, so a re-read checks the prices too.
@@ -610,3 +610,22 @@ not run.
   overwrite newer text was not tried.
 - CI failed on both of the editor's commits: the shortened site with the adapter does not pass
   all of the tests. No deploy waited for CI.
+
+### The Keystatic test, 28 December 2026
+
+Run for toolkit release 0.43 (tag `v0.43`, `58e1c150`), not on this site. What browser editing needs,
+what the test showed and what it did not try is in the toolkit's `skills/keystatic-setup/SKILL.md` at
+that tag. In short:
+
+- A public test repository on a personal account, a Cloudflare Worker built by Workers Builds, the
+  owner's login only.
+- Single-stage: a save on `main` was live about a minute later. With `main` protected, the editor
+  offered an `edit/` branch and the change went live after its pull request was merged.
+- Two-stage: with `production` closed to everyone, a ship, a save and a delete on it were refused; with
+  the repository admin excepted, the owner's ship passed and the owner's save and delete on
+  `production` went through.
+- Not tested: a second person's account, the two `production` rules together, a two-stage site set up
+  this way from the start.
+
+What the site says about browser editing since 0.43 rests on the release notes and that file. The two
+sections above are the tests of 23 December, made before the fix.
