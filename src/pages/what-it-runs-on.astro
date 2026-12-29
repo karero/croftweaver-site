@@ -27,6 +27,7 @@ const SERVER_FUNCTION = `${SITE.repo}/blob/v0.34/skills/new-website/templates/as
 const READ_3 = '14 November 2026'; // read for release 0.35: Cloudflare's static assets billing, Workers Builds limits and Pages pages
 const SERVER_GUIDE = `${SITE.repo}/blob/v0.34/skills/new-website/SKILL.md`; // its "Script or server mode" paragraph
 const MOVE = `${SITE.repo}/blob/v0.35/docs/MOVE-TO-WORKERS.md`;
+const KEYSTATIC_SKILL = `${SITE.repo}/blob/v0.43/skills/keystatic-setup/SKILL.md`;
 ---
 <Base
   title="What it runs on: Astro, Cloudflare, GitHub"
@@ -365,10 +366,10 @@ const MOVE = `${SITE.repo}/blob/v0.35/docs/MOVE-TO-WORKERS.md`;
     <h2>Where Keystatic fits</h2>
     <p>
       Not as a fourth place. <a href="https://keystatic.com">Keystatic</a> is an optional editing screen
-      for someone who would rather fill in a form than talk to an assistant, chosen when the site is first
-      built. In local mode, the one the toolkit sets up, you open the editing screen in your browser on
-      your own computer. It writes text files (Markdoc, a Markdown dialect) into the same folder, and you send the change
-      to GitHub as usual. The published site contains no Keystatic.
+      for someone who would rather fill in a form than talk to an assistant. Your assistant adds it when
+      you ask, while it builds the site or later. By default you open the editing screen in your browser
+      on your own computer. It writes text files (Markdoc, a Markdown dialect) into the same folder, and
+      you send the change to GitHub as usual. The published site then contains no Keystatic.
     </p>
     <p>
       Keystatic is a Thinkmill project, made in Australia
@@ -377,9 +378,25 @@ const MOVE = `${SITE.repo}/blob/v0.35/docs/MOVE-TO-WORKERS.md`;
       read {READ_2}).
     </p>
     <p>
-      A GitHub mode serves the editing screen from the published site and saves straight to GitHub, so
-      nothing runs on the editor's computer. It needs a server part on Cloudflare, a GitHub App and stored
-      secrets. The toolkit describes it but does not set it up.
+      Most sites need no editor: you tell your assistant what to change. Browser editing pays off when
+      someone who does not use an assistant regularly adds things like posts, events or team members.
+      If you ask, your assistant sets up Keystatic's GitHub mode: the editor logs in with GitHub on the
+      live site, fills in a form and saves. It covers content that repeats, not single pages such as the
+      home page. It needs a server part on Cloudflare Workers, a GitHub App and three stored secrets.
+      Each editor needs a GitHub account that may change your whole site, so give it only to people you
+      trust with that.
+    </p>
+    <p>
+      If your site publishes in one step, a saved change is live about a minute later, without waiting for
+      the tests. Protect your main
+      version, and a save waits until someone accepts it on GitHub. The editor can do that too, so agree
+      on who checks. On a site that publishes in two steps, an edit goes to the preview and you publish
+      it. Such a site first needs two rules on GitHub that guard the live version, which GitHub offers for
+      public projects and on paid plans. Do not edit the live version in the browser yourself: GitHub lets
+      you through, so the change goes live unseen and blocks your next publish. We tried browser editing on
+      one test site with the owner's login, not yet with a second person's account. We have not tried both
+      rules together, or a two-step site set up this way from the start.
+      <a href={KEYSTATIC_SKILL}>The toolkit's steps and limits</a>.
     </p>
   </section>
 
@@ -389,7 +406,8 @@ const MOVE = `${SITE.repo}/blob/v0.35/docs/MOVE-TO-WORKERS.md`;
       A hook builds the site and runs the test suites before every push. GitHub runs them again on every
       pull request and on pushes to <code>main</code> and <code>production</code>. In the recommended
       two-stage setup, a change appears first on a preview address that search engines are told to
-      ignore, and one command, <code>npm run ship</code>, publishes it.
+      ignore, and one command, <code>npm run ship</code>, publishes it. A save from the optional
+      <a href="#keystatic">browser editor</a> does not pass the hook.
     </p>
     <p>
       <strong>What enforces what.</strong> The hook can be skipped. The checks on GitHub report a
