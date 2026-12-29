@@ -192,7 +192,7 @@ function slideList(why, wp, sec, site, company, logo) {
         <div class="card"><h3>Stay on WordPress when</h3><ul class="list">${wp.stay.map((s) => `<li>${s}</li>`).join('')}</ul></div>
         <div class="card good"><h3>After the move</h3><ul class="list">
           <li>Changes are made by someone working with an AI coding assistant: a person on your team, or someone you ask.</li>
-          <li>There is no editor in the browser; an editor on your own computer can be added.</li>
+          <li>An editor for posts and events can be added, also in the browser. Most sites need none.</li>
           <li>The domain and the GitHub and Cloudflare accounts are in your name.</li>
         </ul></div>
       </div>` },
