@@ -111,7 +111,8 @@ const KEYSTATIC_SKILL = `${SITE.repo}/blob/v0.43/skills/keystatic-setup/SKILL.md
       Astro makes static pages by default. It can build a page on request instead, with a small
       add-on for the host (an adapter); its own documentation on
       <a href="https://docs.astro.build/en/guides/on-demand-rendering/">on-demand rendering</a>
-      says how (read {READ}). Croftweaver sites are static: no cart, no accounts, no database.
+      says how (read {READ}). Croftweaver sites are static: no cart, no accounts, no database. The one exception is the optional
+      <a href="#keystatic">browser editor</a>, which builds its editing screen on request.
       The files Astro writes are ordinary HTML, and any web host can serve them.
     </p>
     <p>
@@ -226,7 +227,8 @@ const KEYSTATIC_SKILL = `${SITE.repo}/blob/v0.43/skills/keystatic-setup/SKILL.md
       The free plan covers a small static site. Cloudflare says that requests to a Worker's static assets are
       free and unlimited
       (<a href="https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/">Cloudflare's static assets billing, read {READ_3}</a>).
-      A new site's Worker has no code of its own, so it serves nothing else. Built by Cloudflare from GitHub, a
+      A new site's Worker has no code of its own, so it serves nothing else, unless you add the
+      <a href="#keystatic">browser editor</a>, which brings code for its editing screen. Built by Cloudflare from GitHub, a
       Worker gets 3,000 build minutes a month on the free plan, one build at a time and 20 minutes per build
       (<a href="https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/">Cloudflare's Workers Builds limits, read {READ_3}</a>).
       For Pages the free plan allows 500 builds a month, one build at a
@@ -388,11 +390,12 @@ const KEYSTATIC_SKILL = `${SITE.repo}/blob/v0.43/skills/keystatic-setup/SKILL.md
     </p>
     <p>
       If your site publishes in one step, a saved change is live about a minute later, without waiting for
-      the tests. Protect your main
-      version, and a save waits until someone accepts it on GitHub. The editor can do that too, so agree
-      on who checks. On a site that publishes in two steps, an edit goes to the preview and you publish
+      the tests. If your project is public or on a
+      paid plan, you can protect your main version: a save then waits until someone accepts it on GitHub.
+      The person who saved can do that too, so agree on who checks. On a site that publishes in two steps, an edit goes to the preview and you publish
       it. Such a site first needs two rules on GitHub that guard the live version, which GitHub offers for
-      public projects and on paid plans. Do not edit the live version in the browser yourself: GitHub lets
+      public projects and on paid plans. With them, only an admin of the repository, usually you, can
+      publish. Do not edit the live version in the browser yourself: GitHub lets
       you through, so the change goes live unseen and blocks your next publish. We tried browser editing on
       one test site with the owner's login, not yet with a second person's account. We have not tried both
       rules together, or a two-step site set up this way from the start.
@@ -407,7 +410,7 @@ const KEYSTATIC_SKILL = `${SITE.repo}/blob/v0.43/skills/keystatic-setup/SKILL.md
       pull request and on pushes to <code>main</code> and <code>production</code>. In the recommended
       two-stage setup, a change appears first on a preview address that search engines are told to
       ignore, and one command, <code>npm run ship</code>, publishes it. A save from the optional
-      <a href="#keystatic">browser editor</a> does not pass the hook.
+      <a href="#keystatic">browser editor</a> does not go through the hook.
     </p>
     <p>
       <strong>What enforces what.</strong> The hook can be skipped. The checks on GitHub report a

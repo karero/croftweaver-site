@@ -213,7 +213,7 @@ export const GROUPS = [
       ],
     },
     checked: { iso: '2026-12-23', label: '23 December 2026' },
-    chooseThem: 'Someone who does not work with an AI coding assistant has to change text on any page, single pages included, after you hand the site over, and setting up one of these editors, or publishing the site through heyweb or Surreal CMS, is fine.',
+    chooseThem: 'Someone who does not work with an AI coding assistant has to change text on any page, single pages included, after you hand the site over, and setting up an editor that can do that, or publishing the site through heyweb or Surreal CMS, is fine.',
     chooseCroftweaver: 'You want the site built, checked and kept as files in your own repository, and whoever edits it next works with an AI assistant, or adds posts, events and the like in Keystatic, on their own computer or in the browser.',
   },
   {
