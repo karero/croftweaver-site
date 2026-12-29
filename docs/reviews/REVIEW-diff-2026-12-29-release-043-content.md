@@ -27,9 +27,10 @@ Fresh-eyes read the files in the worktree while `1afb647` (the deck) was committ
 | E7 | NIT | fresh-eyes | 1 | protecting `main` needs a public project or a paid plan | fixed, externally re-verified | `1e0eab0` |
 | E8 | NIT | fresh-eyes | 1 | "the editor can do that too": person or screen | fixed, externally re-verified | `1e0eab0` |
 | E9 | NIT | fresh-eyes | 1 | roadmap: "only you", and no word on what was not tried | fixed, externally re-verified | `1e0eab0` |
-| E10 | NIT | fresh-eyes | 1 | deck slide 5: "Changes are made by someone working with an AI coding assistant" sits above the editor bullet | left open for the manager | one sentence in `scripts/` was allowed; this one describes the default |
+| E10 | NIT | fresh-eyes | 1 | deck slide 5: "Changes are made by someone working with an AI coding assistant" sits above the editor bullet | fixed with W1 | see W1 |
+| W1 | BUG | codex | wording pass | slide 5 said changes are made with an assistant and then offered an editor that needs none; this record had called the first sentence "the default", which the slide does not say | fixed | the editor bullet, the one sentence under `scripts/` the manager allowed, now starts "One exception, if you ask:"; deck remade, only page 5's text differs, slide viewed |
 
 Claims marked UNVERIFIABLE in round 2 (where the editor's server code runs, a second account, the whole of the CI job, the PDF comparison): no finding; the first three rest on the tagged skill and the release, and the last on the host's comparison in C1.
 
 Checks: before round 1, `npm run check` (0 errors), `npm run build`, the Playwright suite with five deck tests failing (C1). After the fixes: `npm run check` (0 errors), `npm run build`, both decks current, the suite 599 passed, 1 skipped; the push gate ran it again on the pushed head.
-Notes: round 2 had no finding. The wording pass over the commit that adds this record runs after it; its figures and outcome are in the pull request comment.
+Notes: round 2 had no finding. The wording pass (`4f30372`, 62 s, 37,122 tokens) found W1. Its fix changes a line that is not prose, so it is checked again at full scope; that run is in the pull request comment.
