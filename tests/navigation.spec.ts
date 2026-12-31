@@ -1154,7 +1154,7 @@ test('guide — every page links the guide once in the footer, and the SEO check
   await expect(page.locator('main a[href="https://guide.croftweaver.com/ai-seo-checklist"]')).toHaveCount(1);
 });
 
-test('guide — the home page links the guide once in its text', async ({ page }) => {
+test('guide — the home page links the guide\'s home page once in its text', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main a[href="https://guide.croftweaver.com/"]')).toHaveText(['The free Croftweaver Guide']);
 });
