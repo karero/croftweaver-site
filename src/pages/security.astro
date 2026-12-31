@@ -60,7 +60,7 @@ const controls = [
   { what: 'HTTPS certificates, issued and renewed', by: 'Hosting (Cloudflare)', href: '#cloudflare', where: 'What Cloudflare handles' },
   { what: 'Protection against denial-of-service attacks', by: 'Hosting (Cloudflare)', href: '#cloudflare', where: 'What Cloudflare handles' },
   { what: 'Rolling back to an earlier version', by: 'Hosting (Cloudflare)', href: '#cloudflare', where: 'What Cloudflare handles' },
-  { what: 'Security headers on every page', by: 'Template', href: '#setup', where: 'What Croftweaver sets up' },
+  { what: 'Security headers on every page built in advance', by: 'Template', href: '#setup', where: 'What Croftweaver sets up' },
   { what: 'Always Use HTTPS, and a minimum TLS version', by: 'Toolkit launch steps, after you confirm', href: '#setup', where: 'What Croftweaver sets up' },
   { what: 'Security updates for the packages', by: 'Toolkit launch steps switch them on; you merge them', href: '#setup', where: 'What Croftweaver sets up' },
   { what: 'HSTS', by: 'Owner, in the Cloudflare dashboard', href: '#setup', where: 'What stays yours' },
@@ -343,7 +343,8 @@ const controls = [
       <div class="card">
         <h3>Set up by the template</h3>
         <ul class="points">
-          <Claim as="li" id="template-headers">Security headers on every page, in <code>public/_headers</code>: a ban on sniffing content types, a referrer policy, a ban on framing, a permissions policy and a content security policy.</Claim>
+          <Claim as="li" id="template-headers">Security headers on every page that is built in advance and served as a file, set in <code>public/_headers</code>: a ban on sniffing content types, a referrer policy, a ban on framing, a permissions policy and a content security policy.</Claim>
+          <li><Claim as="span" id="cf-headers-files-only">Cloudflare does not add the headers in that file to a page that code builds on request.</Claim> <Claim as="span" id="keystatic-admin-headers">So if you put the optional <a href="/what-it-runs-on#keystatic">browser editor</a> on the live site, its admin pages do not get these headers from that file.</Claim></li>
           <li>We call these headers set, and we do not say they protect the site. A header asks the browser to behave. It does nothing against an attack on a server.</li>
           <Claim as="li" id="site-headers">croftweaver.com keeps the same five headers in its own <code>public/_headers</code> (its content security policy also names its analytics host).</Claim>
           <Claim as="li" id="site-analytics">croftweaver.com uses Plausible Analytics, not Cloudflare's analytics. Its home page loads one script from outside the site, the Plausible script from analytics.m-squad.com, and no Cloudflare analytics beacon.</Claim>
