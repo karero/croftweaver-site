@@ -26,3 +26,6 @@ Wording passes (Codex): `2838fff` (105 s, 50,385 tokens, no finding), when the s
 Codex marks outside facts UNVERIFIABLE, since it runs offline. The session opened each source on 31 December 2026: php.net, WordPress.org (7.1.5, releases, statistics, hardening guide), Debian, Patchstack, NVD, Pressable, WP Cloud.
 
 Checks at `31f4e02`: `npm run check` 0 errors, `npm run build`, the Playwright suite 599 passed, 1 skipped; the section viewed at 1200 and 390 pixels.
+
+## Later the same day: who copied the Squarespace content
+`/from-wix`, one sentence more: "The AI assistant copied them by hand; Croftweaver had no steps for that at the time." The owner's words in the manager session: "Yes, add it". Light (one sentence of prose), Codex on `80052f3`, gate `20261231T104546Z-72457`, 61 s, 38,145 tokens: no findings. The session read the project's private history and session records for it. `npm run check` 0 errors, `npm run build`.
