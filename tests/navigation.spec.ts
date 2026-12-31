@@ -1159,6 +1159,27 @@ test('guide — the home page links the guide once in its text', async ({ page }
   await expect(page.locator('main a[href="https://guide.croftweaver.com/"]')).toHaveText(['The free Croftweaver Guide']);
 });
 
+// Each page below names a topic the guide explains, and links that guide page in its text.
+const GUIDE_LINKS: Record<string, string[]> = {
+  '/': ['llms-txt'],
+  '/ai-website-seo-checklist': ['llms-txt', 'schema-and-faq', 'ai-crawlers'],
+  '/case-study': ['how-long'],
+  '/established-sites': ['why-ai-doesnt-mention-you'],
+  '/from-wix': ['moving-without-losing-rankings'],
+  '/from-wordpress': ['moving-without-losing-rankings'],
+  '/more-proof': ['eeat'],
+  '/positioning': ['eeat'],
+  '/why': ['how-ai-answers-work'],
+};
+test('guide — pages that name a topic of the guide link that guide page in their text', async ({ page }) => {
+  for (const [path, slugs] of Object.entries(GUIDE_LINKS)) {
+    await page.goto(path);
+    for (const slug of slugs) {
+      await expect(page.locator(`main a[href="https://guide.croftweaver.com/${slug}"]`), `${path}: the link to the guide's /${slug}`).toHaveCount(1);
+    }
+  }
+});
+
 test('guide — llms.txt lists the guide', () => {
   const txt = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
   expect(txt).toContain('- [Guide](https://guide.croftweaver.com/):');
