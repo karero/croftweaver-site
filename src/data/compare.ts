@@ -9,6 +9,8 @@ export const CHECKED = { iso: '2026-10-14', label: '14 October 2026' } as const;
 const DEC_1 = { iso: '2026-12-01', label: '1 December 2026' } as const;
 // The Wondel.ai row was re-read on 2 December 2026, in docs/competitors.md.
 const DEC_2 = { iso: '2026-12-02', label: '2 December 2026' } as const;
+// Source and quotes: docs/competitors.md, "Rival added on 31 December 2026".
+const DEC_31 = { iso: '2026-12-31', label: '31 December 2026' } as const;
 
 // The section "Croftweaver starts with your positioning and keeps your pages on it" on
 // /compare (until 2026-10-14 "Croftweaver begins with the end in mind") says what Croftweaver
@@ -222,6 +224,7 @@ export const GROUPS = [
     what: 'Instructions that an assistant such as Claude Code follows. This is the group Croftweaver belongs to.',
     examples: [
       { name: 'website-build-kit', url: 'https://github.com/nurkamol/website-build-kit', fact: 'A method and an Astro starter on Cloudflare Workers for marketing sites, with a playbook for moving a WordPress site to Astro. MIT licence.' },
+      { name: 'astro-conversion-kit', url: 'https://github.com/ethanplusai/astro-conversion-kit', fact: 'Skills for Claude Code, Codex and other agents that convert a WordPress site, or another live site, to static Astro with the same addresses, content and design, and compare the old and new pages pixel by pixel. A run ends with a pull request, a staging deploy and a launch runbook. MIT licence.', checked: DEC_31 },
       { name: 'Go for Launch', url: 'https://github.com/govsoftusa/go-for-launch', fact: 'Documentation, checklists, templates and verifiers for converting sites to Astro (Webflow and WordPress tested in production, other platforms in alpha) and running them, with PageSpeed scores of 100 in all four categories, on mobile and desktop, as the release gate, and guidance for maintenance by AI agents. Started and sponsored by GovSoft. MIT licence.', checked: DEC_1 },
       { name: 'Omnia migration skill', url: 'https://www.useomnia.com/migrate', fact: 'A skill for Claude Code, Codex and other agents that moves a site from Webflow, WordPress, Framer, Wix, Squarespace, Ghost or a headless CMS to a static Astro site kept in git, for any static host. Free; the link to it comes by email.', checked: DEC_1 },
       { name: 'website-rebuild-skill', url: 'https://github.com/boyang-hu/website-rebuild-skill', fact: 'A skill that rebuilds an existing website line by line from its published code, for study and research, and checks the rebuild against the original down to the pixel. MIT licence.', checked: DEC_1 },
@@ -232,7 +235,7 @@ export const GROUPS = [
       { name: 'marketingskills', url: 'https://github.com/coreyhaines31/marketingskills', fact: 'Marketing skills for Claude Code and other agents. MIT licence. Seven of the skills in Croftweaver are derived from it, with credit.' },
       { name: 'Wondel.ai skills', url: 'https://github.com/wondelai/skills', fact: 'Fifty-two skills built on business, marketing, UX and coding books and style guides, with fourteen guided journeys, one of them for creating a website. MIT licence.', checked: DEC_2 },
     ],
-    chooseThem: 'You want one focused SEO or AI-search audit (the two SEO skills); you are moving off WordPress (website-build-kit) or a hosted builder (the Omnia skill); you want a line-by-line rebuild of an existing site to study it (website-rebuild-skill); you run Astro sites to a strict release standard (Go for Launch); you need a store, bookings or members and are happy for Wix to run the backend and keep that content (Wix\'s skill), or your site is on Webflow and stays there (Webflow\'s skills); or you want marketing help beyond a website (marketingskills, the Wondel.ai skills).',
+    chooseThem: 'You want one focused SEO or AI-search audit (the two SEO skills); you want your site converted to Astro looking the same as today (astro-conversion-kit); you are moving off WordPress (website-build-kit) or a hosted builder (the Omnia skill); you want a line-by-line rebuild of an existing site to study it (website-rebuild-skill); you run Astro sites to a strict release standard (Go for Launch); you need a store, bookings or members and are happy for Wix to run the backend and keep that content (Wix\'s skill), or your site is on Webflow and stays there (Webflow\'s skills); or you want marketing help beyond a website (marketingskills, the Wondel.ai skills).',
     // Added 2026-10-20: Croftweaver now has its own WordPress page, so the WordPress clause
     // above points there too. website-build-kit's playbook is still a sourced fact.
     themMore: { lead: 'Croftweaver\'s own route off WordPress:', href: '/from-wordpress', label: 'From WordPress to Astro' },

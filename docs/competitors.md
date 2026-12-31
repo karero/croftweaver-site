@@ -446,6 +446,15 @@ GitHub description ("50 skills + 12 guided journeys") differs from its README; t
 README. The other older rows of the skills group (claude-seo, geo-seo-claude, marketingskills,
 website-build-kit and the rest) were not re-read; that is still a follow-up.
 
+## Rival added on 31 December 2026
+
+**The question.** The market research of 20 December 2026 proposed this row: like Croftweaver, the kit
+moves a WordPress site to Astro with the owner's own AI assistant. The owner approved adding it on 31 December 2026.
+
+| Row | Group | Read | What the page says, in short quotes |
+|---|---|---|---|
+| astro-conversion-kit | Skills for AI coding assistants | https://github.com/ethanplusai/astro-conversion-kit | "Convert a WordPress site to static Astro with your coding agent, and get back the same site"; "WordPress is the first-class case. Anything served over HTTP works"; "a design checked pixel by pixel at 390, 768 and 1440 px"; "A run ends with a pull request, a noindexed staging deploy and a launch runbook." MIT licence. 172 stars, last push 31 October 2026. Its own results (45 sites, 83 minutes on average) are its claim and are not on the page. |
+
 ## Editing after the hand-over (checked 23 December 2026)
 
 **The question.** Who changes the text of a handed-over site when that person does not work with an
