@@ -165,32 +165,73 @@ const cannotSee = [
   </section>
 
   <section class="wrap" id="php">
-    <h2>PHP 8.2: official security fixes until 31 December 2026</h2>
+    <h2>PHP 8.2: official security fixes ended on 31 December 2026</h2>
     <p>
-      WordPress runs on PHP. The PHP project lists security support for PHP 8.2 until
-      31 December 2026, and for PHP 8.3 until 31 December 2027
-      (<a href="https://www.php.net/supported-versions.php">php.net</a>). WordPress.org
+      WordPress runs on PHP. The PHP project’s security support for PHP 8.2 ended on
+      31 December 2026 (<a href="https://www.php.net/eol.php">php.net’s list of ended
+      versions</a>); PHP 8.3 has security support until 31 December 2027
+      (<a href="https://www.php.net/supported-versions.php">supported versions</a>). The last
+      8.2 release of 2026, PHP 8.2.37 of 17 December, fixed 15 security flaws
+      (<a href="https://www.php.net/ChangeLog-8.php#8.2.37">its changelog</a>). WordPress.org
       recommends PHP 8.3 or newer (<a href="https://wordpress.org/about/requirements/">its
       requirements page</a>).
     </p>
     <p>
-      On 1 December 2026, 53% of the WordPress sites in
+      <strong>Which PHP does your site run?</strong> In the WordPress admin, open Tools, then
+      Site Health, then Info, then Server
+      (<a href="https://wordpress.org/news/2026/10/critical-php-security-release/">WordPress.org</a>).
+      If it says 8.2 or older, ask your host two things: how to switch to a newer PHP, and who
+      patches the old one until then. On some servers PHP 8.2 fixes come from the operating system
+      instead. Debian 12, for example, has long-term support
+      <a href="https://www.debian.org/releases/bookworm/">until 30 June 2028</a>, and that
+      support’s update of December 2026 brought
+      <a href="https://security-tracker.debian.org/tracker/DLA-4993-1">the fixes of PHP 8.2.37</a>.
+      That helps only a site that runs Debian’s own PHP package on a server that gets the
+      updates. Ask your host; do not assume it.
+    </p>
+    <p>
+      On 31 December 2026, 51% of the WordPress sites in
       <a href="https://wordpress.org/about/stats/">WordPress.org’s statistics</a> ran PHP 8.2
-      or older. The figure counts only sites that check in with WordPress.org for updates.
+      or older, down from 53% on 1 December. The figure counts only sites that check in with WordPress.org for updates.
       It shows the PHP version, not whether a host keeps that version patched itself.
-      Some managed hosts drop PHP 8.2 sooner:
+      Some managed hosts dropped PHP 8.2 sooner:
       <a href="https://pressable.com/knowledgebase/php-update-faqs/">Pressable</a> did so on
       8 December 2026, and
       <a href="https://wp.cloud/preparing-for-the-removal-of-php-8-2/">WP Cloud</a>, Automattic’s
-      hosting platform, does on 15 December 2026.
+      hosting platform, had set 15 December 2026 for it.
     </p>
     <p>
-      If your site runs PHP 8.2 or older, try a newer PHP first, on a copy of the site: ask
-      your host how to switch. An old theme or plugin can break on a newer PHP. A move to a static site makes sense when the upgrade breaks something and
+      If yours is 8.2 or older, try a newer PHP on a copy of the site first. An old theme or
+      plugin can break on it. A move to a static site makes sense when the upgrade breaks something and
       nobody will pay to fix it, or when you rarely change the site’s content. A static site
       runs no PHP and no plugins on the server. The build still
       uses packages from npm, which need updates of their own (see
       <a href="#changes">What changes on a static Astro site</a>).
+    </p>
+    <h3 id="staying">Not ready to move yet? Protect the WordPress site you have</h3>
+    <ul class="steps">
+      <li><strong>Keep WordPress and PHP up to date.</strong> WordPress 7.1.5 of 18 November 2026 fixed 20 security issues
+        (<a href="https://wordpress.org/documentation/wordpress-version/version-7-1-5/">WordPress.org</a>).
+        On 31 December 2026 the newest version was 7.2, and the only one WordPress.org calls
+        <a href="https://wordpress.org/download/releases/">safe to use</a>.</li>
+      <li><strong>Keep every plugin up to date, and delete those you do not use.</strong> Of the new flaws that
+        Patchstack, which sells WordPress protection, counted in 2025, 91% were in plugins
+        (<a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/">its report</a>).</li>
+      <li><strong>Put a firewall in front of it.</strong> We recommend a security plugin with a firewall,
+        or a firewall service. WordPress.org’s
+        <a href="https://developer.wordpress.org/advanced-administration/security/hardening/">hardening guide</a>
+        names examples of both. Ask your host first whether it already runs one. Check that the free
+        version includes the firewall. On 31 December 2026
+        <a href="https://wordpress.org/plugins/wordfence/">Wordfence’s</a> did, with new firewall rules
+        30 days later than for paying users; in
+        <a href="https://wordpress.org/plugins/sucuri-scanner/">Sucuri’s</a> plugin the firewall is a
+        paid extra.</li>
+    </ul>
+    <p>
+      A security plugin does not replace updates, and it can have flaws of its own. In November 2024 one
+      called Really Simple Security had a flaw that let strangers log in as an administrator on sites
+      that used its two-step login
+      (<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10924">US vulnerability database</a>).
     </p>
   </section>
 
@@ -351,8 +392,7 @@ const cannotSee = [
     <p class="aside">
       The example prompts use example.com. We checked the outside pages and their figures on
       <time datetime="2026-10-18">18 October 2026</time>, those in the PHP section on
-      <time datetime="2026-12-01">1 December 2026</time>, the two hosts’ PHP 8.2 dates on
-      <time datetime="2026-12-09">9 December 2026</time>, and the Keystatic GitHub mode page on
+      <time datetime="2026-12-31">31 December 2026</time>, and the Keystatic GitHub mode page on
       <time datetime="2026-12-23">23 December 2026</time>; the helper’s trial run above is dated
       <time datetime="2026-10-20">20 October 2026</time>.
     </p>
