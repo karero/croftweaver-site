@@ -59,7 +59,7 @@ const READ_RISKS = '2026-10-23'; // the section #risks: Google, Spamhaus, CISA, 
 const READ_AI = '2026-10-23'; // the evergreen judgment in #safer: the PHP Foundation, Wiz, The Record, php.net's news of 23 October
 const READ_TEMPLATE_035 = '2026-11-14'; // the template at release 0.35, for template-worker-none
 const READ_WORKERS = '2026-11-19'; // after the move to Workers: Cloudflare's Workers pages, and the site's wrangler.jsonc
-const READ_CF_HEADERS = '2026-12-31'; // Cloudflare's page on the _headers file, for the pages it does not reach
+const READ_HEADERS_FILE = '2026-12-31'; // what the _headers file does not reach: Cloudflare's page on it, and the toolkit's editor skill at 0.43
 const READ_CF_LIMITS = '2026-10-23'; // Cloudflare's Pages pricing and routing pages, for the daily allowance in #limits
 
 const PHPF = 'https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/';
@@ -144,7 +144,8 @@ export const CLAIMS: Claim[] = [
 
   // ---- What the template and the toolkit set up, and what the owner switches on ----
   { id: 'template-headers', kind: 'url', source: `${TEMPLATE_AT}/public/_headers`, label: 'the template at 3b8a6c5f', read: READ_REPO },
-  { id: 'cf-headers-files-only', kind: 'url', source: 'https://developers.cloudflare.com/workers/static-assets/headers/', label: 'Cloudflare docs, headers for static assets (updated 22 December 2026)', read: READ_CF_HEADERS },
+  { id: 'cf-headers-files-only', kind: 'url', source: 'https://developers.cloudflare.com/workers/static-assets/headers/', label: 'Cloudflare docs, headers for static assets (updated 22 December 2026)', read: READ_HEADERS_FILE },
+  { id: 'keystatic-admin-headers', kind: 'url', source: 'https://github.com/karero/croftweaver/blob/v0.43/skills/keystatic-setup/SKILL.md#L115-L116', label: 'the toolkit skill keystatic-setup at release 0.43', read: READ_HEADERS_FILE },
   { id: 'site-headers', kind: 'file', source: 'public/_headers', lines: 'L7-L12', read: READ_REPO },
   { id: 'site-analytics', kind: 'command', source: "curl -s https://croftweaver.com/ | grep -o -E '<script[^>]*src=\"[^\"]*\"'; curl -s https://croftweaver.com/ | grep -c -i -E 'cloudflareinsights|beacon.min.js'; curl -s \"$(curl -s https://croftweaver.com/ | grep -o -E 'https://analytics[^\"]*[.]js')\" | grep -o 'window.plausible.init' | sort -u", read: READ_LIVE },
   { id: 'toolkit-cloudflare-setup', kind: 'url', source: `${TOOLKIT_AT}/skills/new-website/scripts/cloudflare-setup.mjs#L45-L76`, label: 'the toolkit script cloudflare-setup.mjs at 3b8a6c5f', read: READ_REPO },
