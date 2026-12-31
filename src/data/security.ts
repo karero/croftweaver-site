@@ -59,6 +59,7 @@ const READ_RISKS = '2026-10-23'; // the section #risks: Google, Spamhaus, CISA, 
 const READ_AI = '2026-10-23'; // the evergreen judgment in #safer: the PHP Foundation, Wiz, The Record, php.net's news of 23 October
 const READ_TEMPLATE_035 = '2026-11-14'; // the template at release 0.35, for template-worker-none
 const READ_WORKERS = '2026-11-19'; // after the move to Workers: Cloudflare's Workers pages, and the site's wrangler.jsonc
+const READ_CF_HEADERS = '2026-12-31'; // Cloudflare's page on the _headers file, for the pages it does not reach
 const READ_CF_LIMITS = '2026-10-23'; // Cloudflare's Pages pricing and routing pages, for the daily allowance in #limits
 
 const PHPF = 'https://thephp.foundation/blog/2026/10/21/todays-php-security-release-and-how-were-strengthening-php-security/';
@@ -143,6 +144,7 @@ export const CLAIMS: Claim[] = [
 
   // ---- What the template and the toolkit set up, and what the owner switches on ----
   { id: 'template-headers', kind: 'url', source: `${TEMPLATE_AT}/public/_headers`, label: 'the template at 3b8a6c5f', read: READ_REPO },
+  { id: 'cf-headers-files-only', kind: 'url', source: 'https://developers.cloudflare.com/workers/static-assets/headers/', label: 'Cloudflare docs, headers for static assets (updated 22 December 2026)', read: READ_CF_HEADERS },
   { id: 'site-headers', kind: 'file', source: 'public/_headers', lines: 'L7-L12', read: READ_REPO },
   { id: 'site-analytics', kind: 'command', source: "curl -s https://croftweaver.com/ | grep -o -E '<script[^>]*src=\"[^\"]*\"'; curl -s https://croftweaver.com/ | grep -c -i -E 'cloudflareinsights|beacon.min.js'; curl -s \"$(curl -s https://croftweaver.com/ | grep -o -E 'https://analytics[^\"]*[.]js')\" | grep -o 'window.plausible.init' | sort -u", read: READ_LIVE },
   { id: 'toolkit-cloudflare-setup', kind: 'url', source: `${TOOLKIT_AT}/skills/new-website/scripts/cloudflare-setup.mjs#L45-L76`, label: 'the toolkit script cloudflare-setup.mjs at 3b8a6c5f', read: READ_REPO },
@@ -233,4 +235,4 @@ export function readPhrase(): string {
 
 // The day the page's content last changed, set by hand (as on /privacy and /terms). Move it with every change to the
 // text or the claims; the check refuses a day before READ_LAST or more than one day ahead of today (UTC).
-export const UPDATED = { iso: '2026-11-19', label: '19 November 2026' } as const;
+export const UPDATED = { iso: '2026-12-31', label: '31 December 2026' } as const;
