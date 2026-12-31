@@ -6,6 +6,7 @@
 // figure names its tool and its date; E-E-A-T is explained once, here.
 import Base from '../layouts/Base.astro';
 import { PROOF, PROOF_MEASURED, PANEL, fmtScore } from '../data/proof';
+import { SITE } from '../config';
 
 const rerun = (url: string) =>
   `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(url)}&form_factor=mobile`;
@@ -68,7 +69,8 @@ const rerun = (url: string) =>
       It is what Google's quality raters look for when they judge content. It is not a
       score, and
       <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">Google says</a>
-      it is not a ranking factor by itself. The <a href={PANEL.lab}>GenAI Wednesday page</a> asks
+      it is not a ranking factor by itself. Our free Croftweaver Guide explains
+      <a href={`${SITE.guide}eeat`}>E-E-A-T in plain words</a>. The <a href={PANEL.lab}>GenAI Wednesday page</a> asks
       four AI assistants to put a number on it anyway, with the same prompt as for SEO
       and GEO, on <time datetime={PANEL.date.iso}>{PANEL.date.label}</time>. GEO and E-E-A-T have no official scorer, so
       these numbers are AI opinions, not a Google metric, and the SEO scores here are the

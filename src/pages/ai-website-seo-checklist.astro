@@ -197,11 +197,15 @@ const BOLT_NEWSTACK = 'https://thenewstack.io/how-developers-are-using-bolt-a-fa
       one is, and what it is not.
     </p>
     <ul class="steps">
-      <li><strong>An llms.txt file.</strong> A short list of a site’s pages for AI assistants. A test keeps it in step with the pages. It does not guarantee that an assistant reads it, and Croftweaver does not say Google uses it.</li>
-      <li><strong>Structured data.</strong> Every page carries it, and a test checks that it parses. It does not check that any search engine uses it.</li>
+      <li><strong>An llms.txt file.</strong> A short list of a site’s pages for AI assistants. A test keeps it in step with the pages. It does not guarantee that an assistant reads it, and Croftweaver does not say Google uses it. Our free guide sums up <a href={`${SITE.guide}llms-txt`}>what Google and the studies say about llms.txt</a>.</li>
+      <li><strong>Structured data.</strong> Every page carries it, and a test checks that it parses. It does not check that any search engine uses it. The guide also covers <a href={`${SITE.guide}schema-and-faq`}>what structured data does for Google and for AI</a>.</li>
       <li><strong>A robots meta tag.</strong> Every page carries one. The first report names robots meta tags among those with no SEO benefit on the site it covers.</li>
       <li><strong>A sitemap.</strong> The report advised skipping one for a single page. A test keeps this one in step with the site’s pages.</li>
     </ul>
+    <p>
+      Which AI crawlers may read a site is a separate choice, made mostly in robots.txt. The guide names
+      <a href={`${SITE.guide}ai-crawlers`}>the main AI crawlers and what each one is for</a>.
+    </p>
   </section>
 
   <section class="wrap" id="existing">
