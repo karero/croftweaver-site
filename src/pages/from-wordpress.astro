@@ -192,7 +192,7 @@ const cannotSee = [
     <p>
       On 31 December 2026, 51% of the WordPress sites in
       <a href="https://wordpress.org/about/stats/">WordPress.org’s statistics</a> ran PHP 8.2
-      or older. The figure counts only sites that check in with WordPress.org for updates.
+      or older, down from 53% on 1 December. The figure counts only sites that check in with WordPress.org for updates.
       It shows the PHP version, not whether a host keeps that version patched itself.
       Some managed hosts dropped PHP 8.2 sooner:
       <a href="https://pressable.com/knowledgebase/php-update-faqs/">Pressable</a> did so on
@@ -207,6 +207,26 @@ const cannotSee = [
       runs no PHP and no plugins on the server. The build still
       uses packages from npm, which need updates of their own (see
       <a href="#changes">What changes on a static Astro site</a>).
+    </p>
+    <h3 id="staying">Not ready to move yet? Protect the WordPress site you have</h3>
+    <ul class="steps">
+      <li><strong>Update WordPress.</strong> Version 7.1.5 of 18 November 2026 fixed 20 security issues
+        (<a href="https://wordpress.org/documentation/wordpress-version/version-7-1-5/">WordPress.org</a>).
+        On 31 December 2026 the newest version was 7.2, and the only one WordPress.org calls
+        <a href="https://wordpress.org/download/releases/">safe to use</a>.</li>
+      <li><strong>Update every plugin, and delete those you do not use.</strong> Of the new flaws that
+        Patchstack, which sells WordPress protection, counted in 2025, 91% were in plugins
+        (<a href="https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/">its report</a>).</li>
+      <li><strong>Put a firewall in front of it.</strong> We recommend a security plugin with a firewall,
+        or a firewall service. WordPress.org’s
+        <a href="https://developer.wordpress.org/advanced-administration/security/hardening/">hardening guide</a>
+        names examples of both. Ask your host first whether it already runs one.</li>
+    </ul>
+    <p>
+      A security plugin does not replace updates, and it can have flaws of its own. In November 2024 one
+      called Really Simple Security had a flaw that let strangers log in as an administrator on sites
+      that used its two-step login
+      (<a href="https://nvd.nist.gov/vuln/detail/CVE-2024-10924">US vulnerability database</a>).
     </p>
   </section>
 
