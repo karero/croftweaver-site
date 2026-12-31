@@ -21,6 +21,8 @@ Depth and seats: Normal, Codex alone (REVIEW-RULES): public page text and data, 
 | F5, F6 | NIT | fresh-eyes | 1 | "the live site it replaced"; the condition before "try a newer PHP" was missing | fixed, externally re-verified | `674dd5b` |
 | F7 | NIT | fresh-eyes | 1 | `llms.txt` speaks only of "the one trial so far" | left: still true | the draft was not a trial of a move |
 
+Wording passes (Codex, no findings): `2838fff` (105 s, 50,385 tokens), when the sentence on PHP 8.2.37 got its release date; and one on the last commit, which names PHP in the update advice and says which free plugin includes a firewall (from a note the owner sent, checked on the two plugins' own WordPress.org pages). The pull request gives that pass's result.
+
 Codex marks outside facts UNVERIFIABLE, since it runs offline. The session opened each source on 31 December 2026: php.net, WordPress.org (7.1.5, releases, statistics, hardening guide), Debian, Patchstack, NVD, Pressable, WP Cloud.
 
-Checks at `31f4e02`: `npm run check` 0 errors, `npm run build`, the Playwright suite 599 passed, 1 skipped; the section viewed at 1200 and 390 pixels.
+Checks at `31f4e02` (the push gate runs the suite again on the pushed head): `npm run check` 0 errors, `npm run build`, the Playwright suite 599 passed, 1 skipped; the section viewed at 1200 and 390 pixels.
