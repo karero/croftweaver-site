@@ -168,9 +168,10 @@ const cannotSee = [
     <h2>PHP 8.2: official security fixes ended on 31 December 2026</h2>
     <p>
       WordPress runs on PHP. The PHP project’s security support for PHP 8.2 ended on
-      31 December 2026; PHP 8.3 has it until 31 December 2027
-      (<a href="https://www.php.net/supported-versions.php">php.net</a>). The most recent
-      release, PHP 8.2.37 of 17 December 2026, fixed 15 security flaws
+      31 December 2026 (<a href="https://www.php.net/eol.php">php.net’s list of ended
+      versions</a>); PHP 8.3 has it until 31 December 2027
+      (<a href="https://www.php.net/supported-versions.php">supported versions</a>). PHP 8.2.37,
+      the latest 8.2 release on 31 December 2026, fixed 15 security flaws
       (<a href="https://www.php.net/ChangeLog-8.php#8.2.37">its changelog</a>). WordPress.org
       recommends PHP 8.3 or newer (<a href="https://wordpress.org/about/requirements/">its
       requirements page</a>).
@@ -180,10 +181,13 @@ const cannotSee = [
       Site Health, then Info, then Server
       (<a href="https://wordpress.org/news/2026/10/critical-php-security-release/">WordPress.org</a>).
       If it says 8.2 or older, ask your host two things: how to switch to a newer PHP, and who
-      patches the old one until then. Some systems keep fixing PHP 8.2 themselves: Debian 12
-      had 8.2.37 in <a href="https://security-tracker.debian.org/tracker/source-package/php8.2">its
-      security updates</a> on 31 December 2026, and has long-term support
-      <a href="https://www.debian.org/releases/bookworm/">until 30 June 2028</a>.
+      patches the old one until then. On some servers PHP 8.2 fixes come from the operating system
+      instead. Debian 12, for example, has long-term support
+      <a href="https://www.debian.org/releases/bookworm/">until 30 June 2028</a>, and that
+      support’s update of December 2026 brought
+      <a href="https://security-tracker.debian.org/tracker/DLA-4993-1">the fixes of PHP 8.2.37</a>.
+      That helps only a site that runs Debian’s own PHP package on a server that gets the
+      updates. Ask your host; do not assume it.
     </p>
     <p>
       On 31 December 2026, 51% of the WordPress sites in
@@ -197,7 +201,7 @@ const cannotSee = [
       hosting platform, had set 15 December 2026 for it.
     </p>
     <p>
-      Try the newer PHP on a copy of the site first. An old theme or plugin can break on it.
+      If yours is 8.2 or older, try a newer PHP on a copy of the site first. An old theme or plugin can break on it.
       A move to a static site makes sense when the upgrade breaks something and
       nobody will pay to fix it, or when you rarely change the site’s content. A static site
       runs no PHP and no plugins on the server. The build still
